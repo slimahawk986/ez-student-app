@@ -12,7 +12,7 @@
   <script>
     tailwind.config = { theme: { extend: {
       fontFamily: { sans: ['DM Sans', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'] },
-      colors: { ez: { ink: '#111827', violet: '#6748F5', lime: '#D5FF45', coral: '#FF6B72', paper: '#F6F7FB' } }
+      colors: { ez: { ink: '#111827', violet: '#6366F1', lime: '#A3E635', coral: '#FF6B72', paper: '#F6F7FB' } }
     } } };
   </script>
   <style>
@@ -44,8 +44,8 @@
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <div class="flex rounded-xl border border-white/10 bg-black/20 p-1" aria-label="Choose demo view">
-          <button id="studentModeBtn" onclick="setMode('student')" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition">Student</button>
-          <button id="merchantModeBtn" onclick="setMode('merchant')" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition">Merchant</button>
+          <button id="studentModeBtn" onclick="setMode('student')" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition">Student View</button>
+          <button id="merchantModeBtn" onclick="setMode('merchant')" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition">Merchant View</button>
         </div>
         <div class="flex rounded-xl border border-white/10 bg-black/20 p-1" aria-label="Choose viewport">
           <button id="mobileViewBtn" onclick="setViewport('mobile')" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition">Mobile</button>
@@ -95,15 +95,35 @@
       <main id="mainContent" class="no-scrollbar relative flex-1 overflow-y-auto bg-ez-paper">
         <section id="tab-discover" class="space-y-5 px-4 pb-6 pt-4">
           <div class="flex items-end justify-between gap-2">
-            <div><p class="text-[10px] font-bold uppercase tracking-[.18em] text-ez-violet">Good perks, closer</p><h1 class="mt-1 font-display text-[25px] font-bold leading-tight tracking-tight">Your campus,<br><span id="feedCampusLabel" class="text-ez-violet">UM / Bangsar South</span></h1></div>
+            <div><p class="text-[10px] font-bold uppercase tracking-[.18em] text-ez-violet">Good perks, closer</p><h1 class="mt-1 font-display text-[25px] font-bold leading-tight tracking-tight">Your campus,<br><span id="feedCampusLabel" class="text-ez-violet">Subang / Sunway</span></h1></div>
             <div class="mb-1 rounded-2xl bg-ez-lime px-3 py-2 text-right"><p class="text-[8px] font-extrabold uppercase tracking-wider text-slate-600">This sem</p><p class="font-display text-lg font-bold leading-none">RM <span id="discoverSavings">64</span></p></div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div><p class="text-[9px] font-extrabold uppercase tracking-wider text-slate-500">Around your campus</p><p id="locationStatus" class="mt-0.5 text-[10px] font-bold text-ez-violet" aria-live="polite">Choose a spot or check your location</p></div>
+              <button id="locationButton" onclick="checkMyLocation()" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-ez-violet px-3.5 py-2 text-[10px] font-extrabold text-white shadow-sm transition hover:bg-indigo-700 active:scale-[.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-ez-violet focus-visible:ring-offset-2">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>Check My Location
+              </button>
+            </div>
+            <label class="mt-2 flex items-center gap-2 text-[9px] font-semibold text-slate-500">Demo spot
+              <select id="demoSpot" onchange="setDemoLocation(this.value)" class="min-h-9 flex-1 rounded-lg border border-slate-200 bg-slate-50 px-2 text-[10px] font-bold text-slate-700 outline-none focus:border-ez-violet">
+                <option value="gate">Campus Main Gate</option><option value="library">Library / Student Center</option><option value="food">Nearby Food Street</option>
+              </select>
+            </label>
           </div>
           <label class="flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-3.5 py-3 shadow-sm focus-within:ring-2 focus-within:ring-violet-200">
             <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
             <input id="searchInput" oninput="handleSearch(this.value)" placeholder="Find coffee, printing, tech..." class="w-full bg-transparent text-xs font-medium outline-none placeholder:text-slate-400">
             <button id="clearSearchBtn" onclick="clearSearch()" class="hidden text-slate-400" aria-label="Clear search">×</button>
           </label>
-          <div id="categoryPills" class="no-scrollbar flex gap-2 overflow-x-auto pb-0.5"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="categoryPills" class="no-scrollbar flex min-w-0 flex-1 gap-2 overflow-x-auto pb-0.5"></div>
+            <div class="flex shrink-0 rounded-xl border border-slate-200 bg-white p-1" aria-label="Sort deals">
+              <button id="nearestSort" onclick="setSort('nearest')" class="rounded-lg px-2.5 py-1.5 text-[9px] font-bold">Nearest</button>
+              <button id="discountSort" onclick="setSort('discount')" class="rounded-lg px-2.5 py-1.5 text-[9px] font-bold">Biggest Discount</button>
+            </div>
+          </div>
+          <p class="-mt-3 text-[9px] text-slate-400">Sample prototype data for pitch demo · Distances are illustrative</p>
           <section aria-labelledby="flashTitle" class="space-y-3">
             <div class="flex items-center justify-between"><div><p class="text-[9px] font-extrabold uppercase tracking-[.16em] text-ez-coral">Here for a good time</p><h2 id="flashTitle" class="font-display text-base font-bold">Campus Flash Drops <span class="text-ez-coral">✳</span></h2></div><span class="flex items-center gap-1 text-[10px] font-bold text-slate-400"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-ez-coral"></span> Live now</span></div>
             <div id="flashCarousel" class="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1"></div>
@@ -164,23 +184,31 @@
 
   <script>
     const deals = [
-      { id:'bean', merchant:'Brew & Bean', offer:'RM2 off any iced drink', discount:'RM2 OFF', category:'Drinks', tier:'PERMANENT', distance:'4 min walk', area:'Subang / Sunway', color:'from-amber-100 to-orange-50', icon:'☕', saving:2, pin:[67,38] },
-      { id:'bowl', merchant:'Nasi Lemak Lab', offer:'Free teh tarik with a set meal', discount:'FREE DRINK', category:'Food', tier:'1X WELCOME', distance:'6 min walk', area:'Subang / Sunway', color:'from-lime-100 to-emerald-50', icon:'🍛', saving:3, pin:[30,57] },
-      { id:'print', merchant:'PrintHaus', offer:'20% off your first print order', discount:'20% OFF', category:'Printing', tier:'1X WELCOME', distance:'5 min walk', area:'UM / Bangsar South', color:'from-blue-100 to-cyan-50', icon:'🖨️', saving:4, pin:[38,45] },
-      { id:'boba', merchant:'Boba Social', offer:'Buy 1, get 1 on brown sugar milk tea', discount:'BUY 1 GET 1', category:'Drinks', tier:'FLASH', distance:'3 min walk', area:'Subang / Sunway', color:'from-pink-100 to-rose-50', icon:'🧋', saving:8, flashMinutes:18, pin:[72,61] },
-      { id:'byte', merchant:'Byte Tech', offer:'RM15 off accessories over RM80', discount:'RM15 OFF', category:'Tech', tier:'PERMANENT', distance:'9 min walk', area:'UniKL / KL City', color:'from-violet-100 to-indigo-50', icon:'🎧', saving:15, pin:[58,32] },
-      { id:'kopi', merchant:'Kopi Kita', offer:'Student lunch set from RM9.90', discount:'RM3 OFF', category:'Food', tier:'PERMANENT', distance:'7 min walk', area:'UM / Bangsar South', color:'from-orange-100 to-amber-50', icon:'🍜', saving:3, pin:[23,67] },
-      { id:'snap', merchant:'Snap & Go Studio', offer:'RM10 off a graduation portrait', discount:'RM10 OFF', category:'Tech', tier:'1X WELCOME', distance:'11 min walk', area:'UniKL / KL City', color:'from-fuchsia-100 to-purple-50', icon:'📸', saving:10, pin:[80,45] },
-      { id:'copy', merchant:'Campus Copy', offer:'50 pages of black & white printing for RM5', discount:'RM2 OFF', category:'Printing', tier:'PERMANENT', distance:'2 min walk', area:'UM / Bangsar South', color:'from-sky-100 to-blue-50', icon:'📄', saving:2, pin:[48,28] }
+      {id:'mcd',merchant:"McDonald's Sunway",offer:'RM5 off a student meal over RM18',discount:'RM5 OFF',discountValue:5,category:'Restaurants',tier:'PERMANENT',area:'Subang / Sunway',color:'from-red-100 to-amber-50',icon:'🍔',saving:5,pin:[62,45],hours:'10:00 AM–11:00 PM',terms:'Minimum spend RM18. One redemption per student per day.',mechanics:'Show your active EZ Pass before ordering.'},
+      {id:'burger',merchant:'Burger King BRT',offer:'Free fries with any Whopper meal',discount:'FREE FRIES',discountValue:5,category:'Restaurants',tier:'1X WELCOME',area:'Subang / Sunway',color:'from-orange-100 to-yellow-50',icon:'🍟',saving:5,pin:[77,55],hours:'10:00 AM–10:00 PM',terms:'One welcome offer per EZ account.',mechanics:'Add a Whopper meal and show the live EZ code.'},
+      {id:'crispy',merchant:'Texas-style Crispy Chicken',offer:'20% off a crispy chicken student set',discount:'20% OFF',discountValue:7,category:'Restaurants',tier:'FLASH',area:'Subang / Sunway',color:'from-rose-100 to-orange-50',icon:'🍗',saving:7,flashMinutes:18,pin:[83,68],hours:'11:00 AM–10:00 PM',terms:'Valid on student sets while the daily allocation lasts.',mechanics:'Redeem one student set per code.'},
+      {id:'nasi',merchant:'Nasi Lemak Kampung',offer:'Free teh tarik with nasi lemak ayam',discount:'FREE DRINK',discountValue:3,category:'Local Malay',tier:'PERMANENT',area:'Subang / Sunway',color:'from-lime-100 to-emerald-50',icon:'🍛',saving:3,pin:[30,55],hours:'7:00 AM–3:00 PM',terms:'Dine-in only, while stocks last.',mechanics:'Order nasi lemak ayam and show EZ Pass.'},
+      {id:'roti',merchant:'Kopitiam Roti Corner',offer:'RM2 off roti canai & teh tarik combo',discount:'RM2 OFF',discountValue:2,category:'Local Malay',tier:'PERMANENT',area:'Subang / Sunway',color:'from-amber-100 to-yellow-50',icon:'🫓',saving:2,pin:[23,68],hours:'7:00 AM–9:00 PM',terms:'Valid for one combo per visit.',mechanics:'Show your code when placing your order.'},
+      {id:'bananabro',merchant:'BananaBro Subang',offer:'RM5 off a banana-leaf rice set',discount:'RM5 OFF',discountValue:5,category:'Local Malay',tier:'1X WELCOME',area:'Subang / Sunway',color:'from-emerald-100 to-lime-50',icon:'🍚',saving:5,pin:[38,75],hours:'11:30 AM–9:30 PM',terms:'Minimum spend RM20. First visit only.',mechanics:'Present your one-time EZ welcome code at checkout.'},
+      {id:'artisan',merchant:'The Daily Grind Café',offer:'Free croissant with any large latte',discount:'FREE PASTRY',discountValue:8,category:'Cafés & Drinks',tier:'PERMANENT',area:'Subang / Sunway',color:'from-amber-100 to-pink-50',icon:'🥐',saving:8,pin:[53,30],hours:'8:00 AM–8:00 PM',terms:'One pastry per drink. Dine-in or takeaway.',mechanics:'Order a large latte and show your student pass.'},
+      {id:'matcha',merchant:'Matcha Mood Lounge',offer:'RM4 off ceremonial matcha drinks',discount:'RM4 OFF',discountValue:4,category:'Cafés & Drinks',tier:'1X WELCOME',area:'Subang / Sunway',color:'from-green-100 to-lime-50',icon:'🍵',saving:4,pin:[68,28],hours:'10:00 AM–9:00 PM',terms:'Valid on matcha drinks only. One per account.',mechanics:'Redeem at the counter before payment.'},
+      {id:'boba',merchant:'Boba Social SS15',offer:'Buy 1, get 1 brown sugar milk tea',discount:'BUY 1 GET 1',discountValue:9,category:'Cafés & Drinks',tier:'FLASH',area:'Subang / Sunway',color:'from-pink-100 to-rose-50',icon:'🧋',saving:8,flashMinutes:18,pin:[72,61],hours:'11:00 AM–11:00 PM',terms:'Same-size drinks. Limited to first 40 redemptions.',mechanics:'Show your live code to the cashier.'},
+      {id:'juice',merchant:'Juice Junction',offer:'Free size upgrade on fruit smoothies',discount:'FREE UPSIZE',discountValue:3,category:'Cafés & Drinks',tier:'PERMANENT',area:'Subang / Sunway',color:'from-orange-100 to-yellow-50',icon:'🥭',saving:3,pin:[87,40],hours:'9:00 AM–8:00 PM',terms:'One upgrade per drink; excludes seasonal specials.',mechanics:'Choose any regular smoothie and show EZ Pass.'},
+      {id:'stationery',merchant:'Campus Stationery & Art',offer:'20% off notebooks, pens, highlighters, sketchbooks & boards',discount:'20% OFF',discountValue:10,category:'Stationery & Print',tier:'PERMANENT',area:'Subang / Sunway',color:'from-violet-100 to-fuchsia-50',icon:'✏️',saving:10,pin:[18,39],hours:'9:00 AM–8:00 PM',terms:'Excludes electronic goods and sale items.',mechanics:'Show your verified EZ Pass at checkout.'},
+      {id:'print',merchant:'Print & Binding Hub',offer:'RM3 off print, binding or poster orders',discount:'RM3 OFF',discountValue:3,category:'Stationery & Print',tier:'1X WELCOME',area:'Subang / Sunway',color:'from-blue-100 to-cyan-50',icon:'🖨️',saving:3,pin:[35,30],hours:'8:30 AM–7:00 PM',terms:'Minimum print order RM8. First order only.',mechanics:'Share your file and present the live EZ code.'},
+      {id:'bookshop',merchant:'Bookstore & Study Gear',offer:'15% off revision guides and stationery',discount:'15% OFF',discountValue:8,category:'Stationery & Print',tier:'PERMANENT',area:'Subang / Sunway',color:'from-sky-100 to-indigo-50',icon:'📚',saving:8,pin:[12,58],hours:'9:00 AM–6:00 PM',terms:'Excludes textbooks and already-discounted items.',mechanics:'Show your pass before payment.'},
+      {id:'umcafe',merchant:'Bangsar Brew Lab',offer:'RM3 off coffee and a breakfast bun',discount:'RM3 OFF',discountValue:3,category:'Cafés & Drinks',tier:'PERMANENT',area:'UM / Bangsar South',color:'from-amber-100 to-orange-50',icon:'☕',saving:3,pin:[54,36],hours:'7:30 AM–6:00 PM',terms:'Breakfast offer until 11:00 AM.',mechanics:'Show your active student pass at till.'},
+      {id:'uniklprint',merchant:'KL City Print Stop',offer:'15% off student printing and binding',discount:'15% OFF',discountValue:6,category:'Stationery & Print',tier:'1X WELCOME',area:'UniKL / KL City',color:'from-cyan-100 to-blue-50',icon:'📄',saving:6,pin:[44,51],hours:'9:00 AM–7:00 PM',terms:'First order only. Excludes express service.',mechanics:'Present your one-time EZ code at checkout.'}
     ];
     const campuses = ['UM / Bangsar South','Subang / Sunway','UniKL / KL City'];
-    const categories = ['All','Food','Drinks','Printing','Tech'];
+    const categories = ['All','Restaurants','Local Malay','Cafés & Drinks','Stationery & Print'];
     const tabs = [{id:'discover',label:'Discover',icon:'⌂'},{id:'map',label:'Map',icon:'⌖'},{id:'wallet',label:'EZ Pass',icon:'▣'},{id:'profile',label:'Profile',icon:'○'}];
-    const savedSet = new Set(JSON.parse(localStorage.getItem('ez-saved') || '["bean","boba","print"]'));
+    const savedSet = new Set(JSON.parse(localStorage.getItem('ez-saved') || '["mcd","boba","stationery"]').map(id=>({bean:'mcd',bowl:'nasi'}[id]||id)).filter(id=>deals.some(deal=>deal.id===id)));
     const redeemed = JSON.parse(localStorage.getItem('ez-redeemed') || '[]');
-    let activeCategory = 'All', searchTerm = '', currentTab = 'discover', isMerchant = false, viewport = 'mobile';
+    let activeCategory = 'All', searchTerm = '', currentTab = 'discover', isMerchant = false, viewport = 'mobile', sortMode = 'nearest', locationSpot = 'gate', userCoordinates = null;
     const activeOffers = { permanent:true, flash:true };
     let activePin = '4821', redeemUntil = 0, selectedMapDeal = deals[0], toastTimeout;
+    const spotDetails = {gate:{label:'Campus Main Gate',point:[43,35]},library:{label:'Library / Student Center',point:[35,48]},food:{label:'Nearby Food Street',point:[75,64]}};
 
     const iconSvg = (name, cls='h-4 w-4') => {
       const paths = {
@@ -195,41 +223,51 @@
     const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
     const money = value => Number(value).toFixed(2);
     const tierClass = tier => tier === 'FLASH' ? 'bg-rose-100 text-rose-700' : tier === '1X WELCOME' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800';
+    function dealDistance(deal) {
+      const spot=spotDetails[locationSpot].point;
+      return Math.round(65+Math.hypot(deal.pin[0]-spot[0],deal.pin[1]-spot[1])*13);
+    }
     function currentDeals() {
-      return deals.filter(deal => deal.area === document.getElementById('campusSelector').value &&
+      const result = deals.filter(deal => deal.area === document.getElementById('campusSelector').value &&
         (activeCategory === 'All' || deal.category === activeCategory) &&
         `${deal.merchant} ${deal.offer} ${deal.category}`.toLowerCase().includes(searchTerm.toLowerCase()));
+      return result.sort((a,b)=>sortMode==='nearest'?dealDistance(a)-dealDistance(b):b.discountValue-a.discountValue);
     }
     function renderCategories() {
       document.getElementById('categoryPills').innerHTML = categories.map(category => `<button onclick="setCategory('${category}')" class="shrink-0 rounded-full border px-3.5 py-2 text-[10px] font-bold transition ${activeCategory === category ? 'border-ez-ink bg-ez-ink text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-400'}">${category}</button>`).join('');
+      document.getElementById('nearestSort').className=`rounded-lg px-2.5 py-1.5 text-[9px] font-bold transition ${sortMode==='nearest'?'bg-ez-violet text-white':'text-slate-500 hover:bg-slate-50'}`;
+      document.getElementById('discountSort').className=`rounded-lg px-2.5 py-1.5 text-[9px] font-bold transition ${sortMode==='discount'?'bg-ez-violet text-white':'text-slate-500 hover:bg-slate-50'}`;
     }
     function dealCard(deal, compact=false) {
       const saved = savedSet.has(deal.id);
       return `<article class="group overflow-hidden rounded-[20px] border border-slate-100 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${compact?'min-w-[220px]':''}">
         <button onclick="openDeal('${deal.id}')" class="block w-full text-left">
-          <div class="relative flex h-[92px] items-center justify-center bg-gradient-to-br ${deal.color}"><span class="text-[42px] drop-shadow-sm">${deal.icon}</span><span class="absolute left-3 top-3 rounded-full px-2 py-1 text-[8px] font-extrabold ${tierClass(deal.tier)}">${deal.tier}</span><span class="absolute bottom-3 right-3 rounded-lg bg-white px-2 py-1 font-display text-xs font-bold text-ez-violet shadow-sm">${deal.discount}</span></div>
-          <div class="p-3.5"><div class="flex items-start justify-between gap-2"><div><h3 class="text-xs font-extrabold">${deal.merchant}</h3><p class="mt-1 text-[10px] leading-snug text-slate-500">${deal.offer}</p></div><span class="mt-0.5 shrink-0 text-[9px] text-slate-400">${deal.category}</span></div><div class="mt-3 flex items-center gap-1 text-[9px] font-semibold text-slate-400"><span class="text-ez-violet">↗</span>${deal.distance}</div></div>
+          <div class="relative flex h-[110px] items-center justify-center bg-gradient-to-br ${deal.color}"><span class="text-[48px] drop-shadow-sm">${deal.icon}</span><span class="absolute left-3 top-3 rounded-full px-2 py-1 text-[8px] font-extrabold ${tierClass(deal.tier)}">${deal.tier}</span><span class="absolute bottom-3 right-3 rounded-lg bg-white px-2.5 py-1.5 font-display text-[10px] font-bold text-ez-violet shadow-sm">${deal.discount}</span></div>
+          <div class="p-3.5"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><h3 class="truncate text-xs font-extrabold">${deal.merchant}</h3><p class="mt-1 min-h-7 text-[10px] leading-snug text-slate-500">${deal.offer}</p></div><span class="mt-0.5 shrink-0 rounded-full bg-slate-50 px-2 py-1 text-[8px] font-bold text-slate-500">${deal.category}</span></div><div class="mt-3 flex items-center gap-1 text-[9px] font-bold text-ez-violet"><span aria-hidden="true">↗</span>${dealDistance(deal)}m away</div></div>
         </button>
-        <button onclick="toggleSave('${deal.id}')" class="mx-3 mb-3 flex items-center gap-1.5 rounded-lg border border-slate-100 px-2.5 py-1.5 text-[9px] font-bold ${saved?'border-violet-100 bg-violet-50 text-ez-violet':'text-slate-500'}">${iconSvg('heart','h-3.5 w-3.5')} ${saved?'Saved':'Save deal'}</button>
+        <button onclick="toggleSave('${deal.id}')" aria-label="${saved?'Remove saved deal':'Save deal'}" aria-pressed="${saved}" class="mx-3 mb-3 flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-100 px-2.5 py-1.5 text-[9px] font-bold transition hover:border-violet-200 hover:bg-violet-50 active:scale-[.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-ez-violet ${saved?'border-violet-100 bg-violet-50 text-ez-violet':'text-slate-500'}">${iconSvg('heart','h-3.5 w-3.5')} ${saved?'Saved':'Save deal'}</button>
       </article>`;
     }
     function renderDeals() {
       const filtered = currentDeals();
       document.getElementById('dealsFeedContainer').innerHTML = filtered.length ? filtered.map(deal => dealCard(deal)).join('') : '<div class="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center md:col-span-2 xl:col-span-3"><p class="text-sm font-bold">No deals found just yet</p><p class="mt-1 text-[10px] text-slate-500">Try another category or search.</p></div>';
       document.getElementById('dealCountLabel').textContent = `${filtered.length} ${filtered.length===1?'perk':'perks'} nearby`;
-      const flash = filtered.filter(deal => deal.tier === 'FLASH');
-      document.getElementById('flashCarousel').innerHTML = flash.length ? flash.map(deal => `<button onclick="openDeal('${deal.id}')" class="relative min-w-[220px] overflow-hidden rounded-[20px] bg-gradient-to-br ${deal.color} p-3.5 text-left shadow-sm"><span class="absolute right-3 top-3 text-3xl">${deal.icon}</span><span class="rounded-full bg-rose-600 px-2 py-1 text-[8px] font-extrabold text-white">FLASH DROP</span><p class="mt-3 pr-9 text-xs font-extrabold">${deal.merchant}</p><p class="mt-1 text-[10px] text-slate-600">${deal.offer}</p><p class="mt-3 font-mono text-[10px] font-bold text-rose-700">ENDS IN <span data-countdown="${deal.id}">--:--</span></p></button>`).join('') : '<p class="w-full rounded-2xl border border-dashed border-slate-200 bg-white p-4 text-center text-[10px] text-slate-500">No flash drops in this filter — check back soon.</p>';
+      const flash = deals.filter(deal => deal.area === document.getElementById('campusSelector').value && deal.tier === 'FLASH' &&
+        (activeCategory === 'All' || deal.category === activeCategory) &&
+        `${deal.merchant} ${deal.offer} ${deal.category}`.toLowerCase().includes(searchTerm.toLowerCase()))
+        .sort((a,b)=>sortMode==='nearest'?dealDistance(a)-dealDistance(b):b.discountValue-a.discountValue);
+      document.getElementById('flashCarousel').innerHTML = flash.length ? flash.map(deal => `<button onclick="openDeal('${deal.id}')" class="relative min-w-[220px] overflow-hidden rounded-[20px] bg-gradient-to-br ${deal.color} p-3.5 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"><span class="absolute right-3 top-3 text-3xl">${deal.icon}</span><span class="rounded-full bg-rose-600 px-2 py-1 text-[8px] font-extrabold text-white">FLASH DROP</span><p class="mt-3 pr-9 text-xs font-extrabold">${deal.merchant}</p><p class="mt-1 text-[10px] text-slate-600">${deal.offer}</p><p class="mt-3 font-mono text-[10px] font-bold text-rose-700">ENDS IN <span data-countdown="${deal.id}">--:--</span></p></button>`).join('') : '<p class="w-full rounded-2xl border border-dashed border-slate-200 bg-white p-4 text-center text-[10px] text-slate-500">No flash drops in this filter — check back soon.</p>';
       updateCountdowns();
     }
     function renderMap() {
-      const nearby = deals.filter(deal => deal.area === document.getElementById('campusSelector').value);
+      const nearby = deals.filter(deal => deal.area === document.getElementById('campusSelector').value).sort((a,b)=>dealDistance(a)-dealDistance(b));
       document.getElementById('mapPinsContainer').innerHTML = nearby.map(deal => `<button onclick="selectMapDeal('${deal.id}')" aria-label="Preview ${deal.merchant}" class="absolute z-[2] grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-2xl border-2 border-white bg-ez-violet text-lg shadow-lg transition hover:scale-110" style="left:${deal.pin[0]}%;top:${deal.pin[1]}%">${deal.icon}</button>`).join('');
       if (!nearby.some(deal => deal.id === selectedMapDeal?.id)) selectedMapDeal = nearby[0];
       renderMapPreview();
     }
     function renderMapPreview() {
       const deal = selectedMapDeal;
-      document.getElementById('mapPreviewCard').innerHTML = deal ? `<button onclick="openDeal('${deal.id}')" class="flex w-full items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3 text-left shadow-lg"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${deal.color} text-2xl">${deal.icon}</span><span class="min-w-0 flex-1"><span class="block text-xs font-extrabold">${deal.merchant}</span><span class="mt-0.5 block truncate text-[9px] text-slate-500">${deal.offer}</span><span class="mt-1 block text-[9px] font-bold text-ez-violet">${deal.distance} · ${deal.discount}</span></span><span class="text-lg text-slate-400">›</span></button>` : '<div class="rounded-xl bg-white p-4 text-center text-xs">No nearby perks yet.</div>';
+      document.getElementById('mapPreviewCard').innerHTML = deal ? `<button onclick="openDeal('${deal.id}')" class="flex w-full items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3 text-left shadow-lg"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${deal.color} text-2xl">${deal.icon}</span><span class="min-w-0 flex-1"><span class="block text-xs font-extrabold">${deal.merchant}</span><span class="mt-0.5 block truncate text-[9px] text-slate-500">${deal.offer}</span><span class="mt-1 block text-[9px] font-bold text-ez-violet">${dealDistance(deal)}m away · ${deal.discount}</span></span><span class="text-lg text-slate-400">›</span></button>` : '<div class="rounded-xl bg-white p-4 text-center text-xs">No nearby perks yet.</div>';
     }
     function renderWallet() {
       const saved = deals.filter(deal => savedSet.has(deal.id));
@@ -251,8 +289,65 @@
     }
     function refresh() { renderCategories(); renderDeals(); renderMap(); renderWallet(); renderNav(); }
     function setCategory(category) { activeCategory=category; renderCategories(); renderDeals(); }
+    function setSort(mode) {
+      if (!['nearest','discount'].includes(mode)) return;
+      sortMode=mode;
+      renderCategories();
+      renderDeals();
+      renderMap();
+    }
     function handleSearch(value) { searchTerm=value; document.getElementById('clearSearchBtn').classList.toggle('hidden',!value); renderDeals(); }
     function clearSearch() { document.getElementById('searchInput').value=''; handleSearch(''); }
+    function updateLocation(spot, message) {
+      locationSpot=spot;
+      document.getElementById('demoSpot').value=spot;
+      sortMode='nearest';
+      document.getElementById('locationStatus').textContent=message;
+      renderCategories();
+      renderDeals();
+      renderMap();
+      showToast(`${message} · Sorted by nearest`);
+    }
+    function setDemoLocation(spot) {
+      if (!spotDetails[spot]) return;
+      userCoordinates=null;
+      updateLocation(spot,`Location updated: ${spotDetails[spot].label}`);
+    }
+    function checkMyLocation() {
+      const button=document.getElementById('locationButton');
+      const fallback=()=>updateLocation(document.getElementById('demoSpot').value,'Location unavailable · Using demo spot');
+      if (!navigator.geolocation) { fallback(); return; }
+      button.disabled=true;
+      button.textContent='Checking location…';
+      document.getElementById('locationStatus').textContent='Checking your location…';
+      let completed=false;
+      const finish=(spot,message)=>{
+        if(completed) return;
+        completed=true;
+        button.disabled=false;
+        button.innerHTML='<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>Check My Location';
+        updateLocation(spot,message);
+      };
+      const fallbackTimer=window.setTimeout(()=>finish(document.getElementById('demoSpot').value,'Location timed out · Using demo spot'),4500);
+      navigator.geolocation.getCurrentPosition(position=>{
+        window.clearTimeout(fallbackTimer);
+        userCoordinates={latitude:position.coords.latitude,longitude:position.coords.longitude};
+        const campusOrigins={
+          'UM / Bangsar South':[3.1200,101.6530],
+          'Subang / Sunway':[3.0670,101.6030],
+          'UniKL / KL City':[3.1580,101.7000]
+        };
+        const [lat,lon]=campusOrigins[document.getElementById('campusSelector').value];
+        const virtualSpots=Object.entries(spotDetails).map(([id,spot])=>({id,latitude:lat+(spot.point[1]-45)*0.00012,longitude:lon+(spot.point[0]-45)*0.00012}));
+        const distance=(a,b)=>Math.hypot((a.latitude-b.latitude)*111000,(a.longitude-b.longitude)*90000);
+        const nearest=virtualSpots.map(spot=>({...spot,meters:distance(userCoordinates,spot)})).sort((a,b)=>a.meters-b.meters)[0];
+        if(nearest.meters>5000) finish(document.getElementById('demoSpot').value,'Outside demo campus · Using selected spot');
+        else finish(nearest.id,`Location updated: Near ${spotDetails[nearest.id].label}`);
+      },()=>{
+        window.clearTimeout(fallbackTimer);
+        finish(document.getElementById('demoSpot').value,'Location permission unavailable · Using demo spot');
+      },{enableHighAccuracy:false,timeout:4000,maximumAge:60000});
+    }
     function handleCampusChange(value) {
       if (!campuses.includes(value)) return;
       document.getElementById('feedCampusLabel').textContent=value;
@@ -278,7 +373,7 @@
       const deal=deals.find(item=>item.id===id);
       if (!deal) return;
       const modal=document.getElementById('detailModal');
-      modal.innerHTML=`<div class="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-[28px] bg-ez-paper shadow-2xl sm:rounded-[28px]"><div class="relative flex h-40 shrink-0 items-center justify-center bg-gradient-to-br ${deal.color}"><span class="text-7xl">${deal.icon}</span><button onclick="closeModal('detailModal')" aria-label="Close deal details" class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-lg">×</button><span class="absolute bottom-4 left-5 rounded-full px-3 py-1 text-[9px] font-extrabold ${tierClass(deal.tier)}">${deal.tier}</span></div><div class="space-y-4 p-5"><div><p class="text-[10px] font-bold uppercase tracking-wider text-ez-violet">${deal.category} · ${deal.distance}</p><h2 id="detailTitle" class="mt-1 font-display text-2xl font-bold">${deal.merchant}</h2><p class="mt-1 text-xs text-slate-500">${deal.offer}</p></div><div class="flex items-center justify-between rounded-2xl bg-white p-4"><div><p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Your student perk</p><p class="mt-1 font-display text-lg font-bold text-ez-violet">${deal.discount}</p></div><button onclick="toggleSave('${deal.id}');openDeal('${deal.id}')" class="rounded-xl border border-slate-200 px-3 py-2 text-[10px] font-bold">${savedSet.has(deal.id)?'♥ Saved':'♡ Save deal'}</button></div><p class="text-[10px] leading-relaxed text-slate-500">Show your EZ Pass and live redemption code to the team at ${deal.merchant}. One redemption per student for this offer.</p><button onclick="startRedemption('${deal.id}')" class="sticky bottom-0 w-full rounded-2xl bg-ez-ink py-4 text-sm font-extrabold text-white shadow-lg shadow-slate-300">Redeem deal <span class="ml-1 text-ez-lime">→</span></button></div></div>`;
+      modal.innerHTML=`<div class="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-[28px] bg-ez-paper shadow-2xl sm:rounded-[28px]"><div class="relative flex h-40 shrink-0 items-center justify-center bg-gradient-to-br ${deal.color}"><span class="text-7xl">${deal.icon}</span><button onclick="closeModal('detailModal')" aria-label="Close deal details" class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-lg">×</button><span class="absolute bottom-4 left-5 rounded-full px-3 py-1 text-[9px] font-extrabold ${tierClass(deal.tier)}">${deal.tier}</span></div><div class="space-y-4 p-5"><div><p class="text-[10px] font-bold uppercase tracking-wider text-ez-violet">${deal.category} · ${dealDistance(deal)}m away</p><h2 id="detailTitle" class="mt-1 font-display text-2xl font-bold">${deal.merchant}</h2><p class="mt-1 text-xs text-slate-500">${deal.offer}</p></div><div class="flex items-center justify-between rounded-2xl bg-white p-4"><div><p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Your student perk</p><p class="mt-1 font-display text-lg font-bold text-ez-violet">${deal.discount}</p></div><button onclick="toggleSave('${deal.id}');openDeal('${deal.id}')" class="rounded-xl border border-slate-200 px-3 py-2 text-[10px] font-bold">${savedSet.has(deal.id)?'♥ Saved':'♡ Save deal'}</button></div><div class="grid grid-cols-2 gap-2"><div class="rounded-xl bg-white p-3"><p class="text-[8px] font-extrabold uppercase tracking-wider text-slate-400">Opening hours</p><p class="mt-1 text-[10px] font-bold">${deal.hours}</p></div><div class="rounded-xl bg-white p-3"><p class="text-[8px] font-extrabold uppercase tracking-wider text-slate-400">How it works</p><p class="mt-1 text-[10px] leading-relaxed">${deal.mechanics}</p></div></div><div class="rounded-xl bg-white p-3"><p class="text-[8px] font-extrabold uppercase tracking-wider text-slate-400">Terms & conditions</p><p class="mt-1 text-[10px] leading-relaxed text-slate-600">${deal.terms}</p></div><button onclick="startRedemption('${deal.id}')" class="sticky bottom-0 w-full rounded-2xl bg-ez-ink py-4 text-sm font-extrabold text-white shadow-lg shadow-slate-300 transition hover:bg-slate-800 active:scale-[.99]">Redeem Deal <span class="ml-1 text-ez-lime">→</span></button></div></div>`;
       modal.classList.remove('hidden'); modal.classList.add('flex');
     }
     function closeModal(id) { const modal=document.getElementById(id); modal.classList.add('hidden'); modal.classList.remove('flex'); }
