@@ -1,413 +1,411 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EZ — Student Discount & Lifestyle App (Pitch Prototype)</title>
-  <!-- Tailwind CSS CDN -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>EZ — Student Perks, Made Easy</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['"Space Grotesk"', 'sans-serif'],
-          },
-          colors: {
-            ez: {
-              dark: '#0F172A',
-              violet: '#5B3DF5',
-              lime: '#CCFF00',
-              coral: '#FF4D6D',
-              amber: '#FF9E00',
-              emerald: '#10B981',
-              surface: '#F8FAFC'
-            }
-          },
-          borderRadius: {
-            'card': '20px',
-          }
-        }
-      }
-    }
+    tailwind.config = { theme: { extend: {
+      fontFamily: { sans: ['DM Sans', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'] },
+      colors: { ez: { ink: '#111827', violet: '#6748F5', lime: '#D5FF45', coral: '#FF6B72', paper: '#F6F7FB' } }
+    } } };
   </script>
-
   <style>
-    /* Hide scrollbars for native mobile feel */
+    * { -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'DM Sans', sans-serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Animated QR Scanner Line */
-    @keyframes scanline {
-      0% { top: 6%; opacity: 0.85; }
-      50% { top: 88%; opacity: 1; }
-      100% { top: 6%; opacity: 0.85; }
+    .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+    .campus-map {
+      background-color: #e9edf3;
+      background-image: linear-gradient(34deg, transparent 46%, #fff 47%, #fff 51%, transparent 52%),
+        linear-gradient(112deg, transparent 43%, #fff 44%, #fff 48%, transparent 49%),
+        linear-gradient(#dce4e3 1px, transparent 1px), linear-gradient(90deg, #dce4e3 1px, transparent 1px);
+      background-size: 210px 180px, 250px 190px, 35px 35px, 35px 35px;
     }
-    .scan-beam { animation: scanline 2.2s infinite ease-in-out; }
-
-    /* Anti-screenshot animated gradient border */
-    @keyframes pulseGlow {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-    .live-holo {
-      background: linear-gradient(270deg, #5B3DF5, #FF4D6D, #10B981, #FF9E00);
-      background-size: 300% 300%;
-      animation: pulseGlow 4s ease infinite;
-    }
-
-    /* Stylized Campus Map Background */
-    .campus-map-bg {
-      background-color: #E2E8F0;
-      background-image: 
-        linear-gradient(rgba(255,255,255,0.85) 2px, transparent 2px),
-        linear-gradient(90deg, rgba(255,255,255,0.85) 2px, transparent 2px),
-        linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px);
-      background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
-    }
+    .scanline { animation: scan 2s ease-in-out infinite; }
+    @keyframes scan { 0%,100% { top: 8%; } 50% { top: 88%; } }
+    .phone-frame { box-shadow: 0 32px 90px #0008, 0 0 0 1px #ffffff20; }
+    .view-transition { transition: width .35s ease, max-width .35s ease, border-radius .35s ease; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
   </style>
 </head>
-<body class="bg-slate-900 min-h-screen flex flex-col items-center justify-center p-4 selection:bg-ez-violet selection:text-white font-sans antialiased">
-
-  <!-- ========================================================= -->
-  <!-- TOP PRESENTER HELPER BAR (Outside Phone Frame)            -->
-  <!-- ========================================================= -->
-  <div class="mb-3 flex items-center justify-between gap-3 w-full max-w-[390px] bg-slate-800/90 backdrop-blur border border-slate-700 px-3.5 py-2 rounded-2xl text-xs text-slate-200 shadow-lg">
-    <div class="flex items-center gap-2">
-      <span class="inline-block w-2 h-2 rounded-full bg-ez-lime animate-pulse"></span>
-      <span class="font-bold tracking-wide text-white">EZ PITCH DEMO</span>
-      <span id="modeIndicatorBadge" class="bg-ez-violet/30 text-indigo-200 border border-indigo-400/30 px-2 py-0.5 rounded-full text-[10px] font-semibold">Student View</span>
+<body class="min-h-screen bg-[#111827] text-slate-900 selection:bg-ez-lime selection:text-ez-ink">
+  <div class="mx-auto flex min-h-screen w-full flex-col items-center px-3 py-4 sm:px-6 sm:py-6">
+    <div class="mb-4 flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white shadow-xl backdrop-blur">
+      <div class="flex items-center gap-2.5">
+        <span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-ez-lime opacity-60"></span><span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-ez-lime"></span></span>
+        <span class="text-xs font-extrabold tracking-[.13em]">EZ PITCH DEMO</span>
+        <span id="modeBadge" class="rounded-full border border-violet-300/20 bg-violet-400/15 px-2.5 py-1 text-[10px] font-bold text-violet-200">Student View</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex rounded-xl border border-white/10 bg-black/20 p-1" aria-label="Choose demo view">
+          <button id="studentModeBtn" onclick="setMode('student')" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition">Student</button>
+          <button id="merchantModeBtn" onclick="setMode('merchant')" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition">Merchant</button>
+        </div>
+        <div class="flex rounded-xl border border-white/10 bg-black/20 p-1" aria-label="Choose viewport">
+          <button id="mobileViewBtn" onclick="setViewport('mobile')" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition">Mobile</button>
+          <button id="wideViewBtn" onclick="setViewport('wide')" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition">Widescreen</button>
+        </div>
+      </div>
     </div>
-    <button onclick="toggleMerchantMode()" class="flex items-center gap-1.5 bg-ez-lime text-slate-950 font-extrabold px-2.5 py-1 rounded-lg hover:brightness-95 transition active:scale-95 text-[11px]">
-      <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
-      <span id="quickSwitchBtnText">Switch to Merchant</span>
-    </button>
+
+    <div id="appShell" class="phone-frame view-transition relative flex h-[min(844px,calc(100dvh-112px))] min-h-[620px] w-[min(390px,calc(100vw-24px))] flex-col overflow-hidden rounded-[42px] border-[9px] border-[#080b12] bg-ez-paper">
+      <div id="statusBar" class="flex h-8 shrink-0 items-center justify-between bg-white px-5 text-[10px] font-extrabold text-slate-900">
+        <span>9:41</span><span class="h-[17px] w-[76px] rounded-full bg-[#080b12]"></span>
+        <span class="flex items-center gap-1.5" aria-label="Mobile signal, wifi and battery">
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h.01M7 20v-4m5 4v-8m5 8V8m5 12V4"/></svg>
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 10a10 10 0 0 1 14 0M8.5 13.5a5 5 0 0 1 7 0M12 17h.01"/></svg>
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="18" height="12" rx="2"/><path d="M22 10v4M5 9h11v6H5z" fill="currentColor" stroke="none"/></svg>
+        </span>
+      </div>
+
+      <header id="studentHeader" class="z-20 flex shrink-0 items-center justify-between border-b border-slate-100 bg-white px-4 py-3">
+        <div class="flex min-w-0 items-center gap-3">
+          <div class="relative grid h-10 w-10 shrink-0 place-items-center rounded-[15px] bg-ez-violet shadow-lg shadow-violet-200">
+            <span class="font-display text-xl font-bold tracking-[-.1em] text-ez-lime">EZ</span>
+            <span class="absolute -bottom-1 -right-1 rounded bg-ez-ink px-1 text-[7px] font-extrabold text-white">MY</span>
+          </div>
+          <label class="min-w-0">
+            <span class="flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-[.13em] text-slate-400">
+              <svg viewBox="0 0 24 24" class="h-3 w-3 text-ez-violet" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg> Campus hub
+            </span>
+            <select id="campusSelector" onchange="handleCampusChange(this.value)" class="max-w-[180px] truncate bg-transparent text-xs font-extrabold text-slate-900 outline-none">
+              <option>UM / Bangsar South</option><option selected>Subang / Sunway</option><option>UniKL / KL City</option>
+            </select>
+          </label>
+        </div>
+        <button onclick="switchTab('wallet')" class="flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1.5 text-[9px] font-extrabold text-emerald-800">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> PASS ACTIVE
+        </button>
+      </header>
+      <header id="merchantHeader" class="hidden shrink-0 items-center justify-between bg-ez-ink px-4 py-3 text-white">
+        <div class="flex items-center gap-2.5"><span class="grid h-9 w-9 place-items-center rounded-xl bg-ez-lime font-display text-xs font-bold text-ez-ink">BIZ</span><div><p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Partner console</p><p class="text-xs font-extrabold">Brew & Bean · SS15</p></div></div>
+        <span class="rounded-full bg-emerald-400/15 px-2.5 py-1 text-[9px] font-bold text-emerald-300">● LIVE</span>
+      </header>
+
+      <nav id="wideNav" class="hidden shrink-0 items-center justify-between border-b border-slate-100 bg-white px-5 py-2.5">
+        <div class="flex items-center gap-1" id="wideNavLinks"></div>
+        <span class="text-[10px] font-semibold text-slate-400">Built for campus life in Malaysia</span>
+      </nav>
+      <main id="mainContent" class="no-scrollbar relative flex-1 overflow-y-auto bg-ez-paper">
+        <section id="tab-discover" class="space-y-5 px-4 pb-6 pt-4">
+          <div class="flex items-end justify-between gap-2">
+            <div><p class="text-[10px] font-bold uppercase tracking-[.18em] text-ez-violet">Good perks, closer</p><h1 class="mt-1 font-display text-[25px] font-bold leading-tight tracking-tight">Your campus,<br><span id="feedCampusLabel" class="text-ez-violet">UM / Bangsar South</span></h1></div>
+            <div class="mb-1 rounded-2xl bg-ez-lime px-3 py-2 text-right"><p class="text-[8px] font-extrabold uppercase tracking-wider text-slate-600">This sem</p><p class="font-display text-lg font-bold leading-none">RM <span id="discoverSavings">64</span></p></div>
+          </div>
+          <label class="flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-3.5 py-3 shadow-sm focus-within:ring-2 focus-within:ring-violet-200">
+            <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="searchInput" oninput="handleSearch(this.value)" placeholder="Find coffee, printing, tech..." class="w-full bg-transparent text-xs font-medium outline-none placeholder:text-slate-400">
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden text-slate-400" aria-label="Clear search">×</button>
+          </label>
+          <div id="categoryPills" class="no-scrollbar flex gap-2 overflow-x-auto pb-0.5"></div>
+          <section aria-labelledby="flashTitle" class="space-y-3">
+            <div class="flex items-center justify-between"><div><p class="text-[9px] font-extrabold uppercase tracking-[.16em] text-ez-coral">Here for a good time</p><h2 id="flashTitle" class="font-display text-base font-bold">Campus Flash Drops <span class="text-ez-coral">✳</span></h2></div><span class="flex items-center gap-1 text-[10px] font-bold text-slate-400"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-ez-coral"></span> Live now</span></div>
+            <div id="flashCarousel" class="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1"></div>
+          </section>
+          <section>
+            <div class="mb-3 flex items-end justify-between gap-2"><div><p class="text-[9px] font-extrabold uppercase tracking-[.16em] text-slate-400">A little closer to campus</p><h2 class="font-display text-lg font-bold">Near <span id="feedHeadingCampus">UM / Bangsar South</span></h2></div><span id="dealCountLabel" class="whitespace-nowrap text-[10px] font-semibold text-slate-400"></span></div>
+            <div id="dealsFeedContainer" class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3"></div>
+          </section>
+        </section>
+
+        <section id="tab-map" class="hidden h-full min-h-[540px] p-3">
+          <div class="campus-map relative h-full min-h-[520px] overflow-hidden rounded-[26px] border border-slate-200">
+            <div class="absolute left-[8%] top-[17%] rounded-2xl border border-emerald-200 bg-emerald-50/90 px-3 py-2 text-[10px] font-extrabold text-emerald-800">🎓 University campus <span class="block text-[9px] font-medium">Walkable zone</span></div>
+            <div class="absolute left-[16%] top-[49%] h-6 w-[78%] -rotate-[12deg] rounded-full bg-slate-300/90 text-center text-[8px] font-bold uppercase tracking-widest leading-6 text-slate-600">Main campus road · LRT connection</div>
+            <div class="absolute bottom-[19%] right-[8%] rounded-2xl border border-violet-200 bg-violet-50/90 px-3 py-2 text-[10px] font-extrabold text-violet-800">☕ Campus café lane <span class="block text-[9px] font-medium">Popular student spots</span></div>
+            <div class="absolute left-4 right-4 top-4 z-10 rounded-xl border border-white bg-white/95 px-3 py-2 text-[10px] font-bold shadow-sm">Tap a pin to preview a nearby student perk</div>
+            <div id="mapPinsContainer" class="absolute inset-0"></div>
+            <div id="mapPreviewCard" class="absolute bottom-4 left-3 right-3 z-10"></div>
+          </div>
+        </section>
+
+        <section id="tab-wallet" class="hidden space-y-4 p-4 pb-6">
+          <div class="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-ez-violet via-[#5037ce] to-ez-ink p-5 text-white shadow-xl">
+            <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-ez-lime/20 blur-2xl"></div>
+            <div class="relative flex items-start justify-between"><div><p class="font-display text-xl font-bold text-ez-lime">EZ PASS</p><p class="mt-1 text-[10px] text-violet-100">Verified student · Sunway University</p></div><span class="rounded-full bg-white/15 px-2.5 py-1 text-[9px] font-bold">✓ VERIFIED</span></div>
+            <div class="relative mt-8 flex items-end justify-between"><div><p class="text-[9px] font-bold uppercase tracking-widest text-violet-200">Cardholder</p><p class="mt-1 text-sm font-extrabold">Aiman Aqil Fairuz</p><p class="mt-1 font-mono text-[10px] text-violet-200">ID · MY-EZ-2026-882</p></div><div class="rounded-2xl border border-white/15 bg-black/20 px-3 py-2 text-right"><p class="text-[8px] font-bold uppercase tracking-wider text-ez-lime">Saved this sem</p><p class="font-display text-xl font-bold">RM <span id="walletSavedAmount">64.00</span></p></div></div>
+            <div class="relative mt-5 flex items-center justify-between border-t border-white/20 pt-3 text-[9px] text-violet-100"><span>● Active until Dec 2026</span><span class="font-bold text-ez-lime">Student perks, unlocked</span></div>
+          </div>
+          <div class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><div class="flex justify-between text-xs font-extrabold"><span>Semester savings</span><span class="text-emerald-600">Keep it going</span></div><div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[82%] rounded-full bg-gradient-to-r from-ez-violet to-ez-lime"></div></div><p class="mt-2 text-[10px] text-slate-500">You've saved <strong class="text-slate-800">RM <span id="walletSavedFoot">64.00</span></strong> with student-only deals.</p></div>
+          <div><div class="mb-2 flex items-center justify-between"><h2 class="font-display text-base font-bold">Saved deals</h2><span id="savedCountBadge" class="rounded-full bg-violet-50 px-2.5 py-1 text-[9px] font-bold text-ez-violet"></span></div><div id="savedDealsContainer" class="space-y-2"></div></div>
+          <div><div class="mb-2 flex items-center justify-between"><h2 class="font-display text-base font-bold">Recently redeemed</h2><span id="redeemedCountBadge" class="text-[10px] font-semibold text-slate-400"></span></div><div id="redeemedDealsContainer" class="space-y-2"></div></div>
+        </section>
+
+        <section id="tab-profile" class="hidden space-y-4 p-4 pb-6">
+          <div class="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><div class="grid h-12 w-12 place-items-center rounded-2xl bg-violet-100 font-display text-lg font-bold text-ez-violet">AA</div><div><p class="text-sm font-extrabold">Aiman Aqil <span class="text-emerald-600">✓</span></p><p class="text-[10px] text-slate-500">Sunway University · Student member</p><p class="mt-1 text-[9px] font-bold text-ez-violet">12 redemptions · Member since 2026</p></div></div>
+          <div class="rounded-[22px] bg-ez-ink p-4 text-white"><span class="rounded-md bg-ez-lime px-2 py-1 text-[8px] font-extrabold uppercase text-ez-ink">Live pitch feature</span><h2 class="mt-3 font-display text-lg font-bold">Merchant Partner Demo</h2><p class="mt-1 text-[10px] leading-relaxed text-slate-300">Show how local businesses publish student perks, verify a live redemption PIN and bring students through the door.</p><button onclick="setMode('merchant')" class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-ez-lime py-3 text-xs font-extrabold text-ez-ink">Open merchant console <span>→</span></button></div>
+          <div class="divide-y divide-slate-100 rounded-2xl border border-slate-100 bg-white text-xs font-semibold"><div class="flex justify-between p-4"><span>Student verification</span><span class="text-emerald-600">Approved ✓</span></div><div class="flex justify-between p-4"><span>Campus alerts</span><input type="checkbox" checked class="accent-ez-violet"></div><div class="flex justify-between p-4"><span>Campus location</span><span class="text-slate-400">Malaysia</span></div></div>
+        </section>
+
+        <section id="tab-merchant" class="hidden space-y-4 p-4 pb-6">
+          <div class="rounded-[24px] bg-ez-ink p-5 text-white"><p class="text-[9px] font-extrabold uppercase tracking-[.18em] text-ez-lime">Merchant partner · SS15</p><h1 class="mt-2 font-display text-2xl font-bold">Good students.<br>Good business.</h1><p class="mt-2 text-[11px] text-slate-300">A simple way to turn nearby campus life into repeat visits.</p><div class="mt-5 grid grid-cols-2 gap-3"><div class="rounded-2xl bg-white/10 p-3"><p class="text-[9px] font-bold uppercase tracking-wider text-slate-300">Student redemptions</p><p class="mt-1 font-display text-2xl font-bold">148</p><p class="text-[9px] text-emerald-300">↑ 23% this week</p></div><div class="rounded-2xl bg-white/10 p-3"><p class="text-[9px] font-bold uppercase tracking-wider text-slate-300">Peak student hour</p><p class="mt-1 font-display text-2xl font-bold">1–2 PM</p><p class="text-[9px] text-slate-300">Lunch break rush</p></div></div></div>
+          <div class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><div class="mb-3 flex items-center justify-between"><div><h2 class="text-sm font-extrabold">Your live offers</h2><p class="text-[9px] text-slate-500">Choose what students see</p></div><span id="offerCount" class="rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-bold text-emerald-700">2 ACTIVE</span></div>
+            <label class="flex cursor-pointer items-center justify-between border-t border-slate-100 py-3"><span><span class="block text-xs font-bold">Permanent perk</span><span class="text-[9px] text-slate-500">RM2 off any iced drink</span></span><span class="flex items-center gap-2"><span id="permanentState" class="text-[9px] font-bold text-emerald-600">Active</span><input id="permanentToggle" type="checkbox" checked onchange="toggleOffer('permanent',this.checked)" class="h-4 w-4 accent-ez-violet"></span></label>
+            <label class="flex cursor-pointer items-center justify-between border-t border-slate-100 py-3"><span><span class="block text-xs font-bold">Flash drop</span><span class="text-[9px] text-slate-500">20% off, limited time</span></span><span class="flex items-center gap-2"><span id="flashState" class="text-[9px] font-bold text-emerald-600">Active</span><input id="flashToggle" type="checkbox" checked onchange="toggleOffer('flash',this.checked)" class="h-4 w-4 accent-ez-violet"></span></label>
+          </div>
+          <div class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><div class="flex items-center justify-between"><div><h2 class="text-sm font-extrabold">Verify a student</h2><p class="text-[9px] text-slate-500">Enter their 4-digit EZ Pass PIN</p></div><span class="rounded-lg bg-violet-50 px-2 py-1 font-mono text-[10px] font-bold text-ez-violet">DEMO: 4821</span></div><form onsubmit="verifyPin(event)" class="mt-4 flex gap-2"><input id="merchantPinInput" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" aria-label="4-digit student PIN" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-center font-mono text-lg font-bold tracking-[.4em] outline-none focus:border-ez-violet"><button class="rounded-xl bg-ez-violet px-4 text-xs font-extrabold text-white">Verify</button></form><p id="pinResult" class="mt-2 min-h-4 text-[10px] font-bold" aria-live="polite"></p></div>
+          <button onclick="setMode('student')" class="w-full rounded-xl border border-slate-200 bg-white py-3 text-xs font-bold text-slate-700">← Back to Student View</button>
+        </section>
+      </main>
+
+      <nav id="bottomNav" class="z-20 grid shrink-0 grid-cols-4 border-t border-slate-100 bg-white px-1 pb-1 pt-2 shadow-[0_-8px_24px_#0f172a0a]"></nav>
+    </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- SMARTPHONE FRAME (390px x 844px)                          -->
-  <!-- ========================================================= -->
-  <div class="relative w-[390px] h-[844px] bg-ez-surface rounded-[48px] shadow-[0_25px_70px_-15px_rgba(0,0,0,0.75)] border-[10px] border-slate-950 overflow-hidden flex flex-col select-none ring-1 ring-white/15">
+  <div id="detailModal" class="fixed inset-0 z-40 hidden items-end justify-center bg-slate-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="detailTitle"></div>
+  <div id="redeemModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="redeemTitle"></div>
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 translate-y-4 rounded-full bg-ez-ink px-4 py-2.5 text-xs font-bold text-white opacity-0 shadow-xl transition"></div>
 
-    <!-- iOS Status Bar + Dynamic Island -->
-    <div class="bg-white px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-bold text-slate-900 z-30 shrink-0">
-      <span>9:41</span>
-      <div class="w-24 h-5 bg-slate-950 rounded-full flex items-center justify-end px-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-500/80"></span>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <i data-lucide="signal" class="w-3.5 h-3.5"></i>
-        <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
-        <i data-lucide="battery-full" class="w-4 h-4"></i>
-      </div>
-    </div>
+  <script>
+    const deals = [
+      { id:'bean', merchant:'Brew & Bean', offer:'RM2 off any iced drink', discount:'RM2 OFF', category:'Drinks', tier:'PERMANENT', distance:'4 min walk', area:'Subang / Sunway', color:'from-amber-100 to-orange-50', icon:'☕', saving:2, pin:[67,38] },
+      { id:'bowl', merchant:'Nasi Lemak Lab', offer:'Free teh tarik with a set meal', discount:'FREE DRINK', category:'Food', tier:'1X WELCOME', distance:'6 min walk', area:'Subang / Sunway', color:'from-lime-100 to-emerald-50', icon:'🍛', saving:3, pin:[30,57] },
+      { id:'print', merchant:'PrintHaus', offer:'20% off your first print order', discount:'20% OFF', category:'Printing', tier:'1X WELCOME', distance:'5 min walk', area:'UM / Bangsar South', color:'from-blue-100 to-cyan-50', icon:'🖨️', saving:4, pin:[38,45] },
+      { id:'boba', merchant:'Boba Social', offer:'Buy 1, get 1 on brown sugar milk tea', discount:'BUY 1 GET 1', category:'Drinks', tier:'FLASH', distance:'3 min walk', area:'Subang / Sunway', color:'from-pink-100 to-rose-50', icon:'🧋', saving:8, flashMinutes:18, pin:[72,61] },
+      { id:'byte', merchant:'Byte Tech', offer:'RM15 off accessories over RM80', discount:'RM15 OFF', category:'Tech', tier:'PERMANENT', distance:'9 min walk', area:'UniKL / KL City', color:'from-violet-100 to-indigo-50', icon:'🎧', saving:15, pin:[58,32] },
+      { id:'kopi', merchant:'Kopi Kita', offer:'Student lunch set from RM9.90', discount:'RM3 OFF', category:'Food', tier:'PERMANENT', distance:'7 min walk', area:'UM / Bangsar South', color:'from-orange-100 to-amber-50', icon:'🍜', saving:3, pin:[23,67] },
+      { id:'snap', merchant:'Snap & Go Studio', offer:'RM10 off a graduation portrait', discount:'RM10 OFF', category:'Tech', tier:'1X WELCOME', distance:'11 min walk', area:'UniKL / KL City', color:'from-fuchsia-100 to-purple-50', icon:'📸', saving:10, pin:[80,45] },
+      { id:'copy', merchant:'Campus Copy', offer:'50 pages of black & white printing for RM5', discount:'RM2 OFF', category:'Printing', tier:'PERMANENT', distance:'2 min walk', area:'UM / Bangsar South', color:'from-sky-100 to-blue-50', icon:'📄', saving:2, pin:[48,28] }
+    ];
+    const campuses = ['UM / Bangsar South','Subang / Sunway','UniKL / KL City'];
+    const categories = ['All','Food','Drinks','Printing','Tech'];
+    const tabs = [{id:'discover',label:'Discover',icon:'⌂'},{id:'map',label:'Map',icon:'⌖'},{id:'wallet',label:'EZ Pass',icon:'▣'},{id:'profile',label:'Profile',icon:'○'}];
+    const savedSet = new Set(JSON.parse(localStorage.getItem('ez-saved') || '["bean","boba","print"]'));
+    const redeemed = JSON.parse(localStorage.getItem('ez-redeemed') || '[]');
+    let activeCategory = 'All', searchTerm = '', currentTab = 'discover', isMerchant = false, viewport = 'mobile';
+    const activeOffers = { permanent:true, flash:true };
+    let activePin = '4821', redeemUntil = 0, selectedMapDeal = deals[0], toastTimeout;
 
-    <!-- TOP STICKY HEADER (Student Mode) -->
-    <header id="studentHeader" class="bg-white px-4 pt-1 pb-3 border-b border-slate-100 flex items-center justify-between shrink-0 z-20">
-      <div class="flex items-center gap-2.5">
-        <!-- Bold EZ Logo -->
-        <div class="w-10 h-10 rounded-2xl bg-ez-violet flex items-center justify-center shadow-md shadow-indigo-500/20 relative">
-          <span class="font-display font-bold text-xl tracking-tighter text-ez-lime">EZ</span>
-          <span class="absolute -bottom-1 -right-1 bg-slate-900 text-white text-[8px] font-extrabold px-1 rounded">MY</span>
-        </div>
-        <!-- Campus Selector -->
-        <div>
-          <div class="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            <i data-lucide="map-pin" class="w-3 h-3 text-ez-violet"></i>
-            <span>Campus Hub</span>
-          </div>
-          <select id="campusSelector" onchange="handleCampusChange(this.value)" class="text-xs font-extrabold text-slate-900 bg-transparent focus:outline-none cursor-pointer pr-1">
-            <option value="Subang / Sunway">Subang / Sunway</option>
-            <option value="UM / Bangsar South">UM / Bangsar South</option>
-            <option value="Cyberjaya / MMU">Cyberjaya / MMU</option>
-            <option value="Shah Alam / UiTM">Shah Alam / UiTM</option>
-          </select>
-        </div>
-      </div>
+    const iconSvg = (name, cls='h-4 w-4') => {
+      const paths = {
+        discover:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+        map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/>',
+        wallet:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18m-5 5h.01"/>',
+        profile:'<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+        heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/>'
+      };
+      return `<svg viewBox="0 0 24 24" class="${cls}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || ''}</svg>`;
+    };
+    const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const money = value => Number(value).toFixed(2);
+    const tierClass = tier => tier === 'FLASH' ? 'bg-rose-100 text-rose-700' : tier === '1X WELCOME' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800';
+    function currentDeals() {
+      return deals.filter(deal => deal.area === document.getElementById('campusSelector').value &&
+        (activeCategory === 'All' || deal.category === activeCategory) &&
+        `${deal.merchant} ${deal.offer} ${deal.category}`.toLowerCase().includes(searchTerm.toLowerCase()));
+    }
+    function renderCategories() {
+      document.getElementById('categoryPills').innerHTML = categories.map(category => `<button onclick="setCategory('${category}')" class="shrink-0 rounded-full border px-3.5 py-2 text-[10px] font-bold transition ${activeCategory === category ? 'border-ez-ink bg-ez-ink text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-400'}">${category}</button>`).join('');
+    }
+    function dealCard(deal, compact=false) {
+      const saved = savedSet.has(deal.id);
+      return `<article class="group overflow-hidden rounded-[20px] border border-slate-100 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${compact?'min-w-[220px]':''}">
+        <button onclick="openDeal('${deal.id}')" class="block w-full text-left">
+          <div class="relative flex h-[92px] items-center justify-center bg-gradient-to-br ${deal.color}"><span class="text-[42px] drop-shadow-sm">${deal.icon}</span><span class="absolute left-3 top-3 rounded-full px-2 py-1 text-[8px] font-extrabold ${tierClass(deal.tier)}">${deal.tier}</span><span class="absolute bottom-3 right-3 rounded-lg bg-white px-2 py-1 font-display text-xs font-bold text-ez-violet shadow-sm">${deal.discount}</span></div>
+          <div class="p-3.5"><div class="flex items-start justify-between gap-2"><div><h3 class="text-xs font-extrabold">${deal.merchant}</h3><p class="mt-1 text-[10px] leading-snug text-slate-500">${deal.offer}</p></div><span class="mt-0.5 shrink-0 text-[9px] text-slate-400">${deal.category}</span></div><div class="mt-3 flex items-center gap-1 text-[9px] font-semibold text-slate-400"><span class="text-ez-violet">↗</span>${deal.distance}</div></div>
+        </button>
+        <button onclick="toggleSave('${deal.id}')" class="mx-3 mb-3 flex items-center gap-1.5 rounded-lg border border-slate-100 px-2.5 py-1.5 text-[9px] font-bold ${saved?'border-violet-100 bg-violet-50 text-ez-violet':'text-slate-500'}">${iconSvg('heart','h-3.5 w-3.5')} ${saved?'Saved':'Save deal'}</button>
+      </article>`;
+    }
+    function renderDeals() {
+      const filtered = currentDeals();
+      document.getElementById('dealsFeedContainer').innerHTML = filtered.length ? filtered.map(deal => dealCard(deal)).join('') : '<div class="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center md:col-span-2 xl:col-span-3"><p class="text-sm font-bold">No deals found just yet</p><p class="mt-1 text-[10px] text-slate-500">Try another category or search.</p></div>';
+      document.getElementById('dealCountLabel').textContent = `${filtered.length} ${filtered.length===1?'perk':'perks'} nearby`;
+      const flash = filtered.filter(deal => deal.tier === 'FLASH');
+      document.getElementById('flashCarousel').innerHTML = flash.length ? flash.map(deal => `<button onclick="openDeal('${deal.id}')" class="relative min-w-[220px] overflow-hidden rounded-[20px] bg-gradient-to-br ${deal.color} p-3.5 text-left shadow-sm"><span class="absolute right-3 top-3 text-3xl">${deal.icon}</span><span class="rounded-full bg-rose-600 px-2 py-1 text-[8px] font-extrabold text-white">FLASH DROP</span><p class="mt-3 pr-9 text-xs font-extrabold">${deal.merchant}</p><p class="mt-1 text-[10px] text-slate-600">${deal.offer}</p><p class="mt-3 font-mono text-[10px] font-bold text-rose-700">ENDS IN <span data-countdown="${deal.id}">--:--</span></p></button>`).join('') : '<p class="w-full rounded-2xl border border-dashed border-slate-200 bg-white p-4 text-center text-[10px] text-slate-500">No flash drops in this filter — check back soon.</p>';
+      updateCountdowns();
+    }
+    function renderMap() {
+      const nearby = deals.filter(deal => deal.area === document.getElementById('campusSelector').value);
+      document.getElementById('mapPinsContainer').innerHTML = nearby.map(deal => `<button onclick="selectMapDeal('${deal.id}')" aria-label="Preview ${deal.merchant}" class="absolute z-[2] grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-2xl border-2 border-white bg-ez-violet text-lg shadow-lg transition hover:scale-110" style="left:${deal.pin[0]}%;top:${deal.pin[1]}%">${deal.icon}</button>`).join('');
+      if (!nearby.some(deal => deal.id === selectedMapDeal?.id)) selectedMapDeal = nearby[0];
+      renderMapPreview();
+    }
+    function renderMapPreview() {
+      const deal = selectedMapDeal;
+      document.getElementById('mapPreviewCard').innerHTML = deal ? `<button onclick="openDeal('${deal.id}')" class="flex w-full items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3 text-left shadow-lg"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${deal.color} text-2xl">${deal.icon}</span><span class="min-w-0 flex-1"><span class="block text-xs font-extrabold">${deal.merchant}</span><span class="mt-0.5 block truncate text-[9px] text-slate-500">${deal.offer}</span><span class="mt-1 block text-[9px] font-bold text-ez-violet">${deal.distance} · ${deal.discount}</span></span><span class="text-lg text-slate-400">›</span></button>` : '<div class="rounded-xl bg-white p-4 text-center text-xs">No nearby perks yet.</div>';
+    }
+    function renderWallet() {
+      const saved = deals.filter(deal => savedSet.has(deal.id));
+      document.getElementById('savedCountBadge').textContent = `${saved.length} saved`;
+      document.getElementById('savedDealsContainer').innerHTML = saved.length ? saved.map(deal => savedRow(deal, true)).join('') : '<p class="rounded-xl bg-white p-4 text-[10px] text-slate-500">Save a perk from Discover to find it here.</p>';
+      document.getElementById('redeemedCountBadge').textContent = `${redeemed.length} used`;
+      document.getElementById('redeemedDealsContainer').innerHTML = redeemed.length ? redeemed.slice().reverse().map(entry => {const deal=deals.find(item=>item.id===entry.id); return deal?`<div class="flex items-center justify-between rounded-xl bg-white p-3 text-[10px]"><span><strong>${deal.merchant}</strong><span class="ml-2 text-slate-400">${escapeHTML(entry.date)}</span></span><span class="font-bold text-emerald-600">− RM${money(deal.saving)}</span></div>`:''}).join('') : '<p class="rounded-xl bg-white p-4 text-[10px] text-slate-500">Your first redemption will show up here.</p>';
+      const total = 64 + redeemed.reduce((sum, entry) => {const deal=deals.find(item=>item.id===entry.id); return sum+(deal?.saving||0)},0);
+      document.getElementById('walletSavedAmount').textContent = money(total);
+      document.getElementById('walletSavedFoot').textContent = money(total);
+      document.getElementById('discoverSavings').textContent = Math.round(total);
+    }
+    function savedRow(deal, removable=false) {
+      return `<div class="flex items-center gap-3 rounded-xl border border-slate-100 bg-white p-3"><span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br ${deal.color} text-xl">${deal.icon}</span><button onclick="openDeal('${deal.id}')" class="min-w-0 flex-1 text-left"><span class="block truncate text-[10px] font-extrabold">${deal.merchant}</span><span class="mt-0.5 block truncate text-[9px] text-slate-500">${deal.offer}</span></button>${removable?`<button onclick="toggleSave('${deal.id}')" aria-label="Remove ${deal.merchant} from saved" class="p-1 text-slate-400">${iconSvg('heart','h-4 w-4')}</button>`:''}</div>`;
+    }
+    function renderNav() {
+      document.getElementById('bottomNav').innerHTML = tabs.map(tab => `<button onclick="switchTab('${tab.id}')" class="flex flex-col items-center gap-1 px-1 py-1.5 text-[9px] font-bold ${currentTab===tab.id?'text-ez-violet':'text-slate-400'}">${iconSvg(tab.id,'h-[18px] w-[18px]')}<span>${tab.label}</span></button>`).join('');
+      document.getElementById('wideNavLinks').innerHTML = tabs.map(tab => `<button onclick="switchTab('${tab.id}')" class="rounded-xl px-3 py-2 text-[10px] font-bold ${currentTab===tab.id?'bg-violet-50 text-ez-violet':'text-slate-500 hover:bg-slate-50'}">${tab.label}</button>`).join('');
+    }
+    function refresh() { renderCategories(); renderDeals(); renderMap(); renderWallet(); renderNav(); }
+    function setCategory(category) { activeCategory=category; renderCategories(); renderDeals(); }
+    function handleSearch(value) { searchTerm=value; document.getElementById('clearSearchBtn').classList.toggle('hidden',!value); renderDeals(); }
+    function clearSearch() { document.getElementById('searchInput').value=''; handleSearch(''); }
+    function handleCampusChange(value) {
+      if (!campuses.includes(value)) return;
+      document.getElementById('feedCampusLabel').textContent=value;
+      document.getElementById('feedHeadingCampus').textContent=value;
+      selectedMapDeal = deals.find(deal=>deal.area===value);
+      refresh();
+    }
+    function switchTab(tab) {
+      if (!tabs.some(item=>item.id===tab)) return;
+      currentTab=tab;
+      document.querySelectorAll('#mainContent > section').forEach(section=>section.classList.toggle('hidden',section.id!==`tab-${tab}`));
+      renderNav();
+      document.getElementById('mainContent').scrollTop=0;
+    }
+    function toggleSave(id) {
+      if (savedSet.has(id)) { savedSet.delete(id); showToast('Removed from your saved deals'); }
+      else { savedSet.add(id); showToast('Saved for your next campus run'); }
+      localStorage.setItem('ez-saved',JSON.stringify([...savedSet]));
+      renderDeals(); renderWallet();
+    }
+    function selectMapDeal(id) { selectedMapDeal=deals.find(deal=>deal.id===id); renderMapPreview(); }
+    function openDeal(id) {
+      const deal=deals.find(item=>item.id===id);
+      if (!deal) return;
+      const modal=document.getElementById('detailModal');
+      modal.innerHTML=`<div class="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-[28px] bg-ez-paper shadow-2xl sm:rounded-[28px]"><div class="relative flex h-40 shrink-0 items-center justify-center bg-gradient-to-br ${deal.color}"><span class="text-7xl">${deal.icon}</span><button onclick="closeModal('detailModal')" aria-label="Close deal details" class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-lg">×</button><span class="absolute bottom-4 left-5 rounded-full px-3 py-1 text-[9px] font-extrabold ${tierClass(deal.tier)}">${deal.tier}</span></div><div class="space-y-4 p-5"><div><p class="text-[10px] font-bold uppercase tracking-wider text-ez-violet">${deal.category} · ${deal.distance}</p><h2 id="detailTitle" class="mt-1 font-display text-2xl font-bold">${deal.merchant}</h2><p class="mt-1 text-xs text-slate-500">${deal.offer}</p></div><div class="flex items-center justify-between rounded-2xl bg-white p-4"><div><p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Your student perk</p><p class="mt-1 font-display text-lg font-bold text-ez-violet">${deal.discount}</p></div><button onclick="toggleSave('${deal.id}');openDeal('${deal.id}')" class="rounded-xl border border-slate-200 px-3 py-2 text-[10px] font-bold">${savedSet.has(deal.id)?'♥ Saved':'♡ Save deal'}</button></div><p class="text-[10px] leading-relaxed text-slate-500">Show your EZ Pass and live redemption code to the team at ${deal.merchant}. One redemption per student for this offer.</p><button onclick="startRedemption('${deal.id}')" class="sticky bottom-0 w-full rounded-2xl bg-ez-ink py-4 text-sm font-extrabold text-white shadow-lg shadow-slate-300">Redeem deal <span class="ml-1 text-ez-lime">→</span></button></div></div>`;
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function closeModal(id) { const modal=document.getElementById(id); modal.classList.add('hidden'); modal.classList.remove('flex'); }
+    function qrSvg(seed) {
+      let n=seed.split('').reduce((sum,char)=>sum+char.charCodeAt(0),0)||1, cells='';
+      const size=21;
+      for(let y=0;y<size;y++) for(let x=0;x<size;x++) {
+        n=(n*9301+49297)%233280;
+        const finder=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);
+        const inFinder=(ox,oy)=>x>=ox&&x<ox+7&&y>=oy&&y<oy+7;
+        let on;
+        if(inFinder(0,0)||inFinder(14,0)||inFinder(0,14)) {
+          const ox=x>13?14:0, oy=y>13?14:0, dx=x-ox, dy=y-oy;
+          on=dx===0||dx===6||dy===0||dy===6||(dx>=2&&dx<=4&&dy>=2&&dy<=4);
+        } else on=(n%3!==0);
+        if(on) cells+=`<rect x="${x}" y="${y}" width="1" height="1" rx=".08"/>`;
+      }
+      return `<svg viewBox="0 0 21 21" class="h-36 w-36 rounded-xl bg-white p-2 text-ez-ink" role="img" aria-label="Demo QR redemption code"><rect width="21" height="21" fill="white"/>${cells.replace(/<rect/g,'<rect fill="currentColor"')}</svg>`;
+    }
+    function startRedemption(id) {
+      const deal=deals.find(item=>item.id===id);
+      if(!deal) return;
+      activePin=String(Math.floor(1000+Math.random()*9000));
+      redeemUntil=Date.now()+5*60*1000;
+      closeModal('detailModal');
+      const modal=document.getElementById('redeemModal');
+      modal.innerHTML=`<div class="relative w-full max-w-sm rounded-[28px] bg-white p-6 text-center shadow-2xl"><button onclick="closeModal('redeemModal')" aria-label="Close redemption code" class="absolute right-4 top-4 text-2xl text-slate-400">×</button><p class="text-[9px] font-extrabold uppercase tracking-[.18em] text-ez-violet">EZ live redemption</p><h2 id="redeemTitle" class="mt-1 font-display text-xl font-bold">${deal.merchant}</h2><p class="mt-1 text-[10px] text-slate-500">${deal.discount} · Show this screen in store</p><div class="relative mx-auto mt-5 grid h-44 w-44 place-items-center overflow-hidden rounded-2xl bg-slate-50">${qrSvg(id+activePin)}<span class="scanline absolute left-2 right-2 h-0.5 bg-ez-violet shadow-[0_0_12px_#6748f5]"></span></div><p class="mt-4 text-[9px] font-bold uppercase tracking-widest text-slate-400">Your one-time PIN</p><p id="redemptionPin" class="mt-1 font-display text-4xl font-bold tracking-[.3em] text-ez-ink">${activePin}</p><p class="mt-2 text-[10px] text-slate-500">Expires in <strong id="redeemTimer" class="font-mono text-ez-coral">05:00</strong></p><p class="mt-4 rounded-xl bg-violet-50 px-3 py-2 text-[9px] text-violet-800">Demo code only — merchant verification is simulated.</p><button onclick="completeRedemption('${deal.id}')" class="mt-4 w-full rounded-xl bg-ez-ink py-3 text-xs font-extrabold text-white">Mark as redeemed</button></div>`;
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      updateRedeemTimer();
+    }
+    function completeRedemption(id) {
+      const deal=deals.find(item=>item.id===id);
+      if(!deal) return;
+      redeemed.push({id,date:new Date().toLocaleDateString('en-MY',{day:'numeric',month:'short'})});
+      localStorage.setItem('ez-redeemed',JSON.stringify(redeemed));
+      closeModal('redeemModal'); renderWallet(); showToast(`${deal.merchant} perk redeemed · RM${money(deal.saving)} saved`);
+    }
+    function updateCountdowns() {
+      const now=Date.now();
+      document.querySelectorAll('[data-countdown]').forEach(node=>{
+        const deal=deals.find(item=>item.id===node.dataset.countdown);
+        if(!deal) return;
+        const remaining=Math.max(0,deal.flashEnds-now);
+        node.textContent=`${String(Math.floor(remaining/60000)).padStart(2,'0')}:${String(Math.floor(remaining/1000)%60).padStart(2,'0')}`;
+      });
+    }
+    function updateRedeemTimer() {
+      const timer=document.getElementById('redeemTimer');
+      if(!timer) return;
+      const left=Math.max(0,redeemUntil-Date.now());
+      timer.textContent=`${String(Math.floor(left/60000)).padStart(2,'0')}:${String(Math.floor(left/1000)%60).padStart(2,'0')}`;
+      if(left===0) { timer.textContent='EXPIRED'; document.getElementById('redemptionPin').textContent='----'; }
+    }
+    function showToast(message) {
+      const toast=document.getElementById('toast');
+      toast.textContent=message; toast.classList.remove('opacity-0','translate-y-4'); toast.classList.add('opacity-100','translate-y-0');
+      clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>{toast.classList.add('opacity-0','translate-y-4');toast.classList.remove('opacity-100','translate-y-0')},2200);
+    }
+    function setMode(mode) {
+      isMerchant=mode==='merchant';
+      document.getElementById('modeBadge').textContent=isMerchant?'Merchant View':'Student View';
+      document.getElementById('studentModeBtn').className=`rounded-lg px-3 py-1.5 text-[11px] font-bold transition ${!isMerchant?'bg-ez-lime text-ez-ink':'text-slate-300'}`;
+      document.getElementById('merchantModeBtn').className=`rounded-lg px-3 py-1.5 text-[11px] font-bold transition ${isMerchant?'bg-ez-lime text-ez-ink':'text-slate-300'}`;
+      document.getElementById('studentHeader').classList.toggle('hidden',isMerchant);
+      document.getElementById('merchantHeader').classList.toggle('hidden',!isMerchant);
+      document.getElementById('bottomNav').classList.toggle('hidden',isMerchant||viewport==='wide');
+      document.getElementById('wideNav').classList.toggle('hidden',isMerchant||viewport!=='wide');
+      document.querySelectorAll('#mainContent > section').forEach(section=>section.classList.toggle('hidden',section.id!==(isMerchant?'tab-merchant':`tab-${currentTab}`)));
+      document.getElementById('statusBar').classList.toggle('hidden',viewport==='wide');
+      renderNav();
+    }
+    function setViewport(mode) {
+      viewport=mode;
+      const shell=document.getElementById('appShell');
+      const wide=mode==='wide';
+      shell.classList.toggle('phone-frame',!wide);
+      shell.classList.toggle('rounded-[42px]',!wide);
+      shell.classList.toggle('border-[9px]',!wide);
+      shell.classList.toggle('h-[min(844px,calc(100dvh-112px))]',!wide);
+      shell.classList.toggle('min-h-[620px]',!wide);
+      shell.classList.toggle('w-[min(390px,calc(100vw-24px))]',!wide);
+      shell.classList.toggle('max-w-6xl',wide);
+      shell.classList.toggle('w-full',wide);
+      shell.classList.toggle('min-h-[720px]',wide);
+      shell.classList.toggle('h-[min(900px,calc(100dvh-120px))]',wide);
+      shell.classList.toggle('rounded-[28px]',wide);
+      shell.classList.toggle('border-0',wide);
+      document.getElementById('statusBar').classList.toggle('hidden',wide);
+      document.getElementById('wideNav').classList.toggle('hidden',!wide||isMerchant);
+      document.getElementById('mobileViewBtn').className=`rounded-lg px-3 py-1.5 text-[11px] font-bold transition ${!wide?'bg-ez-lime text-ez-ink':'text-slate-300'}`;
+      document.getElementById('wideViewBtn').className=`rounded-lg px-3 py-1.5 text-[11px] font-bold transition ${wide?'bg-ez-lime text-ez-ink':'text-slate-300'}`;
+      if(!isMerchant) document.getElementById('bottomNav').classList.toggle('hidden',wide);
+      document.getElementById('mainContent').classList.toggle('md:px-5',wide);
+      document.getElementById('mainContent').classList.toggle('xl:px-8',wide);
+      document.getElementById('tab-discover').classList.toggle('md:space-y-6',wide);
+      setMode(isMerchant?'merchant':'student');
+    }
+    function toggleOffer(type,enabled) {
+      activeOffers[type]=enabled;
+      const state=document.getElementById(`${type}State`);
+      state.textContent=enabled?'Active':'Paused';
+      state.className=`text-[9px] font-bold ${enabled?'text-emerald-600':'text-slate-400'}`;
+      const count=Object.values(activeOffers).filter(Boolean).length;
+      document.getElementById('offerCount').textContent=`${count} ACTIVE`;
+      document.getElementById('offerCount').className=`rounded-full px-2 py-1 text-[9px] font-bold ${count?'bg-emerald-50 text-emerald-700':'bg-slate-100 text-slate-500'}`;
+      showToast(`${type==='flash'?'Flash drop':'Permanent perk'} ${enabled?'activated':'paused'}`);
+    }
+    function verifyPin(event) {
+      event.preventDefault();
+      const input=document.getElementById('merchantPinInput');
+      const result=document.getElementById('pinResult');
+      if(!/^\d{4}$/.test(input.value)) { result.textContent='Enter a valid 4-digit PIN.'; result.className='mt-2 min-h-4 text-[10px] font-bold text-rose-600'; return; }
+      const isValid=input.value===activePin||input.value==='4821';
+      result.textContent=isValid?'✓ PIN verified — student pass is active.':'That PIN is not valid. Try the demo PIN 4821.';
+      result.className=`mt-2 min-h-4 text-[10px] font-bold ${isValid?'text-emerald-600':'text-rose-600'}`;
+    }
 
-      <!-- Pass Active Badge -->
-      <button onclick="switchTab('wallet')" class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 rounded-full hover:bg-emerald-100 transition">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-        <span class="text-[11px] font-extrabold text-emerald-800">PASS ACTIVE</span>
-      </button>
-    </header>
-
-    <!-- TOP STICKY HEADER (Merchant Mode - Hidden by default) -->
-    <header id="merchantHeader" class="hidden bg-slate-900 text-white px-4 pt-2 pb-3 border-b border-slate-800 items-center justify-between shrink-0 z-20">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-ez-lime text-slate-950 flex items-center justify-center font-display font-extrabold text-sm">
-          BIZ
-        </div>
-        <div>
-          <p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Merchant Partner Console</p>
-          <h2 class="text-xs font-extrabold text-white">Brew & Bean SS15 Subang</h2>
-        </div>
-      </div>
-      <button onclick="toggleMerchantMode()" class="text-[11px] font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-1.5 rounded-xl text-ez-lime flex items-center gap-1">
-        <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
-        Student View
-      </button>
-    </header>
-
-    <!-- ========================================================= -->
-    <!-- MAIN SCROLLABLE CONTENT AREA                              -->
-    <!-- ========================================================= -->
-    <main class="flex-1 overflow-y-auto no-scrollbar relative bg-ez-surface pb-24">
-
-      <!-- ======================================================= -->
-      <!-- TAB 1: DISCOVER (HOME)                                  -->
-      <!-- ======================================================= -->
-      <section id="tab-discover" class="space-y-4 pt-3">
-        
-        <!-- Search Bar -->
-        <div class="px-4">
-          <div class="relative flex items-center">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none"></i>
-            <input 
-              id="searchInput"
-              oninput="handleSearch(this.value)"
-              type="text" 
-              placeholder="Search nasi lemak, boba, printing, gym..." 
-              class="w-full pl-9 pr-9 py-2.5 bg-white border border-slate-200/80 rounded-2xl text-xs font-medium text-slate-800 placeholder:text-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-ez-violet"
-            />
-            <button onclick="clearSearch()" id="clearSearchBtn" class="hidden absolute right-3 text-slate-400 hover:text-slate-600">
-              <i data-lucide="x-circle" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Klub Offer Type Explainer Banner -->
-        <div class="px-4">
-          <div class="bg-slate-900 text-white p-3 rounded-[20px] flex items-center justify-between shadow-sm">
-            <div class="space-y-0.5">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-ez-lime">Klub-Style Student Perks</p>
-              <p class="text-[11px] text-slate-300">Stack unlimited daily perks + high-value 1x welcomes.</p>
-            </div>
-            <div class="flex flex-col gap-1 items-end shrink-0">
-              <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">∞ PERMANENT</span>
-              <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">★ 1X WELCOME</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Category Filter Pills -->
-        <div class="px-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryPillsContainer">
-          <!-- Populated by JS -->
-        </div>
-
-        <!-- Featured FLASH DEALS Horizontal Carousel -->
-        <div class="space-y-2">
-          <div class="px-4 flex items-center justify-between">
-            <div class="flex items-center gap-1.5">
-              <span class="w-5 h-5 rounded-lg bg-ez-coral/15 text-ez-coral flex items-center justify-center">
-                <i data-lucide="zap" class="w-3.5 h-3.5 fill-current"></i>
-              </span>
-              <h2 class="text-sm font-extrabold text-slate-900 tracking-tight">Campus Flash Drops</h2>
-            </div>
-            <span class="text-[11px] font-bold text-ez-coral flex items-center gap-1">
-              <i data-lucide="clock" class="w-3 h-3"></i> Live timers
-            </span>
-          </div>
-
-          <div id="flashCarousel" class="flex gap-3 overflow-x-auto no-scrollbar px-4 pb-1">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-
-        <!-- Main Scrollable Feed -->
-        <div class="px-4 space-y-3 pt-1">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-extrabold text-slate-900 tracking-tight">Near <span id="feedCampusLabel" class="text-ez-violet">Subang / Sunway</span></h2>
-            <span id="dealCountLabel" class="text-[11px] font-semibold text-slate-400">7 deals available</span>
-          </div>
-
-          <!-- Feed Container -->
-          <div id="dealsFeedContainer" class="space-y-3.5 pb-4">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- TAB 2: INTERACTIVE CAMPUS MAP                           -->
-      <!-- ======================================================= -->
-      <section id="tab-map" class="hidden h-[680px] relative overflow-hidden select-none">
-        <div class="w-full h-full campus-map-bg relative overflow-hidden">
-          
-          <!-- University Zone Overlay -->
-          <div class="absolute top-10 left-5 right-5 h-28 bg-emerald-500/10 border-2 border-dashed border-emerald-600/30 rounded-3xl flex items-start justify-between p-3">
-            <span class="bg-emerald-700 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow">🎓 Sunway & Monash Main Gate</span>
-            <span class="text-[10px] font-bold text-emerald-800 bg-white/80 px-2 py-0.5 rounded-md">Walkable Zone</span>
-          </div>
-
-          <!-- Stylized BRT Line / Highway -->
-          <div class="absolute top-44 -left-6 -right-6 h-7 bg-slate-300/80 -rotate-6 flex items-center justify-around text-[9px] font-extrabold text-slate-500 tracking-widest uppercase shadow-inner">
-            <span>BRT Sunway Line</span>
-            <span>•</span>
-            <span>Persiaran Kewajipan</span>
-          </div>
-
-          <!-- SS15 Commercial Hub Zone -->
-          <div class="absolute bottom-36 left-6 right-6 h-52 bg-indigo-500/10 border-2 border-dashed border-indigo-500/30 rounded-3xl flex items-end justify-between p-3">
-            <span class="text-[10px] font-bold text-indigo-900 bg-white/80 px-2 py-0.5 rounded-md">SS15 LRT Station</span>
-            <span class="bg-ez-violet text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow">🧋 SS15 Boba & Café Street</span>
-          </div>
-
-          <!-- Map Filter Pill Bar -->
-          <div class="absolute top-3 left-4 right-4 flex items-center justify-between bg-white/95 backdrop-blur px-3 py-2 rounded-2xl shadow-md border border-slate-200/70 z-10">
-            <div class="flex items-center gap-1.5 text-[11px] font-extrabold text-slate-800">
-              <i data-lucide="compass" class="w-4 h-4 text-ez-violet"></i>
-              <span>Tap any pin to preview student deal</span>
-            </div>
-            <span class="text-[10px] font-bold bg-ez-lime px-2 py-0.5 rounded-md text-slate-900">6 Pins</span>
-          </div>
-
-          <!-- Dynamic Pins Container -->
-          <div id="mapPinsContainer" class="absolute inset-0">
-            <!-- Rendered by JS -->
-          </div>
-
-          <!-- Bottom Quick Preview Card on Map -->
-          <div id="mapPreviewCard" class="absolute bottom-5 left-4 right-4 bg-white rounded-[20px] p-3.5 shadow-xl border border-slate-100 z-20 transition-all duration-200">
-            <!-- Populated by JS when pin clicked -->
-          </div>
-        </div>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- TAB 3: EZ PASS & WALLET                                 -->
-      <!-- ======================================================= -->
-      <section id="tab-wallet" class="hidden p-4 space-y-5">
-        
-        <!-- Digital EZ Student Pass Card -->
-        <div class="relative rounded-[24px] p-5 text-white shadow-xl overflow-hidden bg-gradient-to-br from-ez-violet via-indigo-700 to-slate-900">
-          <!-- Decorative Circles -->
-          <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-ez-lime/20 blur-xl pointer-events-none"></div>
-          <div class="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-ez-coral/20 blur-xl pointer-events-none"></div>
-
-          <div class="flex items-start justify-between relative z-10">
-            <div>
-              <div class="flex items-center gap-1.5">
-                <span class="font-display font-bold text-lg text-ez-lime">EZ PASS</span>
-                <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/15 px-2 py-0.5 rounded-full">Verified Student</span>
-              </div>
-              <p class="text-[11px] text-indigo-200 mt-0.5">Sunway University • BSc Computer Science</p>
-            </div>
-            <div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur flex items-center justify-center border border-white/20">
-              <i data-lucide="shield-check" class="w-5 h-5 text-ez-lime"></i>
-            </div>
-          </div>
-
-          <!-- Student Identity & Savings Row -->
-          <div class="mt-5 flex items-end justify-between relative z-10">
-            <div>
-              <p class="text-[10px] uppercase tracking-wider text-indigo-200 font-semibold">Cardholder</p>
-              <p class="text-sm font-extrabold tracking-tight">AIMAN AQIL FAIRUZ</p>
-              <p class="text-[11px] text-indigo-200 font-mono mt-0.5">ID: #MY-SWY-2026-882</p>
-            </div>
-            <div class="text-right bg-slate-950/40 backdrop-blur px-3 py-2 rounded-2xl border border-white/15">
-              <p class="text-[9px] uppercase tracking-wider text-ez-lime font-bold">Saved This Sem</p>
-              <p class="font-display text-xl font-extrabold text-white" id="walletSavedAmount">RM 64.00</p>
-            </div>
-          </div>
-
-          <!-- Bottom Strip -->
-          <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-[11px] text-indigo-100 relative z-10">
-            <span class="flex items-center gap-1">
-              <span class="w-2 h-2 rounded-full bg-ez-lime"></span>
-              Valid till Dec 2026
-            </span>
-            <span class="font-bold text-ez-lime">RM 4.90/mo Plan • Active</span>
-          </div>
-        </div>
-
-        <!-- Savings Progress Breakdown -->
-        <div class="bg-white p-4 rounded-[20px] border border-slate-100 shadow-sm space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-slate-800">Monthly ROI Goal (RM 50.00)</span>
-            <span class="text-xs font-extrabold text-emerald-600">128% Reached 🎉</span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full bg-gradient-to-r from-ez-violet to-emerald-500 rounded-full" style="width: 100%"></div>
-          </div>
-          <p class="text-[11px] text-slate-500">Your EZ Pass paid for itself <strong class="text-slate-800">13x over</strong> this semester across 9 campus redemptions.</p>
-        </div>
-
-        <!-- Saved "Koupons" / Bookmarked Deals -->
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold text-slate-900">Saved Koupons & Bookmarks</h3>
-            <span id="savedCountBadge" class="text-[11px] font-bold text-ez-violet bg-indigo-50 px-2.5 py-0.5 rounded-full">3 saved</span>
-          </div>
-          <div id="savedDealsContainer" class="space-y-2.5">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- TAB 4: PROFILE & MERCHANT PITCH TOGGLE                  -->
-      <!-- ======================================================= -->
-      <section id="tab-profile" class="hidden p-4 space-y-4">
-        
-        <!-- Student Profile Card -->
-        <div class="bg-white p-4 rounded-[20px] border border-slate-100 shadow-sm flex items-center gap-3.5">
-          <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-ez-violet flex items-center justify-center font-display font-bold text-xl">
-            AA
-          </div>
-          <div class="flex-1">
-            <div class="flex items-center gap-1.5">
-              <h3 class="text-sm font-extrabold text-slate-900">Aiman Aqil</h3>
-              <span class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">.edu.my Verified</span>
-            </div>
-            <p class="text-xs text-slate-500">aiman.aqil@imail.sunway.edu.my</p>
-            <p class="text-[11px] font-semibold text-ez-violet mt-1">12 Redemptions • Member since Jan 2026</p>
-          </div>
-        </div>
-
-        <!-- PITCH PRESENTATION HIGHLIGHT: SWITCH TO MERCHANT VIEW -->
-        <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-4 rounded-[20px] shadow-lg border border-slate-700 space-y-3">
-          <div class="flex items-start justify-between">
-            <div class="space-y-1">
-              <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-ez-lime text-slate-950 px-2 py-0.5 rounded-md">Live Pitch Feature</span>
-              <h3 class="text-sm font-extrabold">Merchant Partner Demo Mode</h3>
-              <p class="text-[11px] text-slate-300 leading-relaxed">
-                Show the judges how campus cafés & shops publish Permanent vs. Flash deals, verify student 4-digit PINs, and track weekly foot traffic.
-              </p>
-            </div>
-          </div>
-          <button onclick="toggleMerchantMode()" class="w-full py-2.5 bg-ez-lime text-slate-950 font-extrabold text-xs rounded-xl shadow hover:brightness-95 transition flex items-center justify-center gap-2">
-            <i data-lucide="store" class="w-4 h-4"></i>
-            <span>Switch to Merchant View</span>
-          </button>
-        </div>
-
-        <!-- Student Settings List -->
-        <div class="bg-white rounded-[20px] border border-slate-100 shadow-sm divide-y divide-slate-100 text-xs font-semibold text-slate-700">
-          <div class="p-3.5 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <i data-lucide="graduation-cap" class="w-4 h-4 text-ez-violet"></i>
-              <span>Siswa / Matric ID Verification</span>
-            </div>
-            <span class="text-[11px] text-emerald-600 font-bold">Approved</span>
-          </div>
-          <div class="p-3.5 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <i data-lucide="bell-ring" class="w-4 h-4 text-ez-coral"></i>
-              <span>Flash Deal Push Alerts (SS15 / Sunway)</span>
-            </div>
-            <input type="checkbox" checked class="accent-ez-violet w-4 h-4 rounded cursor-pointer" />
-          </div>
-          <div class="p-3.5 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <i data-lucide="users" class="w-4 h-4 text-amber-500"></i>
-              <span>Invite Coursemates (Get 1 Month Free)
+    deals.filter(deal=>deal.flashMinutes).forEach(deal=>deal.flashEnds=Date.now()+deal.flashMinutes*60*1000);
+    document.getElementById('campusSelector').value='Subang / Sunway';
+    document.getElementById('feedCampusLabel').textContent=document.getElementById('campusSelector').value;
+    document.getElementById('feedHeadingCampus').textContent=document.getElementById('campusSelector').value;
+    refresh();
+    setViewport('mobile');
+    window.setInterval(()=>{updateCountdowns();updateRedeemTimer()},1000);
+    document.getElementById('detailModal').addEventListener('click',event=>{if(event.target.id==='detailModal')closeModal('detailModal')});
+    document.getElementById('redeemModal').addEventListener('click',event=>{if(event.target.id==='redeemModal')closeModal('redeemModal')});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeModal('detailModal');closeModal('redeemModal')}});
+  </script>
+</body>
+</html>
