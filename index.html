@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EZ — Student Discount & Lifestyle App (Pitch Prototype)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            ez: {
+              dark: '#0F172A',
+              violet: '#5B3DF5',
+              lime: '#CCFF00',
+              coral: '#FF4D6D',
+              amber: '#FF9E00',
+              emerald: '#10B981',
+              surface: '#F8FAFC'
+            }
+          },
+          borderRadius: {
+            'card': '20px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Hide scrollbars for native mobile feel */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Animated QR Scanner Line */
+    @keyframes scanline {
+      0% { top: 6%; opacity: 0.85; }
+      50% { top: 88%; opacity: 1; }
+      100% { top: 6%; opacity: 0.85; }
+    }
+    .scan-beam { animation: scanline 2.2s infinite ease-in-out; }
+
+    /* Anti-screenshot animated gradient border */
+    @keyframes pulseGlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .live-holo {
+      background: linear-gradient(270deg, #5B3DF5, #FF4D6D, #10B981, #FF9E00);
+      background-size: 300% 300%;
+      animation: pulseGlow 4s ease infinite;
+    }
+
+    /* Stylized Campus Map Background */
+    .campus-map-bg {
+      background-color: #E2E8F0;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.85) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(255,255,255,0.85) 2px, transparent 2px),
+        linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 min-h-screen flex flex-col items-center justify-center p-4 selection:bg-ez-violet selection:text-white font-sans antialiased">
+
+  <!-- ========================================================= -->
+  <!-- TOP PRESENTER HELPER BAR (Outside Phone Frame)            -->
+  <!-- ========================================================= -->
+  <div class="mb-3 flex items-center justify-between gap-3 w-full max-w-[390px] bg-slate-800/90 backdrop-blur border border-slate-700 px-3.5 py-2 rounded-2xl text-xs text-slate-200 shadow-lg">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-ez-lime animate-pulse"></span>
+      <span class="font-bold tracking-wide text-white">EZ PITCH DEMO</span>
+      <span id="modeIndicatorBadge" class="bg-ez-violet/30 text-indigo-200 border border-indigo-400/30 px-2 py-0.5 rounded-full text-[10px] font-semibold">Student View</span>
+    </div>
+    <button onclick="toggleMerchantMode()" class="flex items-center gap-1.5 bg-ez-lime text-slate-950 font-extrabold px-2.5 py-1 rounded-lg hover:brightness-95 transition active:scale-95 text-[11px]">
+      <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+      <span id="quickSwitchBtnText">Switch to Merchant</span>
+    </button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SMARTPHONE FRAME (390px x 844px)                          -->
+  <!-- ========================================================= -->
+  <div class="relative w-[390px] h-[844px] bg-ez-surface rounded-[48px] shadow-[0_25px_70px_-15px_rgba(0,0,0,0.75)] border-[10px] border-slate-950 overflow-hidden flex flex-col select-none ring-1 ring-white/15">
+
+    <!-- iOS Status Bar + Dynamic Island -->
+    <div class="bg-white px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-bold text-slate-900 z-30 shrink-0">
+      <span>9:41</span>
+      <div class="w-24 h-5 bg-slate-950 rounded-full flex items-center justify-end px-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500/80"></span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+        <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+        <i data-lucide="battery-full" class="w-4 h-4"></i>
+      </div>
+    </div>
+
+    <!-- TOP STICKY HEADER (Student Mode) -->
+    <header id="studentHeader" class="bg-white px-4 pt-1 pb-3 border-b border-slate-100 flex items-center justify-between shrink-0 z-20">
+      <div class="flex items-center gap-2.5">
+        <!-- Bold EZ Logo -->
+        <div class="w-10 h-10 rounded-2xl bg-ez-violet flex items-center justify-center shadow-md shadow-indigo-500/20 relative">
+          <span class="font-display font-bold text-xl tracking-tighter text-ez-lime">EZ</span>
+          <span class="absolute -bottom-1 -right-1 bg-slate-900 text-white text-[8px] font-extrabold px-1 rounded">MY</span>
+        </div>
+        <!-- Campus Selector -->
+        <div>
+          <div class="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <i data-lucide="map-pin" class="w-3 h-3 text-ez-violet"></i>
+            <span>Campus Hub</span>
+          </div>
+          <select id="campusSelector" onchange="handleCampusChange(this.value)" class="text-xs font-extrabold text-slate-900 bg-transparent focus:outline-none cursor-pointer pr-1">
+            <option value="Subang / Sunway">Subang / Sunway</option>
+            <option value="UM / Bangsar South">UM / Bangsar South</option>
+            <option value="Cyberjaya / MMU">Cyberjaya / MMU</option>
+            <option value="Shah Alam / UiTM">Shah Alam / UiTM</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Pass Active Badge -->
+      <button onclick="switchTab('wallet')" class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 rounded-full hover:bg-emerald-100 transition">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+        <span class="text-[11px] font-extrabold text-emerald-800">PASS ACTIVE</span>
+      </button>
+    </header>
+
+    <!-- TOP STICKY HEADER (Merchant Mode - Hidden by default) -->
+    <header id="merchantHeader" class="hidden bg-slate-900 text-white px-4 pt-2 pb-3 border-b border-slate-800 items-center justify-between shrink-0 z-20">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-ez-lime text-slate-950 flex items-center justify-center font-display font-extrabold text-sm">
+          BIZ
+        </div>
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Merchant Partner Console</p>
+          <h2 class="text-xs font-extrabold text-white">Brew & Bean SS15 Subang</h2>
+        </div>
+      </div>
+      <button onclick="toggleMerchantMode()" class="text-[11px] font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-1.5 rounded-xl text-ez-lime flex items-center gap-1">
+        <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
+        Student View
+      </button>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- MAIN SCROLLABLE CONTENT AREA                              -->
+    <!-- ========================================================= -->
+    <main class="flex-1 overflow-y-auto no-scrollbar relative bg-ez-surface pb-24">
+
+      <!-- ======================================================= -->
+      <!-- TAB 1: DISCOVER (HOME)                                  -->
+      <!-- ======================================================= -->
+      <section id="tab-discover" class="space-y-4 pt-3">
+        
+        <!-- Search Bar -->
+        <div class="px-4">
+          <div class="relative flex items-center">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none"></i>
+            <input 
+              id="searchInput"
+              oninput="handleSearch(this.value)"
+              type="text" 
+              placeholder="Search nasi lemak, boba, printing, gym..." 
+              class="w-full pl-9 pr-9 py-2.5 bg-white border border-slate-200/80 rounded-2xl text-xs font-medium text-slate-800 placeholder:text-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-ez-violet"
+            />
+            <button onclick="clearSearch()" id="clearSearchBtn" class="hidden absolute right-3 text-slate-400 hover:text-slate-600">
+              <i data-lucide="x-circle" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Klub Offer Type Explainer Banner -->
+        <div class="px-4">
+          <div class="bg-slate-900 text-white p-3 rounded-[20px] flex items-center justify-between shadow-sm">
+            <div class="space-y-0.5">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-ez-lime">Klub-Style Student Perks</p>
+              <p class="text-[11px] text-slate-300">Stack unlimited daily perks + high-value 1x welcomes.</p>
+            </div>
+            <div class="flex flex-col gap-1 items-end shrink-0">
+              <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">∞ PERMANENT</span>
+              <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">★ 1X WELCOME</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="px-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryPillsContainer">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Featured FLASH DEALS Horizontal Carousel -->
+        <div class="space-y-2">
+          <div class="px-4 flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-lg bg-ez-coral/15 text-ez-coral flex items-center justify-center">
+                <i data-lucide="zap" class="w-3.5 h-3.5 fill-current"></i>
+              </span>
+              <h2 class="text-sm font-extrabold text-slate-900 tracking-tight">Campus Flash Drops</h2>
+            </div>
+            <span class="text-[11px] font-bold text-ez-coral flex items-center gap-1">
+              <i data-lucide="clock" class="w-3 h-3"></i> Live timers
+            </span>
+          </div>
+
+          <div id="flashCarousel" class="flex gap-3 overflow-x-auto no-scrollbar px-4 pb-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Main Scrollable Feed -->
+        <div class="px-4 space-y-3 pt-1">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-slate-900 tracking-tight">Near <span id="feedCampusLabel" class="text-ez-violet">Subang / Sunway</span></h2>
+            <span id="dealCountLabel" class="text-[11px] font-semibold text-slate-400">7 deals available</span>
+          </div>
+
+          <!-- Feed Container -->
+          <div id="dealsFeedContainer" class="space-y-3.5 pb-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 2: INTERACTIVE CAMPUS MAP                           -->
+      <!-- ======================================================= -->
+      <section id="tab-map" class="hidden h-[680px] relative overflow-hidden select-none">
+        <div class="w-full h-full campus-map-bg relative overflow-hidden">
+          
+          <!-- University Zone Overlay -->
+          <div class="absolute top-10 left-5 right-5 h-28 bg-emerald-500/10 border-2 border-dashed border-emerald-600/30 rounded-3xl flex items-start justify-between p-3">
+            <span class="bg-emerald-700 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow">🎓 Sunway & Monash Main Gate</span>
+            <span class="text-[10px] font-bold text-emerald-800 bg-white/80 px-2 py-0.5 rounded-md">Walkable Zone</span>
+          </div>
+
+          <!-- Stylized BRT Line / Highway -->
+          <div class="absolute top-44 -left-6 -right-6 h-7 bg-slate-300/80 -rotate-6 flex items-center justify-around text-[9px] font-extrabold text-slate-500 tracking-widest uppercase shadow-inner">
+            <span>BRT Sunway Line</span>
+            <span>•</span>
+            <span>Persiaran Kewajipan</span>
+          </div>
+
+          <!-- SS15 Commercial Hub Zone -->
+          <div class="absolute bottom-36 left-6 right-6 h-52 bg-indigo-500/10 border-2 border-dashed border-indigo-500/30 rounded-3xl flex items-end justify-between p-3">
+            <span class="text-[10px] font-bold text-indigo-900 bg-white/80 px-2 py-0.5 rounded-md">SS15 LRT Station</span>
+            <span class="bg-ez-violet text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow">🧋 SS15 Boba & Café Street</span>
+          </div>
+
+          <!-- Map Filter Pill Bar -->
+          <div class="absolute top-3 left-4 right-4 flex items-center justify-between bg-white/95 backdrop-blur px-3 py-2 rounded-2xl shadow-md border border-slate-200/70 z-10">
+            <div class="flex items-center gap-1.5 text-[11px] font-extrabold text-slate-800">
+              <i data-lucide="compass" class="w-4 h-4 text-ez-violet"></i>
+              <span>Tap any pin to preview student deal</span>
+            </div>
+            <span class="text-[10px] font-bold bg-ez-lime px-2 py-0.5 rounded-md text-slate-900">6 Pins</span>
+          </div>
+
+          <!-- Dynamic Pins Container -->
+          <div id="mapPinsContainer" class="absolute inset-0">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Bottom Quick Preview Card on Map -->
+          <div id="mapPreviewCard" class="absolute bottom-5 left-4 right-4 bg-white rounded-[20px] p-3.5 shadow-xl border border-slate-100 z-20 transition-all duration-200">
+            <!-- Populated by JS when pin clicked -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 3: EZ PASS & WALLET                                 -->
+      <!-- ======================================================= -->
+      <section id="tab-wallet" class="hidden p-4 space-y-5">
+        
+        <!-- Digital EZ Student Pass Card -->
+        <div class="relative rounded-[24px] p-5 text-white shadow-xl overflow-hidden bg-gradient-to-br from-ez-violet via-indigo-700 to-slate-900">
+          <!-- Decorative Circles -->
+          <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-ez-lime/20 blur-xl pointer-events-none"></div>
+          <div class="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-ez-coral/20 blur-xl pointer-events-none"></div>
+
+          <div class="flex items-start justify-between relative z-10">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-display font-bold text-lg text-ez-lime">EZ PASS</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/15 px-2 py-0.5 rounded-full">Verified Student</span>
+              </div>
+              <p class="text-[11px] text-indigo-200 mt-0.5">Sunway University • BSc Computer Science</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur flex items-center justify-center border border-white/20">
+              <i data-lucide="shield-check" class="w-5 h-5 text-ez-lime"></i>
+            </div>
+          </div>
+
+          <!-- Student Identity & Savings Row -->
+          <div class="mt-5 flex items-end justify-between relative z-10">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-indigo-200 font-semibold">Cardholder</p>
+              <p class="text-sm font-extrabold tracking-tight">AIMAN AQIL FAIRUZ</p>
+              <p class="text-[11px] text-indigo-200 font-mono mt-0.5">ID: #MY-SWY-2026-882</p>
+            </div>
+            <div class="text-right bg-slate-950/40 backdrop-blur px-3 py-2 rounded-2xl border border-white/15">
+              <p class="text-[9px] uppercase tracking-wider text-ez-lime font-bold">Saved This Sem</p>
+              <p class="font-display text-xl font-extrabold text-white" id="walletSavedAmount">RM 64.00</p>
+            </div>
+          </div>
+
+          <!-- Bottom Strip -->
+          <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-[11px] text-indigo-100 relative z-10">
+            <span class="flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-ez-lime"></span>
+              Valid till Dec 2026
+            </span>
+            <span class="font-bold text-ez-lime">RM 4.90/mo Plan • Active</span>
+          </div>
+        </div>
+
+        <!-- Savings Progress Breakdown -->
+        <div class="bg-white p-4 rounded-[20px] border border-slate-100 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-800">Monthly ROI Goal (RM 50.00)</span>
+            <span class="text-xs font-extrabold text-emerald-600">128% Reached 🎉</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-ez-violet to-emerald-500 rounded-full" style="width: 100%"></div>
+          </div>
+          <p class="text-[11px] text-slate-500">Your EZ Pass paid for itself <strong class="text-slate-800">13x over</strong> this semester across 9 campus redemptions.</p>
+        </div>
+
+        <!-- Saved "Koupons" / Bookmarked Deals -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-900">Saved Koupons & Bookmarks</h3>
+            <span id="savedCountBadge" class="text-[11px] font-bold text-ez-violet bg-indigo-50 px-2.5 py-0.5 rounded-full">3 saved</span>
+          </div>
+          <div id="savedDealsContainer" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 4: PROFILE & MERCHANT PITCH TOGGLE                  -->
+      <!-- ======================================================= -->
+      <section id="tab-profile" class="hidden p-4 space-y-4">
+        
+        <!-- Student Profile Card -->
+        <div class="bg-white p-4 rounded-[20px] border border-slate-100 shadow-sm flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-ez-violet flex items-center justify-center font-display font-bold text-xl">
+            AA
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-1.5">
+              <h3 class="text-sm font-extrabold text-slate-900">Aiman Aqil</h3>
+              <span class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">.edu.my Verified</span>
+            </div>
+            <p class="text-xs text-slate-500">aiman.aqil@imail.sunway.edu.my</p>
+            <p class="text-[11px] font-semibold text-ez-violet mt-1">12 Redemptions • Member since Jan 2026</p>
+          </div>
+        </div>
+
+        <!-- PITCH PRESENTATION HIGHLIGHT: SWITCH TO MERCHANT VIEW -->
+        <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-4 rounded-[20px] shadow-lg border border-slate-700 space-y-3">
+          <div class="flex items-start justify-between">
+            <div class="space-y-1">
+              <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-ez-lime text-slate-950 px-2 py-0.5 rounded-md">Live Pitch Feature</span>
+              <h3 class="text-sm font-extrabold">Merchant Partner Demo Mode</h3>
+              <p class="text-[11px] text-slate-300 leading-relaxed">
+                Show the judges how campus cafés & shops publish Permanent vs. Flash deals, verify student 4-digit PINs, and track weekly foot traffic.
+              </p>
+            </div>
+          </div>
+          <button onclick="toggleMerchantMode()" class="w-full py-2.5 bg-ez-lime text-slate-950 font-extrabold text-xs rounded-xl shadow hover:brightness-95 transition flex items-center justify-center gap-2">
+            <i data-lucide="store" class="w-4 h-4"></i>
+            <span>Switch to Merchant View</span>
+          </button>
+        </div>
+
+        <!-- Student Settings List -->
+        <div class="bg-white rounded-[20px] border border-slate-100 shadow-sm divide-y divide-slate-100 text-xs font-semibold text-slate-700">
+          <div class="p-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-ez-violet"></i>
+              <span>Siswa / Matric ID Verification</span>
+            </div>
+            <span class="text-[11px] text-emerald-600 font-bold">Approved</span>
+          </div>
+          <div class="p-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="bell-ring" class="w-4 h-4 text-ez-coral"></i>
+              <span>Flash Deal Push Alerts (SS15 / Sunway)</span>
+            </div>
+            <input type="checkbox" checked class="accent-ez-violet w-4 h-4 rounded cursor-pointer" />
+          </div>
+          <div class="p-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="users" class="w-4 h-4 text-amber-500"></i>
+              <span>Invite Coursemates (Get 1 Month Free)
