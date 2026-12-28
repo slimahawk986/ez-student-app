@@ -22,6 +22,7 @@
 - **Accent `#E04F16` (burnt orange):** primary actions, active navigation, key discount badges, verified cues only.
 - **Spacing:** 4px grid (`4, 8, 12, 16, 24, 32, 48, 64`).
 - **Radius:** `12px` for cards and containers; `9999px` for primary buttons, category filters, and discount badges.
+- **Brand Logo:** Always use the local image file `./ez-logo.png` (`<img src="./ez-logo.png" alt="EZ App Logo">`) for the app icon, splash launch screen, header mark, and browser favicon. Do NOT replace it with a generic SVG, text box, or emoji.
 
 ## 4. Real-World Calibration (verified examples; principles only, never copy logos, icons, or layouts)
 - **Touch 'n Go eWallet (Malaysia), homepage redesign rolled out 4 June 2026:** most-used services moved to the front screen so users don't dig through menus. The bottom navigation was reordered around the most-used features and designed for one-handed use.
