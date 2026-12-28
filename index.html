@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#F6F5F2">
   <title>EZ — Student Perks, Made Easy</title>
+  <link rel="icon" type="image/png" href="./ez-logo.png">
   <script>
     const storedEzTheme = localStorage.getItem('ez-theme');
     const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -328,17 +329,17 @@
     .launch-ez-icon {
       width: 68px;
       height: 68px;
-      border: 0;
-      border-radius: 21px;
-      background: var(--accent);
-      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #fff;
+      padding: 5px;
       box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 24%, transparent);
-      font: 700 31px/1 'Space Grotesk', sans-serif;
-      letter-spacing: -.11em;
-      padding-right: 4px;
       transform-origin: center;
     }
-    .dark .launch-ez-icon { color: #12151C; }
+    .app-logo-frame img,
+    .launch-ez-icon img,
+    .launch-splash-logo img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
+    .dark #studentHeader .app-logo-frame { background: #fff; border-color: #fff; }
     .launch-hint { color: var(--muted); text-align: center; font-size: 11px; font-weight: 600; }
     .launch-splash {
       position: absolute;
@@ -353,19 +354,16 @@
     }
     .launch-splash-logo {
       display: grid;
-      width: 76px;
-      height: 76px;
+      width: 112px;
+      height: 84px;
       place-items: center;
-      border-radius: 23px;
-      background: var(--accent);
-      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #fff;
+      padding: 5px;
       box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 20%, transparent);
-      font: 700 35px/1 'Space Grotesk', sans-serif;
-      letter-spacing: -.11em;
-      padding-right: 4px;
       transform: scale(.82);
     }
-    .dark .launch-splash-logo { color: #12151C; }
     .launch-splash p { color: var(--muted); font-size: 13px; font-weight: 600; }
     .launch-overlay.is-launching .launch-home { opacity: .16; pointer-events: none; transform: scale(1.025); }
     .launch-overlay.is-launching:not(.is-wide-splash) .launch-ez-icon { animation: ez-logo-pop 1s cubic-bezier(.2,.8,.2,1) both; }
@@ -422,7 +420,7 @@
             <div class="launch-app"><span class="launch-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10l4 4v14H3V3z"/><path d="M7 12h10M7 16h7"/></svg></span><span>Notes</span></div>
             <div class="launch-app"><span class="launch-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1-2h6l1 2"/></svg></span><span>Photos</span></div>
             <button id="launchEzButton" class="launch-ez-button" onclick="startLaunchAnimation(false)" aria-label="Open EZ student perks">
-              <span class="launch-ez-icon">EZ</span><span>EZ Perks</span>
+              <span class="launch-ez-icon"><img src="./ez-logo.png" alt="EZ App Logo"></span><span>EZ Perks</span>
             </button>
             <div class="launch-app"><span class="launch-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18m-5 5h.01"/></svg></span><span>Wallet</span></div>
             <div class="launch-app"><span class="launch-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg></span><span>Campus</span></div>
@@ -430,7 +428,7 @@
           <p class="launch-hint">Tap EZ Perks to get started</p>
         </section>
         <section class="launch-splash" aria-hidden="true">
-          <span class="launch-splash-logo">EZ</span>
+          <span class="launch-splash-logo"><img src="./ez-logo.png" alt="EZ App Logo"></span>
           <p>Student Perks, Made Simple</p>
         </section>
       </div>
@@ -445,8 +443,8 @@
 
       <header id="studentHeader" class="z-20 flex shrink-0 items-center justify-between gap-2 border-b border-slate-100 bg-white px-3 py-2.5">
         <div class="flex min-w-0 items-center gap-2">
-          <div class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-ez-violet text-white">
-            <span class="font-display text-lg font-bold tracking-[-.1em]">EZ</span>
+          <div class="app-logo-frame flex h-11 w-16 shrink-0 items-center justify-center rounded-lg border bg-white p-1">
+            <img src="./ez-logo.png" alt="EZ App Logo" class="h-full w-full object-contain">
           </div>
           <label class="min-w-0">
             <span class="block text-[9px] font-bold text-slate-400">Campus Hub</span>
