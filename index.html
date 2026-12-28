@@ -81,6 +81,76 @@
     @keyframes scan { 0%,100% { top: 8%; } 50% { top: 88%; } }
     .phone-frame { box-shadow: 0 16px 40px rgb(var(--shadow) / .12), 0 0 0 1px rgb(var(--shadow) / .08); }
     .view-transition { transition: width .35s ease, max-width .35s ease, border-radius .35s ease; }
+    .widescreen-mode #demoStage {
+      padding: clamp(16px, 2vh, 28px) clamp(24px, 4vw, 80px);
+    }
+    .widescreen-mode #demoBar,
+    .widescreen-mode #appShell { max-width: 1440px; }
+    .widescreen-mode #appShell {
+      width: 100%;
+      height: min(920px, calc(100dvh - 128px));
+      min-height: min(720px, calc(100dvh - 128px));
+      border-radius: 26px;
+    }
+    .widescreen-mode #wideNav { min-height: 64px; padding-inline: 32px; }
+    .widescreen-mode #wideNavLinks { gap: 8px; }
+    .widescreen-mode #wideNavLinks button {
+      padding: 11px 18px;
+      font-size: 13px;
+    }
+    .widescreen-mode #mainContent { padding-inline: 0; }
+    .widescreen-mode #tab-discover {
+      max-width: 1392px;
+      margin-inline: auto;
+      padding: 30px 36px 40px;
+    }
+    .widescreen-mode #tab-discover > * + * { margin-top: 24px !important; }
+    .widescreen-mode #tab-discover > div:first-child h1 { font-size: 28px; }
+    .widescreen-mode #tab-discover > div:first-child p:first-child { font-size: 14px; }
+    .widescreen-mode #tab-discover > div:first-child p:last-child { font-size: 12px; }
+    .widescreen-mode #searchInput { font-size: 15px; }
+    .widescreen-mode #categoryPills button { padding: 10px 18px; font-size: 13px; }
+    .widescreen-mode #tab-discover section > div:first-child h2 { font-size: 21px; }
+    .widescreen-mode #dealCountLabel,
+    .widescreen-mode #tab-discover section > p { font-size: 12px; }
+    .widescreen-mode #sortSelect { font-size: 12px; }
+    .widescreen-mode #dealsFeedContainer {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .widescreen-mode #dealsFeedContainer article {
+      min-height: 132px;
+      gap: 16px;
+      padding: 18px;
+    }
+    .widescreen-mode .deal-open-button { gap: 15px; }
+    .widescreen-mode .deal-thumb { width: 64px; height: 64px; font-size: 32px; }
+    .widescreen-mode .deal-merchant { font-size: 15px !important; line-height: 1.3; }
+    .widescreen-mode .deal-offer {
+      display: -webkit-box;
+      overflow: hidden;
+      white-space: normal;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      font-size: 13px !important;
+      line-height: 1.4;
+    }
+    .widescreen-mode .deal-distance { margin-top: 8px; font-size: 12px !important; }
+    .widescreen-mode .deal-discount { max-width: none; padding: 8px 10px; font-size: 12px !important; }
+    .widescreen-mode #tab-merchant { max-width: 1120px; margin-inline: auto; padding: 28px 36px 40px; }
+    .widescreen-mode #tab-map { padding: 24px; }
+    .widescreen-mode #tab-map .campus-map { min-height: 640px; }
+    @media (max-width: 1050px) {
+      .widescreen-mode #dealsFeedContainer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .widescreen-mode #tab-discover { padding-inline: 24px; }
+    }
+    @media (max-width: 700px) {
+      .widescreen-mode #dealsFeedContainer { grid-template-columns: 1fr; }
+      .widescreen-mode #tab-discover { padding-inline: 16px; }
+      .widescreen-mode #wideNav { padding-inline: 12px; }
+      .widescreen-mode #wideNavLinks { gap: 0; }
+      .widescreen-mode #wideNavLinks button { padding-inline: 9px; font-size: 11px; }
+    }
     html, body, #appShell, #studentHeader, #wideNav, #bottomNav, #mainContent, #demoBar,
     #dealsFeedContainer article, #mapPreviewCard > button, #detailModal > div, #redeemModal > div {
       transition: background-color .22s ease, color .22s ease, border-color .22s ease;
@@ -161,11 +231,160 @@
     .bg-ez-sage:hover { filter: brightness(.95); }
     .dark .bg-ez-sage:hover { filter: brightness(1.08); }
     input[type="checkbox"] { accent-color: var(--accent); }
+    .launch-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      overflow: hidden;
+      border-radius: inherit;
+      background: var(--page);
+      color: var(--ink);
+      opacity: 1;
+      transition: opacity .18s ease;
+    }
+    .launch-overlay.is-hidden { display: none; }
+    .launch-overlay.is-exiting { opacity: 0; pointer-events: none; }
+    .launch-home[hidden], .launch-splash[hidden] { display: none !important; }
+    .launch-home {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 52px 25px 24px;
+      background:
+        radial-gradient(ellipse at 50% 34%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 57%),
+        var(--page);
+      transition: opacity .25s ease, transform .35s ease;
+    }
+    .launch-notch {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 76px;
+      height: 17px;
+      border-radius: 999px;
+      background: #080b12;
+      transform: translateX(-50%);
+    }
+    .launch-clock { font: 700 40px/1 'Space Grotesk', sans-serif; letter-spacing: -.05em; }
+    .launch-date { margin-top: 7px; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .launch-greeting { margin-top: 26px; }
+    .launch-greeting strong { display: block; font-size: 16px; }
+    .launch-greeting span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .launch-app-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-areas: "calendar maps notes" "photos ez wallet" ". campus .";
+      justify-items: center;
+      gap: 20px 12px;
+      margin: auto 0;
+      padding: 22px 4px;
+    }
+    .launch-app:nth-child(1) { grid-area: calendar; }
+    .launch-app:nth-child(2) { grid-area: maps; }
+    .launch-app:nth-child(3) { grid-area: notes; }
+    .launch-app:nth-child(4) { grid-area: photos; }
+    .launch-app:nth-child(6) { grid-area: wallet; }
+    .launch-app:nth-child(7) { grid-area: campus; }
+    #launchEzButton { grid-area: ez; }
+    .launch-app {
+      display: flex;
+      min-width: 74px;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .launch-placeholder-icon,
+    .launch-ez-icon {
+      display: grid;
+      width: 56px;
+      height: 56px;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .launch-placeholder-icon svg { width: 23px; height: 23px; }
+    .launch-ez-button {
+      display: flex;
+      min-width: 74px;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .launch-ez-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 22px; }
+    .launch-ez-icon {
+      width: 68px;
+      height: 68px;
+      border: 0;
+      border-radius: 21px;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 24%, transparent);
+      font: 700 31px/1 'Space Grotesk', sans-serif;
+      letter-spacing: -.11em;
+      padding-right: 4px;
+      transform-origin: center;
+    }
+    .dark .launch-ez-icon { color: #12151C; }
+    .launch-hint { color: var(--muted); text-align: center; font-size: 11px; font-weight: 600; }
+    .launch-splash {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 13px;
+      background: var(--page);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .launch-splash-logo {
+      display: grid;
+      width: 76px;
+      height: 76px;
+      place-items: center;
+      border-radius: 23px;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 20%, transparent);
+      font: 700 35px/1 'Space Grotesk', sans-serif;
+      letter-spacing: -.11em;
+      padding-right: 4px;
+      transform: scale(.82);
+    }
+    .dark .launch-splash-logo { color: #12151C; }
+    .launch-splash p { color: var(--muted); font-size: 13px; font-weight: 600; }
+    .launch-overlay.is-launching .launch-home { opacity: .16; pointer-events: none; transform: scale(1.025); }
+    .launch-overlay.is-launching:not(.is-wide-splash) .launch-ez-icon { animation: ez-logo-pop 1s cubic-bezier(.2,.8,.2,1) both; }
+    .launch-overlay.is-launching:not(.is-wide-splash) .launch-splash { animation: ez-splash-reveal .38s .16s ease-out both; }
+    .launch-overlay.is-launching.is-wide-splash .launch-splash { animation: ez-wide-splash .3s ease-out both; }
+    .launch-overlay.is-launching .launch-splash-logo { animation: ez-logo-settle .42s .14s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes ez-logo-pop {
+      0% { transform: scale(1); opacity: 1; }
+      48% { transform: scale(4.5); opacity: 1; }
+      78%, 100% { transform: scale(7); opacity: 0; }
+    }
+    @keyframes ez-splash-reveal { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes ez-wide-splash { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes ez-logo-settle { from { transform: scale(.72); } to { transform: scale(1); } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-900 selection:bg-ez-sage selection:text-white">
-  <div class="mx-auto flex min-h-screen w-full flex-col items-center px-3 py-4 sm:px-6 sm:py-6">
+  <div id="demoStage" class="mx-auto flex min-h-screen w-full flex-col items-center px-3 py-4 sm:px-6 sm:py-6">
     <div id="demoBar" class="mb-4 flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-800 shadow-sm">
       <div class="flex items-center gap-2.5">
         <span class="h-2 w-2 rounded-full bg-ez-sage"></span>
@@ -180,11 +399,41 @@
           <button id="mobileViewBtn" onclick="setViewport('mobile')" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition">Mobile</button>
           <button id="wideViewBtn" onclick="setViewport('wide')" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition">Widescreen</button>
         </div>
+        <button id="replayLaunchBtn" onclick="replayLaunch()" class="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ez-violet" aria-label="Replay app launch">
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4.93 19a9 9 0 1 0-.98-11.98L4 12"/></svg>
+          Replay Launch
+        </button>
         <button id="themeToggle" onclick="toggleTheme()" class="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ez-violet" aria-label="Switch theme"></button>
       </div>
     </div>
 
     <div id="appShell" class="phone-frame view-transition relative flex h-[min(844px,calc(100dvh-112px))] min-h-[620px] w-[min(390px,calc(100vw-24px))] flex-col overflow-hidden rounded-[42px] border-[9px] border-[#080b12] bg-ez-paper">
+      <div id="launchExperience" class="launch-overlay" role="region" aria-label="EZ app launch screen" aria-hidden="false">
+        <section class="launch-home" aria-label="Phone home screen">
+          <span class="launch-notch" aria-hidden="true"></span>
+          <header>
+            <div id="launchClock" class="launch-clock">9:41</div>
+            <p id="launchDate" class="launch-date">Monday, December 28</p>
+            <div class="launch-greeting"><strong>Campus life, made easier.</strong><span>Your student perks are a tap away.</span></div>
+          </header>
+          <div class="launch-app-grid" aria-label="Phone apps">
+            <div class="launch-app"><span class="launch-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span>Calendar</span></div>
+            <div class="launch-app"><span class="launch-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Maps</span></div>
+            <div class="launch-app"><span class="launch-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10l4 4v14H3V3z"/><path d="M7 12h10M7 16h7"/></svg></span><span>Notes</span></div>
+            <div class="launch-app"><span class="launch-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1-2h6l1 2"/></svg></span><span>Photos</span></div>
+            <button id="launchEzButton" class="launch-ez-button" onclick="startLaunchAnimation(false)" aria-label="Open EZ student perks">
+              <span class="launch-ez-icon">EZ</span><span>EZ Perks</span>
+            </button>
+            <div class="launch-app"><span class="launch-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18m-5 5h.01"/></svg></span><span>Wallet</span></div>
+            <div class="launch-app"><span class="launch-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg></span><span>Campus</span></div>
+          </div>
+          <p class="launch-hint">Tap EZ Perks to get started</p>
+        </section>
+        <section class="launch-splash" aria-hidden="true">
+          <span class="launch-splash-logo">EZ</span>
+          <p>Student Perks, Made Simple</p>
+        </section>
+      </div>
       <div id="statusBar" class="flex h-8 shrink-0 items-center justify-between bg-white px-5 text-[10px] font-extrabold text-slate-900">
         <span>9:41</span><span class="h-[17px] w-[76px] rounded-full bg-[#080b12]"></span>
         <span class="flex items-center gap-1.5" aria-label="Mobile signal, wifi and battery">
@@ -319,6 +568,7 @@
     let activeCategory = 'All', searchTerm = '', currentTab = 'discover', isMerchant = false, viewport = 'mobile', sortMode = 'nearest', locationSpot = 'gate', userCoordinates = null;
     const activeOffers = { permanent:true, flash:true };
     let activePin = '4821', redeemUntil = 0, selectedMapDeal = deals[0], toastTimeout;
+    let launchPhase = 'home', launchTimer;
     const spotDetails = {gate:{label:'Campus Main Gate',point:[43,35]},library:{label:'Library / Student Center',point:[35,48]},food:{label:'Nearby Food Street',point:[75,64]}};
 
     const iconSvg = (name, cls='h-4 w-4') => {
@@ -354,16 +604,16 @@
     function dealCard(deal) {
       const saved = savedSet.has(deal.id);
       return `<article class="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3 shadow-sm transition hover:border-violet-100 hover:shadow-md">
-        <button onclick="openDeal('${deal.id}')" class="flex min-w-0 flex-1 items-center gap-3 text-left">
-          <span class="grid h-14 w-14 shrink-0 place-items-center rounded-xl ${deal.color} text-[28px]">${deal.icon}</span>
+        <button onclick="openDeal('${deal.id}')" class="deal-open-button flex min-w-0 flex-1 items-center gap-3 text-left">
+          <span class="deal-thumb grid h-14 w-14 shrink-0 place-items-center rounded-xl ${deal.color} text-[28px]">${deal.icon}</span>
           <span class="min-w-0 flex-1">
-            <span class="block truncate text-[11px] font-extrabold text-slate-900">${deal.merchant}</span>
-            <span class="mt-1 block truncate text-[10px] text-slate-500">${deal.offer}</span>
-            <span class="mt-2 block text-[9px] font-semibold text-slate-400">${dealDistance(deal)}m away</span>
+            <span class="deal-merchant block truncate text-[11px] font-extrabold text-slate-900">${deal.merchant}</span>
+            <span class="deal-offer mt-1 block truncate text-[10px] text-slate-500">${deal.offer}</span>
+            <span class="deal-distance mt-2 block text-[9px] font-semibold text-slate-400">${dealDistance(deal)}m away</span>
           </span>
         </button>
         <span class="flex shrink-0 flex-col items-center gap-1.5">
-          <span class="discount-badge max-w-[86px] whitespace-nowrap rounded-lg px-2 py-1.5 text-center text-[9px] font-extrabold leading-tight">${deal.discount}</span>
+          <span class="deal-discount discount-badge max-w-[86px] whitespace-nowrap rounded-lg px-2 py-1.5 text-center text-[9px] font-extrabold leading-tight">${deal.discount}</span>
           <button onclick="toggleSave('${deal.id}')" aria-label="${saved?'Remove saved deal':'Save deal'}" aria-pressed="${saved}" class="grid h-8 w-8 place-items-center rounded-lg border transition hover:border-ez-sage-soft hover:bg-ez-sage-soft active:scale-[.96] focus:outline-none focus-visible:ring-2 focus-visible:ring-ez-violet ${saved?'border-ez-sage-soft bg-ez-sage-soft text-ez-sage':'border-slate-100 text-slate-400'}">${iconSvg('heart','h-4 w-4')}</button>
         </span>
       </article>`;
@@ -557,8 +807,65 @@
       toast.textContent=message; toast.classList.remove('opacity-0','translate-y-4'); toast.classList.add('opacity-100','translate-y-0');
       clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>{toast.classList.add('opacity-0','translate-y-4');toast.classList.remove('opacity-100','translate-y-0')},2200);
     }
+    function setLaunchBlocking(blocked) {
+      ['statusBar','studentHeader','merchantHeader','wideNav','mainContent','bottomNav'].forEach(id=>{
+        document.getElementById(id).inert=blocked;
+      });
+    }
+    function hideLaunchExperience() {
+      clearTimeout(launchTimer);
+      launchPhase='hidden';
+      const overlay=document.getElementById('launchExperience');
+      overlay.classList.add('is-hidden');
+      overlay.classList.remove('is-launching','is-wide-splash','is-exiting');
+      overlay.setAttribute('aria-hidden','true');
+      document.querySelector('.launch-splash').setAttribute('aria-hidden','true');
+      setLaunchBlocking(false);
+    }
+    function showLaunchHome() {
+      clearTimeout(launchTimer);
+      launchPhase='home';
+      const overlay=document.getElementById('launchExperience');
+      const home=overlay.querySelector('.launch-home');
+      overlay.classList.remove('is-hidden','is-launching','is-wide-splash','is-exiting');
+      overlay.setAttribute('aria-hidden','false');
+      home.hidden=false;
+      home.setAttribute('aria-hidden','false');
+      overlay.querySelector('.launch-splash').setAttribute('aria-hidden','true');
+      setLaunchBlocking(true);
+    }
+    function startLaunchAnimation(wide=viewport==='wide') {
+      clearTimeout(launchTimer);
+      launchPhase='launching';
+      const overlay=document.getElementById('launchExperience');
+      const home=overlay.querySelector('.launch-home');
+      overlay.classList.remove('is-hidden','is-exiting');
+      overlay.classList.toggle('is-wide-splash',wide);
+      overlay.classList.add('is-launching');
+      overlay.setAttribute('aria-hidden','false');
+      home.hidden=wide;
+      home.setAttribute('aria-hidden','true');
+      overlay.querySelector('.launch-splash').setAttribute('aria-hidden','false');
+      setLaunchBlocking(true);
+      const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      launchTimer=window.setTimeout(()=>{
+        if(launchPhase!=='launching') return;
+        overlay.classList.add('is-exiting');
+        launchTimer=window.setTimeout(hideLaunchExperience,reducedMotion?20:180);
+      },reducedMotion?140:wide?820:1000);
+    }
+    function replayLaunch() {
+      if(viewport==='wide') startLaunchAnimation(true);
+      else showLaunchHome();
+    }
+    function updateLaunchClock() {
+      const now=new Date();
+      document.getElementById('launchClock').textContent=now.toLocaleTimeString('en-MY',{hour:'numeric',minute:'2-digit'});
+      document.getElementById('launchDate').textContent=now.toLocaleDateString('en-MY',{weekday:'long',month:'long',day:'numeric'});
+    }
     function setMode(mode) {
       isMerchant=mode==='merchant';
+      if(isMerchant&&launchPhase==='home') hideLaunchExperience();
       document.getElementById('studentModeBtn').className=segmentedButtonClass(!isMerchant);
       document.getElementById('merchantModeBtn').className=segmentedButtonClass(isMerchant);
       document.getElementById('studentHeader').classList.toggle('hidden',isMerchant);
@@ -573,6 +880,8 @@
       viewport=mode;
       const shell=document.getElementById('appShell');
       const wide=mode==='wide';
+      document.body.classList.toggle('widescreen-mode',wide);
+      if(wide&&launchPhase==='home') hideLaunchExperience();
       const dealGrid=document.getElementById('dealsFeedContainer');
       dealGrid.classList.toggle('md:grid-cols-2',wide);
       dealGrid.classList.toggle('xl:grid-cols-3',wide);
@@ -582,7 +891,8 @@
       shell.classList.toggle('h-[min(844px,calc(100dvh-112px))]',!wide);
       shell.classList.toggle('min-h-[620px]',!wide);
       shell.classList.toggle('w-[min(390px,calc(100vw-24px))]',!wide);
-      shell.classList.toggle('max-w-6xl',wide);
+      shell.classList.remove('max-w-6xl');
+      shell.classList.toggle('max-w-[1440px]',wide);
       shell.classList.toggle('w-full',wide);
       shell.classList.toggle('min-h-[720px]',wide);
       shell.classList.toggle('h-[min(900px,calc(100dvh-120px))]',wide);
@@ -622,11 +932,14 @@
     document.getElementById('feedHeadingCampus').textContent=document.getElementById('campusSelector').value;
     refresh();
     setViewport('mobile');
+    updateLaunchClock();
+    setLaunchBlocking(true);
     updateThemeControl();
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',event=>{
       if(!localStorage.getItem('ez-theme')) applyTheme(event.matches?'dark':'light');
     });
     window.setInterval(updateRedeemTimer,1000);
+    window.setInterval(updateLaunchClock,30000);
     document.getElementById('detailModal').addEventListener('click',event=>{if(event.target.id==='detailModal')closeModal('detailModal')});
     document.getElementById('redeemModal').addEventListener('click',event=>{if(event.target.id==='redeemModal')closeModal('redeemModal')});
     document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeModal('detailModal');closeModal('redeemModal')}});
