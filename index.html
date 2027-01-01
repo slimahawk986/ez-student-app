@@ -28,6 +28,7 @@
       --brand-pink: #F894BC;
       --brand-pink-ink: #141518;
       --on-brand: #FFFFFF;
+      --r-pill: 9999px;
       --frame: #111318;
       --scrim: rgb(0 0 0 / .62);
       --font-display: "Instrument Sans", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -156,6 +157,22 @@
       border-radius: 42px;
       background: var(--page);
     }
+    .phone-notch { display: none; }
+    .app-shell.phone-frame .phone-notch {
+      position: absolute;
+      z-index: 50;
+      top: var(--s2);
+      left: 50%;
+      width: 120px;
+      height: 32px;
+      display: block;
+      border-radius: var(--r-pill);
+      background: var(--frame);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .app-shell.phone-frame #studentHeader { padding-top: calc(var(--s4) + var(--s6) + var(--s2)); }
+    body.widescreen .phone-notch { display: none; }
     .status-bar { height: 28px; flex: 0 0 28px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--s4); background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 600; }
     .status-notch { width: 74px; height: 15px; border-radius: 999px; background: var(--frame); }
     .status-icons { display: inline-flex; align-items: center; gap: var(--s1); }
@@ -308,6 +325,22 @@
     .profile-id { display: flex; align-items: center; gap: var(--s4); }
     .avatar { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--brand-blue-tint); color: var(--text); font-size: 16px; font-weight: 600; }
     .profile-copy { color: var(--muted); font-size: 14px; }
+    .signup-view { display: flex; flex-direction: column; gap: var(--s3); }
+    .signup-card { display: flex; flex-direction: column; gap: var(--s4); }
+    .signup-banner { padding: var(--s3); border: 1px solid var(--border); border-radius: 12px; background: var(--surface-soft); color: var(--text-muted); }
+    .signup-form { display: flex; flex-direction: column; gap: var(--s3); }
+    .signup-field { display: flex; min-width: 0; flex-direction: column; gap: var(--s1); }
+    .signup-field .field-label > span { margin-bottom: 0; }
+    .signup-error { color: var(--text-muted); font-size: 12px; line-height: 1.4; }
+    .signup-error:empty { display: none; }
+    .signup-form .primary-button, .signup-success .primary-button { width: 100%; }
+    .signup-loading { display: flex; flex-direction: column; gap: var(--s3); }
+    .signup-skeleton-field { display: flex; flex-direction: column; gap: var(--s1); }
+    .signup-skeleton-shape { border: 1px solid var(--border); background: var(--border); animation: skeleton-pulse 1.2s ease-out infinite alternate; }
+    .signup-skeleton-label { width: 36%; height: 12px; border-radius: 4px; }
+    .signup-skeleton-input { height: 48px; border-radius: 8px; }
+    .signup-skeleton-button { height: 48px; border-radius: 999px; }
+    .signup-success { display: flex; flex-direction: column; gap: var(--s3); }
     .merchant-hero { padding: 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); }
     .merchant-hero p { color: var(--text-muted); }
     .merchant-stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s2); margin-top: var(--s4); }
@@ -514,6 +547,7 @@
           <p>Student Perks, Made Simple</p>
         </section>
       </div>
+      <span class="phone-notch" aria-hidden="true"></span>
 
       <header id="studentHeader" class="student-header">
         <div class="location-row">
@@ -542,7 +576,30 @@
           <section><div class="section-row"><h2 class="display">Recently redeemed</h2><span class="eyebrow" id="redeemedCount"></span></div><div class="info-card" id="redeemedList"></div></section>
         </section>
         <section class="screen stack hidden" id="screenProfile">
-          <article class="profile-card"><div class="profile-id"><div class="avatar">AA</div><div><h2 class="display">Aiman Aqil</h2><p class="profile-copy">Sunway University · Student member</p><p class="profile-copy">Verified student account</p></div></div></article>
+          <article class="profile-card" id="profileGuest"><h2 class="display">Student profile</h2><p class="profile-copy">Not signed in yet.</p><button class="primary-button" id="signUpButton" type="button">Sign up</button></article>
+          <article class="profile-card hidden" id="profileSignedIn"><div class="profile-id"><div class="avatar">EZ</div><div><h2 class="display" id="profileName">Student</h2><p class="profile-copy" id="profileSchool">Student member · demo</p><p class="profile-copy" id="profileVerification">Student status confirmed (demo).</p></div></div></article>
+          <section class="signup-view hidden" id="signUpView" aria-labelledby="signUpTitle">
+            <article class="profile-card signup-card">
+              <h1 class="display" id="signUpTitle">Create your student account</h1>
+              <p class="signup-banner">Demo only. No real verification happens in this prototype.</p>
+              <form class="signup-form" id="signUpForm" novalidate>
+                <div class="signup-field"><label class="field-label" for="signUpName"><span>Full name</span></label><input class="location-select" id="signUpName" name="name" type="text" autocomplete="name" aria-describedby="signUpNameError"><p class="signup-error" id="signUpNameError" aria-live="polite"></p></div>
+                <div class="signup-field"><label class="field-label" for="universityEmail"><span>University email</span></label><input class="location-select" id="universityEmail" name="email" type="email" autocomplete="email" placeholder="name@student.university.edu.my" aria-describedby="universityEmailError"><p class="signup-error" id="universityEmailError" aria-live="polite"></p></div>
+                <div class="signup-field"><label class="field-label" for="studentId"><span>Student ID</span></label><input class="location-select" id="studentId" name="studentId" type="text" inputmode="numeric" autocomplete="off" aria-describedby="studentIdError"><p class="signup-error" id="studentIdError" aria-live="polite"></p></div>
+                <button class="primary-button" type="submit">Continue</button>
+              </form>
+              <div class="signup-loading hidden" id="signUpLoading" role="status" aria-label="Checking student details">
+                <div class="signup-skeleton-field"><span class="signup-skeleton-shape signup-skeleton-label"></span><span class="signup-skeleton-shape signup-skeleton-input"></span></div>
+                <div class="signup-skeleton-field"><span class="signup-skeleton-shape signup-skeleton-label"></span><span class="signup-skeleton-shape signup-skeleton-input"></span></div>
+                <div class="signup-skeleton-field"><span class="signup-skeleton-shape signup-skeleton-label"></span><span class="signup-skeleton-shape signup-skeleton-input"></span></div>
+                <span class="signup-skeleton-shape signup-skeleton-button"></span>
+              </div>
+              <div class="signup-success hidden" id="signUpSuccess" role="status" aria-live="polite">
+                <p class="profile-copy">Student status confirmed (demo).</p>
+                <button class="primary-button" id="startUsingEZ" type="button">Start using EZ</button>
+              </div>
+            </article>
+          </section>
         </section>
         <section class="screen stack hidden merchant-screen" id="screenMerchant">
           <article class="merchant-hero"><h1 class="display" style="margin-top:8px">Good students.<br>Good business.</h1><p style="margin-top:8px">Turn campus life into repeat visits with student-only perks.</p><div class="merchant-stats"><div class="stat-card"><p class="stat-label">Student redemptions this week</p><p class="stat-value">148</p><p class="stat-label">23% growth</p></div><div class="stat-card"><p class="stat-label">Peak student hour</p><p class="stat-value">1–2 PM</p></div></div></article>
@@ -626,10 +683,16 @@
     let activeCategory='All', searchTerm='', sortMode='nearest', campus='Subang / Sunway', spot='gate';
     let viewport='mobile', mode='student', activeTab='Discover', selectedMapDeal=null, userPoint=null;
     let activePin='4821', redeemUntil=0, toastTimer=0, loadTimer=0, launchTimer=0;
+    let signedIn=false, signUpTimer=0;
     const activeOffers={permanent:true,flash:true};
     const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const money=value=>Number(value).toFixed(2);
     const campusHeading=$('#campusHeading');
+    const signUpFields=[
+      {input:$('#signUpName'),error:$('#signUpNameError'),validate:value=>value.trim()?'':'Enter your full name.'},
+      {input:$('#universityEmail'),error:$('#universityEmailError'),validate:value=>/^[^\s@]+@[^\s@]+\.edu\.my$/i.test(value.trim())?'':'Use your university email address ending in .edu.my.'},
+      {input:$('#studentId'),error:$('#studentIdError'),validate:value=>/^\d{6,12}$/.test(value.trim())?'':'Enter a student ID with 6 to 12 digits.'}
+    ];
 
     function distance(deal){
       if(userPoint){
@@ -875,9 +938,57 @@
       const count=Object.values(activeOffers).filter(Boolean).length;
       $('#activeOfferCount').textContent=`${count} ${count===1?'active offer':'active offers'}`;
     }
+    function validateSignUpField(field){
+      const message=field.validate(field.input.value);
+      field.error.textContent=message;
+      if(message)field.input.setAttribute('aria-invalid','true');
+      else field.input.removeAttribute('aria-invalid');
+      return !message;
+    }
+    function clearSignUpErrors(){
+      signUpFields.forEach(field=>{field.error.textContent='';field.input.removeAttribute('aria-invalid')});
+    }
+    function openSignUp(){
+      if(signedIn)return;
+      clearTimeout(signUpTimer);
+      $('#signUpForm').reset();
+      clearSignUpErrors();
+      $('#profileGuest').classList.add('hidden');
+      $('#profileSignedIn').classList.add('hidden');
+      $('#signUpForm').classList.remove('hidden');
+      $('#signUpLoading').classList.add('hidden');
+      $('#signUpSuccess').classList.add('hidden');
+      $('#signUpView').classList.remove('hidden');
+      $('#mainContent').scrollTop=0;
+      $('#signUpName').focus();
+    }
+    function submitSignUp(event){
+      event.preventDefault();
+      if(!signUpFields.map(validateSignUpField).every(Boolean))return;
+      const name=$('#signUpName').value.trim();
+      $('#signUpForm').classList.add('hidden');
+      $('#signUpSuccess').classList.add('hidden');
+      $('#signUpLoading').classList.remove('hidden');
+      signUpTimer=setTimeout(()=>{
+        signedIn=true;
+        $('#profileName').textContent=name;
+        $('#profileSchool').textContent='Student member · demo';
+        $('#profileVerification').textContent='Student status confirmed (demo).';
+        $('#signUpLoading').classList.add('hidden');
+        $('#signUpSuccess').classList.remove('hidden');
+      },1500);
+    }
+    function startUsingEZ(){
+      $('#signUpView').classList.add('hidden');
+      $('#profileGuest').classList.toggle('hidden',signedIn);
+      $('#profileSignedIn').classList.toggle('hidden',!signedIn);
+      switchTab('Profile');
+    }
 
     $('#categoryRow').addEventListener('click',event=>{const button=event.target.closest('[data-category]');if(!button)return;activeCategory=button.dataset.category;renderCategories();renderDeals()});
     $('#mainContent').addEventListener('click',event=>{
+      if(event.target.closest('#signUpButton')){openSignUp();return}
+      if(event.target.closest('#startUsingEZ')){startUsingEZ();return}
       if(event.target.closest('#clearFilters')){activeCategory='All';searchTerm='';$('#searchInput').value='';$('#clearSearch').classList.add('hidden');renderCategories();renderDeals();return}
       const tab=event.target.closest('[data-tab]');if(tab){switchTab(tab.dataset.tab);return}
       const marker=event.target.closest('[data-map-deal]');if(marker){selectedMapDeal=deals.find(d=>d.id===marker.dataset.mapDeal);renderMapPreview();return}
@@ -894,6 +1005,11 @@
     });
     $('#spotSelect').addEventListener('change',event=>{spot=event.target.value;userPoint=null;sortMode='nearest';$('#sortSelect').value=sortMode;showLoading()});
     $('#locationButton').addEventListener('click',checkLocation);
+    $('#signUpForm').addEventListener('submit',submitSignUp);
+    $('#signUpForm').addEventListener('input',event=>{
+      const field=signUpFields.find(item=>item.input===event.target);
+      if(field&&field.input.hasAttribute('aria-invalid'))validateSignUpField(field);
+    });
     $('#studentMode').addEventListener('click',()=>setMode('student'));
     $('#merchantMode').addEventListener('click',()=>setMode('merchant'));
     $('#mobileMode').addEventListener('click',()=>setViewport('mobile'));
