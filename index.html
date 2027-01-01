@@ -1,946 +1,924 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#F6F5F2">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="">
+  <meta name="description" content="EZ student discounts and campus life, made simple.">
   <title>EZ — Student Perks, Made Easy</title>
   <link rel="icon" type="image/png" href="./ez-logo.png">
   <script>
-    const storedEzTheme = localStorage.getItem('ez-theme');
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.classList.toggle('dark', storedEzTheme ? storedEzTheme === 'dark' : systemPrefersDark);
-  </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = { theme: { extend: {
-      fontFamily: { sans: ['DM Sans', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'] },
-      colors: { ez: {
-        ink: '#1E2229', violet: '#5B63B7', sage: '#4F7A68', 'sage-soft': '#EAF1ED',
-        discount: '#B86B4B', 'discount-soft': '#F7ECE6', paper: '#F6F5F2'
-      } }
-    } } };
+    const savedTheme = localStorage.getItem('ez-theme');
+    const systemDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = savedTheme || (systemDark ? 'dark' : 'light');
   </script>
   <style>
-    * { -webkit-tap-highlight-color: transparent; }
     :root {
       color-scheme: light;
-      --page: #F6F5F2;
-      --surface: #FCFBF9;
-      --surface-soft: #F1F0EC;
-      --surface-alt: #EEECE7;
-      --border: #E4E1DA;
-      --ink: #1E2229;
-      --muted: #5C6370;
-      --quiet: #5C6370;
-      --accent: #5B63B7;
-      --accent-soft: #EEEEF5;
-      --sage: #4F7A68;
-      --sage-soft: #EAF1ED;
-      --discount: #B86B4B;
-      --discount-soft: #F7ECE6;
-      --map-line: #E4E1DA;
-      --map-road: #D9D5CD;
-      --pass-card: #5B63B7;
-      --shadow: 30, 34, 41;
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --border: #D8D3C8;
+      --border-strong: #BDB6AA;
+      --text: #141518;
+      --text-muted: #5C6270;
+      --brand-blue: #507CB4;
+      --brand-blue-hover: #406696;
+      --brand-blue-tint: #D0E4F0;
+      --brand-blue-ink: #BCD8F0;
+      --brand-pink: #F894BC;
+      --brand-pink-ink: #141518;
+      --on-brand: #FFFFFF;
+      --frame: #111318;
+      --scrim: rgb(0 0 0 / .62);
+      --font-display: "Instrument Sans", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-body: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --page: var(--bg);
+      --surface-soft: var(--bg);
+      --card-border: var(--border);
+      --card-border-hover: var(--border-strong);
+      --control-border: var(--border-strong);
+      --ink: var(--text);
+      --muted: var(--text-muted);
+      --quiet: var(--text-muted);
+      --blue: var(--brand-blue);
+      --blue-cta: var(--brand-blue-hover);
+      --blue-hover: var(--brand-blue-hover);
+      --blue-tint: var(--brand-blue-tint);
+      --pink: var(--brand-pink);
+      --pink-ink: var(--brand-pink-ink);
+      --pass: var(--brand-blue-hover);
+      --s1: 4px;
+      --s2: 8px;
+      --s3: 12px;
+      --s4: 16px;
+      --s5: 24px;
+      --s6: 32px;
+      --s7: 48px;
+      --s8: 64px;
     }
-    html.dark {
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0F1115;
+        --surface: #181B20;
+        --border: #3A414E;
+        --border-strong: #4E5869;
+        --text: #F3F4F6;
+        --text-muted: #9AA2B2;
+        --brand-blue-tint: color-mix(in srgb, var(--brand-blue) 22%, transparent);
+        --brand-blue-ink: color-mix(in srgb, var(--brand-blue) 35%, transparent);
+      }
+      :root:not([data-theme="light"]) .deal-icon { color: var(--brand-blue); }
+    }
+    :root[data-theme="dark"] {
       color-scheme: dark;
-      --page: #12151C;
-      --surface: #191E28;
-      --surface-soft: #1D2330;
-      --surface-alt: #202634;
-      --border: #272E3D;
-      --ink: #E8EAEE;
-      --muted: #9AA2B2;
-      --quiet: #9AA2B2;
-      --accent: #7C84D6;
-      --accent-soft: #252A3D;
-      --sage: #7AA693;
-      --sage-soft: #1E2D29;
-      --discount: #C97E5D;
-      --discount-soft: #2E1F1A;
-      --map-line: #272E3D;
-      --map-road: #343C49;
-      --pass-card: #191E28;
-      --shadow: 0, 0, 0;
+      --bg: #0F1115;
+      --surface: #181B20;
+      --border: #3A414E;
+      --border-strong: #4E5869;
+      --text: #F3F4F6;
+      --text-muted: #9AA2B2;
+      --brand-blue-tint: color-mix(in srgb, var(--brand-blue) 22%, transparent);
+      --brand-blue-ink: color-mix(in srgb, var(--brand-blue) 35%, transparent);
     }
-    body { font-family: 'DM Sans', sans-serif; background-color: var(--page) !important; color: var(--ink) !important; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
-    .campus-map {
-      background-color: var(--surface-soft);
-      background-image: linear-gradient(34deg, transparent 46%, var(--map-road) 47%, var(--map-road) 51%, transparent 52%),
-        linear-gradient(112deg, transparent 43%, var(--map-road) 44%, var(--map-road) 48%, transparent 49%),
-        linear-gradient(var(--map-line) 1px, transparent 1px), linear-gradient(90deg, var(--map-line) 1px, transparent 1px);
-      background-size: 210px 180px, 250px 190px, 35px 35px, 35px 35px;
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--page); }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 14px/1.5 var(--font-body);
+      -webkit-tap-highlight-color: transparent;
     }
-    .scanline { animation: scan 2s ease-in-out infinite; box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 45%, transparent); }
-    @keyframes scan { 0%,100% { top: 8%; } 50% { top: 88%; } }
-    .phone-frame { box-shadow: 0 16px 40px rgb(var(--shadow) / .12), 0 0 0 1px rgb(var(--shadow) / .08); }
-    .view-transition { transition: width .35s ease, max-width .35s ease, border-radius .35s ease; }
-    .widescreen-mode #demoStage {
-      padding: clamp(16px, 2vh, 28px) clamp(24px, 4vw, 80px);
+    button, input, select { font: inherit; }
+    button, select { color: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .5; }
+    button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--brand-blue);
+      outline-offset: 2px;
     }
-    .widescreen-mode #demoBar,
-    .widescreen-mode #appShell { max-width: 1440px; }
-    .widescreen-mode #appShell {
-      width: 100%;
-      height: min(920px, calc(100dvh - 128px));
-      min-height: min(720px, calc(100dvh - 128px));
-      border-radius: 26px;
-    }
-    .widescreen-mode #wideNav { min-height: 64px; padding-inline: 32px; }
-    .widescreen-mode #wideNavLinks { gap: 8px; }
-    .widescreen-mode #wideNavLinks button {
-      padding: 11px 18px;
-      font-size: 13px;
-    }
-    .widescreen-mode #mainContent { padding-inline: 0; }
-    .widescreen-mode #tab-discover {
-      max-width: 1392px;
-      margin-inline: auto;
-      padding: 30px 36px 40px;
-    }
-    .widescreen-mode #tab-discover > * + * { margin-top: 24px !important; }
-    .widescreen-mode #tab-discover > div:first-child h1 { font-size: 28px; }
-    .widescreen-mode #tab-discover > div:first-child p:first-child { font-size: 14px; }
-    .widescreen-mode #tab-discover > div:first-child p:last-child { font-size: 12px; }
-    .widescreen-mode #searchInput { font-size: 15px; }
-    .widescreen-mode #categoryPills button { padding: 10px 18px; font-size: 13px; }
-    .widescreen-mode #tab-discover section > div:first-child h2 { font-size: 21px; }
-    .widescreen-mode #dealCountLabel,
-    .widescreen-mode #tab-discover section > p { font-size: 12px; }
-    .widescreen-mode #sortSelect { font-size: 12px; }
-    .widescreen-mode #dealsFeedContainer {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .widescreen-mode #dealsFeedContainer article {
-      min-height: 132px;
-      gap: 16px;
-      padding: 18px;
-    }
-    .widescreen-mode .deal-open-button { gap: 15px; }
-    .widescreen-mode .deal-thumb { width: 64px; height: 64px; font-size: 32px; }
-    .widescreen-mode .deal-merchant { font-size: 15px !important; line-height: 1.3; }
-    .widescreen-mode .deal-offer {
-      display: -webkit-box;
-      overflow: hidden;
-      white-space: normal;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      font-size: 13px !important;
-      line-height: 1.4;
-    }
-    .widescreen-mode .deal-distance { margin-top: 8px; font-size: 12px !important; }
-    .widescreen-mode .deal-discount { max-width: none; padding: 8px 10px; font-size: 12px !important; }
-    .widescreen-mode #tab-merchant { max-width: 1120px; margin-inline: auto; padding: 28px 36px 40px; }
-    .widescreen-mode #tab-map { padding: 24px; }
-    .widescreen-mode #tab-map .campus-map { min-height: 640px; }
-    @media (max-width: 1050px) {
-      .widescreen-mode #dealsFeedContainer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .widescreen-mode #tab-discover { padding-inline: 24px; }
-    }
-    @media (max-width: 700px) {
-      .widescreen-mode #dealsFeedContainer { grid-template-columns: 1fr; }
-      .widescreen-mode #tab-discover { padding-inline: 16px; }
-      .widescreen-mode #wideNav { padding-inline: 12px; }
-      .widescreen-mode #wideNavLinks { gap: 0; }
-      .widescreen-mode #wideNavLinks button { padding-inline: 9px; font-size: 11px; }
-    }
-    html, body, #appShell, #studentHeader, #wideNav, #bottomNav, #mainContent, #demoBar,
-    #dealsFeedContainer article, #mapPreviewCard > button, #detailModal > div, #redeemModal > div {
-      transition: background-color .22s ease, color .22s ease, border-color .22s ease;
-    }
-    body .bg-ez-paper { background-color: var(--page); }
-    body .bg-white { background-color: var(--surface); }
-    body .bg-slate-50 { background-color: var(--surface-soft); }
-    body .bg-slate-100 { background-color: var(--surface-alt); }
-    body .text-slate-900, body .text-slate-800 { color: var(--ink); }
-    body .text-slate-700, body .text-slate-600, body .text-slate-500 { color: var(--muted); }
-    body .text-slate-400 { color: var(--quiet); }
-    .dark .text-slate-300 { color: var(--muted); }
-    body .border-slate-100, body .border-slate-200, body .border-slate-300,
-    body .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: var(--border); }
-    body .bg-violet-50, body .bg-violet-100 { background-color: var(--accent-soft); }
-    body .bg-slate-50:hover { background-color: var(--surface-soft); }
-    body .bg-violet-50:hover { background-color: var(--accent-soft); }
-    body .text-violet-800 { color: var(--accent); }
-    body .border-violet-100, body .border-violet-200 { border-color: color-mix(in srgb, var(--accent) 24%, var(--border)); }
-    body .hover\:border-violet-100:hover, body .hover\:border-violet-200:hover { border-color: color-mix(in srgb, var(--accent) 24%, var(--border)); }
-    body .bg-emerald-50, body .bg-emerald-100 { background-color: var(--sage-soft); }
-    body .text-emerald-600, body .text-emerald-700, body .text-emerald-800 { color: var(--sage); }
-    body .bg-ez-ink { background-color: var(--ink); }
-    body .text-ez-ink { color: var(--ink); }
-    body .bg-ez-violet { background-color: var(--accent); }
-    body .text-ez-violet { color: var(--accent); }
-    body .border-ez-violet { border-color: var(--accent); }
-    body .bg-ez-sage { background-color: var(--sage); }
-    body .text-ez-sage { color: var(--sage); }
-    body .bg-ez-sage-soft { background-color: var(--sage-soft); }
-    body .bg-ez-sage-soft:hover { background-color: var(--sage-soft); }
-    body .border-ez-sage-soft { border-color: var(--sage-soft); }
-    body .hover\:border-ez-sage-soft:hover { border-color: var(--sage-soft); }
-    body .bg-ez-discount-soft { background-color: var(--discount-soft); }
-    body .text-ez-discount { color: var(--discount); }
-    html.dark .focus\:border-ez-violet:focus { border-color: var(--accent); }
-    html.dark .focus-visible\:ring-ez-violet:focus-visible { --tw-ring-color: var(--accent); }
-    html.dark .focus-within\:ring-violet-200:focus-within { --tw-ring-color: var(--accent-soft); }
-    .discount-badge { background-color: var(--discount-soft); color: var(--discount); }
-    .dark .bg-ez-violet.text-white, .dark .bg-ez-sage.text-white { color: #12151C; }
-    .dark .bg-ez-ink { background-color: var(--surface); }
-    .dark .text-ez-ink { color: var(--ink); }
-    .dark .campus-map .bg-white { background-color: var(--surface); }
-    .dark #mapPinsContainer .border-white { border-color: var(--surface); }
-    .qr-code { background-color: #fff !important; color: #111827; }
-    .dark input::placeholder { color: var(--muted); }
-    .map-campus-tag { background-color: var(--sage-soft); border-color: color-mix(in srgb, var(--sage) 24%, var(--border)); color: var(--sage); }
-    .map-cafe-tag { background-color: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 24%, var(--border)); color: var(--accent); }
-    .status-pill { background-color: var(--sage-soft); color: var(--sage); }
-    .map-road-label { background-color: var(--map-road); color: var(--muted); }
-    .thumb-warm { background-color: #F2EAE4; color: #74523F; }
-    .thumb-sage { background-color: #E8EFEA; color: #426B59; }
-    .thumb-terracotta { background-color: #F4E8E2; color: #89563F; }
-    .thumb-indigo { background-color: #E9EAF3; color: #505991; }
-    .thumb-stone { background-color: #ECEAE5; color: #5C6370; }
-    .thumb-cool { background-color: #E8EDF0; color: #526671; }
-    .dark .thumb-warm { background-color: #302720; color: #E3C8B7; }
-    .dark .thumb-sage { background-color: #1E2D29; color: #A7C6B8; }
-    .dark .thumb-terracotta { background-color: #2E1F1A; color: #E6B49C; }
-    .dark .thumb-indigo { background-color: #252A3D; color: #BEC3EB; }
-    .dark .thumb-stone { background-color: #252B36; color: #B2B7C1; }
-    .dark .thumb-cool { background-color: #202A31; color: #B4C4CC; }
-    .tier-flash { background-color: var(--discount-soft); color: var(--discount); }
-    .tier-welcome { background-color: var(--accent-soft); color: var(--accent); }
-    .tier-permanent { background-color: var(--sage-soft); color: var(--sage); }
-    .pass-card { background-color: var(--pass-card); }
-    .dark .pass-card { background-color: var(--surface); }
-    .nav-shadow { box-shadow: 0 -4px 12px rgb(var(--shadow) / .04); }
-    .shadow-sm { box-shadow: 0 1px 3px rgb(var(--shadow) / .045); }
-    .shadow-md { box-shadow: 0 3px 8px rgb(var(--shadow) / .06); }
-    .shadow-lg, .shadow-xl, .shadow-2xl { box-shadow: 0 10px 28px rgb(var(--shadow) / .09); }
-    .hover\:shadow-md:hover { box-shadow: 0 3px 8px rgb(var(--shadow) / .06); }
-    .dark .shadow-sm { box-shadow: 0 1px 3px rgb(var(--shadow) / .22); }
-    .dark .shadow-md { box-shadow: 0 3px 8px rgb(var(--shadow) / .24); }
-    .dark .shadow-lg, .dark .shadow-xl, .dark .shadow-2xl { box-shadow: 0 10px 28px rgb(var(--shadow) / .3); }
-    .bg-ez-violet:hover { filter: brightness(.95); }
-    .dark .bg-ez-violet:hover { filter: brightness(1.08); }
-    .bg-ez-sage:hover { filter: brightness(.95); }
-    .dark .bg-ez-sage:hover { filter: brightness(1.08); }
-    input[type="checkbox"] { accent-color: var(--accent); }
-    .launch-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 30;
-      overflow: hidden;
-      border-radius: inherit;
-      background: var(--page);
-      color: var(--ink);
-      opacity: 1;
-      transition: opacity .18s ease;
-    }
-    .launch-overlay.is-hidden { display: none; }
-    .launch-overlay.is-exiting { opacity: 0; pointer-events: none; }
-    .launch-home[hidden], .launch-splash[hidden] { display: none !important; }
-    .launch-home {
-      position: absolute;
-      inset: 0;
+    button:active:not(:disabled) { opacity: 1; }
+    ::selection { background: var(--brand-blue-tint); color: var(--text); }
+    .display { font-family: var(--font-display); }
+    .mono { font-family: var(--font-body); font-variant-numeric: tabular-nums; }
+    strong { font-weight: 600; }
+    .hidden { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: calc(0px - var(--s1)); overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    .demo-stage { width: 100%; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: var(--s4) var(--s3) var(--s5); }
+    .demo-bar {
+      width: min(100%, 1120px);
+      min-height: 56px;
+      margin: 0 auto var(--s4);
+      padding: var(--s2) var(--s3) var(--s2) var(--s4);
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 52px 25px 24px;
-      background:
-        radial-gradient(ellipse at 50% 34%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 57%),
-        var(--page);
-      transition: opacity .25s ease, transform .35s ease;
-    }
-    .launch-notch {
-      position: absolute;
-      top: 10px;
-      left: 50%;
-      width: 76px;
-      height: 17px;
-      border-radius: 999px;
-      background: #080b12;
-      transform: translateX(-50%);
-    }
-    .launch-clock { font: 700 40px/1 'Space Grotesk', sans-serif; letter-spacing: -.05em; }
-    .launch-date { margin-top: 7px; color: var(--muted); font-size: 13px; font-weight: 600; }
-    .launch-greeting { margin-top: 26px; }
-    .launch-greeting strong { display: block; font-size: 16px; }
-    .launch-greeting span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
-    .launch-app-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-template-areas: "calendar maps notes" "photos ez wallet" ". campus .";
-      justify-items: center;
-      gap: 20px 12px;
-      margin: auto 0;
-      padding: 22px 4px;
-    }
-    .launch-app:nth-child(1) { grid-area: calendar; }
-    .launch-app:nth-child(2) { grid-area: maps; }
-    .launch-app:nth-child(3) { grid-area: notes; }
-    .launch-app:nth-child(4) { grid-area: photos; }
-    .launch-app:nth-child(6) { grid-area: wallet; }
-    .launch-app:nth-child(7) { grid-area: campus; }
-    #launchEzButton { grid-area: ez; }
-    .launch-app {
-      display: flex;
-      min-width: 74px;
-      flex-direction: column;
       align-items: center;
-      gap: 7px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--s2) var(--s4);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .demo-label { display: flex; align-items: center; gap: var(--s2); font-size: 14px; font-weight: 600; }
+    .demo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+    .demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .segmented { display: flex; gap: var(--s1); padding: var(--s1); border: 1px solid var(--border); border-radius: 999px; background: var(--surface-soft); }
+    .segmented button, .control-button {
+      min-height: 48px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
       color: var(--muted);
-      font-size: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color .16s ease-out, color .16s ease-out, border-color .16s ease-out;
+    }
+    .segmented button:hover, .control-button:hover { background: var(--brand-blue-tint); color: var(--text); }
+    .segmented button:active:not(:disabled) { background: var(--brand-blue-tint); }
+    .segmented button[aria-pressed="true"] { background: var(--brand-blue-hover); color: var(--on-brand); }
+    .control-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+    .control-button svg { width: 24px; height: 24px; }
+
+    .app-shell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: min(390px, 100%);
+      height: 844px;
+      min-height: 844px;
+      overflow: hidden;
+      border: 9px solid var(--frame);
+      border-radius: 42px;
+      background: var(--page);
+    }
+    .status-bar { height: 28px; flex: 0 0 28px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--s4); background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 600; }
+    .status-notch { width: 74px; height: 15px; border-radius: 999px; background: var(--frame); }
+    .status-icons { display: inline-flex; align-items: center; gap: var(--s1); }
+    .student-header { position: relative; flex: 0 0 auto; display: flex; flex-direction: column; align-items: stretch; gap: var(--s4); padding: var(--s4); background: var(--surface); }
+    .brand-row { display: flex; align-items: center; gap: var(--s3); min-width: 0; min-height: 36px; }
+    .brand-logo { width: auto; height: 32px; flex: 0 0 auto; object-fit: contain; }
+    .brand-tagline { color: var(--text-muted); font-size: 14px; }
+    .location-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: end; gap: var(--s3); min-width: 0; }
+    .field-label { display: block; min-width: 0; }
+    .field-label > span { display: block; margin: 0 0 var(--s1); color: var(--text-muted); font-size: 12px; font-weight: 500; }
+    #locationButton { grid-column: 1 / -1; width: 100%; border-radius: 8px; background: var(--brand-blue); border-color: var(--brand-blue); }
+    #locationButton:hover:not(:disabled), #locationButton:active:not(:disabled) { border-color: var(--brand-blue-hover); background: var(--brand-blue-hover); }
+    .location-select {
+      width: 100%;
+      min-width: 0;
+      height: 48px;
+      padding: 0 var(--s2);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
       font-weight: 600;
     }
-    .launch-placeholder-icon,
-    .launch-ez-icon {
-      display: grid;
-      width: 56px;
-      height: 56px;
-      place-items: center;
-      border: 1px solid var(--border);
-      border-radius: 17px;
-      background: var(--surface);
-      color: var(--muted);
-    }
-    .launch-placeholder-icon svg { width: 23px; height: 23px; }
-    .launch-ez-button {
-      display: flex;
-      min-width: 74px;
-      flex-direction: column;
+    .location-status { display: none; grid-column: 1 / -1; color: var(--text-muted); font-size: 14px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .location-status:not(:empty) { display: block; }
+    .primary-button {
+      height: 48px;
+      min-height: 48px;
+      display: inline-flex;
       align-items: center;
-      gap: 7px;
-      border: 0;
-      background: transparent;
-      color: var(--ink);
-      font: inherit;
-      font-size: 10px;
-      font-weight: 800;
-      cursor: pointer;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 var(--s3);
+      border: 1px solid var(--brand-blue-hover);
+      border-radius: 999px;
+      background: var(--brand-blue-hover);
+      color: var(--on-brand);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color .16s ease-out, color .16s ease-out, border-color .16s ease-out, opacity .16s ease-out;
     }
-    .launch-ez-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 22px; }
-    .launch-ez-icon {
-      width: 68px;
-      height: 68px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: #fff;
-      padding: 5px;
-      box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 24%, transparent);
-      transform-origin: center;
+    .primary-button:hover:not(:disabled), .primary-button:active:not(:disabled) { border-color: var(--brand-blue); background: var(--brand-blue-hover); }
+    .primary-button svg { width: 24px; height: 24px; flex: 0 0 auto; }
+    .merchant-header { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s4); background: var(--surface); color: var(--text); }
+    .merchant-header-title { font-weight: 600; }
+    .merchant-header-sub { color: var(--text-muted); font-size: 14px; }
+    .live-tag { padding: var(--s2); border: 1px solid var(--border-strong); border-radius: 999px; color: var(--text-muted); font-size: 12px; font-weight: 600; }
+
+    .wide-nav { min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: 0; background: transparent; }
+    .wide-nav-links { display: flex; min-width: 0; align-items: center; gap: var(--s2); }
+    .nav-button { min-width: 100px; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); padding: 0 var(--s3); border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; }
+    .nav-button svg { width: 24px; height: 24px; }
+    .nav-button:hover:not([aria-current="page"]):not(:disabled) { background: var(--brand-blue-tint); color: var(--text); }
+    .nav-button[aria-current="page"] { background: var(--brand-blue-hover); color: var(--on-brand); }
+    .main-content { position: relative; flex: 1 1 auto; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; background: var(--page); scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+    .screen { min-width: 0; padding: var(--s4); }
+    .discover-screen { display: flex; min-width: 0; flex-direction: column; gap: var(--s5); padding-bottom: var(--s5); }
+    .screen-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+    .eyebrow { color: var(--muted); font-size: 14px; font-weight: 500; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { margin-top: var(--s1); font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+    h2 { font-size: 18px; font-weight: 600; line-height: 1.2; }
+    h3 { font-size: 16px; font-weight: 600; line-height: 1.2; }
+    .sample-label { color: var(--muted); font-size: 14px; font-weight: 500; }
+    .search-field { display: flex; min-width: 0; flex-direction: column; gap: var(--s1); }
+    .search-label { color: var(--text-muted); }
+    .search-wrap { height: 48px; min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); }
+    .search-icon { width: 16px; height: 16px; flex: 0 0 16px; display: grid; place-items: center; color: var(--text-muted); }
+    .search-icon svg { width: 16px; height: 16px; }
+    .search-wrap input { width: 100%; min-width: 0; height: 48px; border: 0; outline: none; background: transparent; color: var(--ink); font-size: 14px; }
+    .search-wrap input::placeholder { color: var(--text-muted); opacity: 1; }
+    .icon-button { min-width: 48px; min-height: 48px; display: inline-grid; place-items: center; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); }
+    .icon-button:hover:not(:disabled), .icon-button:active:not(:disabled) { border-color: var(--brand-blue); color: var(--text); background: var(--brand-blue-tint); }
+    .icon-button svg { width: 24px; height: 24px; }
+    .category-row { display: flex; flex-wrap: nowrap; gap: 8px; min-width: 0; overflow-x: auto; overflow-y: hidden; padding: var(--s1) 0; scrollbar-width: none; }
+    .category-row::-webkit-scrollbar { display: none; }
+    .category-button { height: 48px; min-height: 48px; flex: 0 0 auto; padding: 0 var(--s4); border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .category-button:hover:not(:disabled) { border-color: var(--brand-blue); }
+    .category-button[aria-pressed="true"] { border-color: var(--brand-blue-hover); background: var(--brand-blue-hover); color: var(--on-brand); }
+    .feed-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s2); }
+    .feed-heading > div { min-width: 0; flex: 1 1 200px; }
+    .feed-heading h2 { font-size: 19px; white-space: normal; overflow-wrap: anywhere; }
+    .feed-count { margin-top: var(--s1); color: var(--muted); font-size: 14px; }
+    .sort-field { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s1); margin-left: auto; color: var(--muted); font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .sort-field select { width: 112px; height: 48px; min-height: 48px; max-width: 100%; padding: 0 var(--s2); border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 14px; }
+    .deal-grid { display: grid; min-width: 0; grid-template-columns: minmax(0,1fr); gap: var(--s3); }
+    .deal-card { position: relative; min-width: 0; min-height: 120px; display: flex; align-items: center; gap: var(--s3); padding: var(--s4); border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .deal-card:hover, .info-card:hover, .profile-card:hover, .merchant-card:hover, .offer-card:hover { border-color: var(--border-strong); }
+    .deal-open { position: absolute; z-index: 1; inset: -1px; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: inherit; background: transparent; color: inherit; }
+    .deal-open:active:not(:disabled) { outline: 1px solid var(--brand-blue); outline-offset: -1px; opacity: 1; }
+    .deal-card:hover .deal-merchant { color: var(--text); }
+    .deal-icon { position: static; width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 8px; background: var(--brand-blue-tint); color: var(--brand-blue); }
+    .deal-icon svg { width: 24px; height: 24px; }
+    .deal-copy { min-width: 0; flex: 1 1 auto; }
+    .deal-title-row { display: flex; min-width: 0; align-items: center; gap: var(--s2); }
+    .deal-merchant, .deal-offer { display: block; overflow: hidden; text-overflow: ellipsis; }
+    .deal-merchant { min-width: 0; flex: 1 1 auto; font-size: 14px; font-weight: 600; line-height: 1.35; white-space: nowrap; }
+    .deal-offer { margin-top: var(--s1); color: var(--muted); font-size: 14px; line-height: 1.5; white-space: nowrap; }
+    .deal-bottom-row { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: var(--s2); margin-top: var(--s1); }
+    .deal-distance { display: block; min-width: 0; color: var(--muted); font-size: 14px; white-space: nowrap; }
+    .deal-actions { position: relative; z-index: 2; display: flex; flex: 0 0 auto; align-items: center; gap: var(--s1); pointer-events: none; }
+    .discount-badge { min-height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 4px 10px; border: 1px solid color-mix(in srgb, var(--brand-pink-ink) 18%, transparent); border-radius: 999px; background: var(--brand-pink); color: var(--brand-pink-ink); font-size: 14px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .deal-grid > .deal-card:not(:first-child) .discount-badge,
+    body:has(#detailModal:not(.hidden)) .deal-grid .discount-badge,
+    body:has(#detailModal:not(.hidden)) #mapPreview .discount-badge { border-color: var(--border); background: var(--surface); color: var(--text); }
+    .tier-badge { display: block; max-width: 82px; overflow: hidden; color: var(--muted); font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+    .save-button { position: relative; z-index: 3; width: 48px; height: 48px; min-width: 48px; min-height: 48px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); pointer-events: auto; }
+    .save-button:hover:not(:disabled), .save-button[aria-pressed="true"] { border-color: var(--brand-blue); color: var(--text); background: var(--brand-blue-tint); }
+    .save-button svg { width: 24px; height: 24px; }
+    .deal-card-small { min-height: 88px; padding: var(--s4); }
+    .deal-card-small .deal-open { min-height: 48px; align-items: center; padding: 0; }
+    .deal-card-small .deal-icon { width: 48px; height: 48px; }
+    .deal-card-small .deal-actions { align-items: center; gap: var(--s1); }
+    .deal-card-small .save-button { width: 48px; height: 48px; }
+    .empty-state { grid-column: 1 / -1; padding: var(--s6) var(--s4); border: 1px dashed var(--border); border-radius: 12px; background: var(--surface); text-align: center; }
+    .empty-state p { color: var(--muted); }
+    .secondary-button { min-height: 48px; margin-top: var(--s4); padding: 0 var(--s4); border: 1px solid var(--border-strong); border-radius: 999px; background: transparent; color: var(--text); font-size: 14px; font-weight: 600; }
+    .secondary-button:hover:not(:disabled), .secondary-button:active:not(:disabled) { border-color: var(--brand-blue); background: var(--brand-blue-tint); }
+    .loading-grid { display: contents; }
+    .skeleton { height: 135px; border: 1px solid var(--border); border-radius: 12px; background: var(--border); animation: skeleton-pulse 1.2s ease-out infinite alternate; }
+    @keyframes skeleton-pulse { to { opacity: .55; } }
+
+    .bottom-nav { position: sticky; bottom: 0; z-index: 5; flex: 0 0 auto; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding: var(--s1) var(--s1) env(safe-area-inset-bottom); border-top: 1px solid var(--border); background: var(--surface); }
+    .bottom-nav .nav-button { min-width: 0; min-height: 48px; flex-direction: column; gap: var(--s1); padding: var(--s1); border-radius: 10px; font-size: 12px; }
+    .bottom-nav .nav-button svg { width: 24px; height: 24px; }
+    .map-screen { height: 100%; min-height: 520px; padding: var(--s4); }
+    .campus-map { position: relative; min-height: 500px; height: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background-color: var(--surface-soft); background-image: linear-gradient(32deg,transparent 47%,var(--border) 48%,var(--border) 50%,transparent 51%),linear-gradient(112deg,transparent 43%,var(--border) 44%,var(--border) 46%,transparent 47%),linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px); background-size: 230px 190px,260px 220px,38px 38px,38px 38px; }
+    .map-title { position: absolute; top: var(--s4); left: var(--s4); z-index: 3; padding: var(--s2) var(--s4); border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 14px; font-weight: 600; }
+    .map-marker { position: absolute; z-index: 2; width: 48px; height: 48px; display: grid; place-items: center; border: 2px solid var(--surface); border-radius: 50%; background: var(--brand-blue); color: var(--on-brand); }
+    .map-marker:hover:not(:disabled), .map-marker:active:not(:disabled) { background: var(--brand-blue-hover); }
+    .map-marker svg { width: 24px; height: 24px; }
+    .map-preview { position: absolute; z-index: 3; right: 12px; bottom: 12px; left: 12px; }
+    .map-preview .deal-card { min-height: 88px; }
+    .pass-card { padding: 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--brand-blue-hover); color: var(--on-brand); }
+    .pass-top, .pass-bottom { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+    .pass-kicker { color: var(--on-brand); font-size: 14px; font-weight: 500; }
+    .pass-verified { padding: var(--s2); border: 1px solid color-mix(in srgb, var(--on-brand) 35%, transparent); border-radius: 999px; color: var(--on-brand); font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .pass-bottom { align-items: end; margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid color-mix(in srgb, var(--on-brand) 25%, transparent); }
+    .pass-amount { margin-top: 4px; font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .pass-details { margin-top: var(--s4); color: var(--on-brand); font-size: 14px; }
+    .info-card, .profile-card, .merchant-card, .offer-card { padding: var(--s4); border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .section-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s2); }
+    .saved-row { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s3) 0; border-top: 1px solid var(--border); }
+    .saved-row:first-child { border-top: 0; }
+    .saved-row button { min-width: 48px; min-height: 48px; border: 0; background: transparent; color: var(--text); text-align: left; font-weight: 600; }
+    .saved-row button:hover:not(:disabled) { color: var(--text-muted); text-decoration: underline; }
+    .profile-id { display: flex; align-items: center; gap: var(--s4); }
+    .avatar { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--brand-blue-tint); color: var(--text); font-size: 16px; font-weight: 600; }
+    .profile-copy { color: var(--muted); font-size: 14px; }
+    .merchant-hero { padding: 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); }
+    .merchant-hero p { color: var(--text-muted); }
+    .merchant-stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s2); margin-top: var(--s4); }
+    .stat-card { min-height: 108px; padding: var(--s4); border: 1px solid var(--border-strong); border-radius: 10px; }
+    .stat-label { color: var(--text-muted); font-size: 14px; font-weight: 500; }
+    .stat-value { margin-top: var(--s2); font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .offer-toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s4) 0; border-top: 1px solid var(--border); }
+    .offer-toggle:first-of-type { margin-top: var(--s3); }
+    .offer-toggle input { width: 20px; height: 20px; accent-color: var(--brand-blue); }
+    .pin-label { display: block; margin-top: var(--s3); color: var(--text-muted); font-size: 14px; }
+    .pin-form { display: flex; min-width: 0; gap: var(--s2); margin-top: var(--s2); }
+    .pin-input { width: 100%; height: 48px; min-width: 0; min-height: 48px; flex: 1 1 auto; padding: 0 var(--s3); border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--ink); text-align: center; font-size: 20px; font-variant-numeric: tabular-nums; }
+    .pin-message { min-height: 24px; margin-top: var(--s2); color: var(--text-muted); font-size: 14px; font-weight: 600; }
+    .pin-message.error, .pin-message.success { color: var(--text-muted); }
+
+    .modal-layer { position: fixed; z-index: 80; inset: 0; display: flex; align-items: end; justify-content: center; padding: 0; background: var(--scrim); }
+    .modal-card { width: min(100%,560px); max-height: min(90dvh,900px); overflow: auto; padding: var(--s5); border: 1px solid var(--border); border-radius: 12px 12px 0 0; background: var(--surface); color: var(--ink); }
+    .modal-head { display: flex; align-items: start; justify-content: space-between; gap: var(--s4); }
+    .modal-copy { margin-top: var(--s2); color: var(--muted); }
+    .detail-highlight { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin-top: var(--s4); }
+    .detail-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s2); margin-top: var(--s3); }
+    .detail-item { padding: var(--s4); border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); }
+    .detail-item p + p { margin-top: var(--s2); }
+    .modal-actions { position: sticky; bottom: calc(0px - var(--s5)); display: flex; gap: var(--s2); margin: var(--s4) calc(0px - var(--s5)) calc(0px - var(--s5)); padding: var(--s3) var(--s5) max(var(--s4), env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--surface); }
+    .modal-actions .primary-button { width: 100%; }
+    .redeem-card { width: min(100%,420px); text-align: center; border-radius: 12px; }
+    .qr-wrap { width: 190px; height: 190px; display: grid; place-items: center; margin: var(--s5) auto; padding: var(--s3); border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .qr-code { width: 100%; height: 100%; color: var(--text); }
+    .qr-background { fill: var(--surface); }
+    .pin-display { margin-top: 4px; font-size: 38px; font-weight: 700; }
+    .timer { color: var(--text); font-size: 15px; font-weight: 600; }
+    .toast { position: fixed; z-index: 100; right: var(--s4); bottom: var(--s4); left: var(--s4); width: fit-content; max-width: calc(100vw - 32px); margin: auto; padding: var(--s3) var(--s4); border: 1px solid var(--border); border-radius: 999px; background: var(--text); color: var(--bg); font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .18s ease-out; }
+    .toast.visible { opacity: 1; }
+
+    .launch-overlay { position: absolute; z-index: 40; inset: 0; overflow: hidden; border-radius: inherit; background: var(--page); color: var(--ink); }
+    .launch-home { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: var(--s7) var(--s5) var(--s5); background: var(--page); transition: opacity .18s ease-out; }
+    .launch-home[hidden], .launch-splash[hidden] { display: none; }
+    .launch-notch { position: absolute; top: var(--s2); left: 50%; width: 74px; height: 16px; border-radius: 999px; background: var(--frame); transform: translateX(-50%); }
+    .launch-clock { font-size: 36px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .launch-date { margin-top: 4px; color: var(--muted); font-size: 14px; }
+    .launch-greeting { margin-top: 24px; }
+    .launch-greeting strong { display: block; font-size: 16px; }
+    .launch-greeting span { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; }
+    .launch-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-areas: "cal map notes" "photo ez wallet" ". campus ."; justify-items: center; gap: var(--s4) var(--s2); margin: auto 0; padding: var(--s5) 0; }
+    .launch-item { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: var(--s2); color: var(--muted); font-size: 12px; }
+    .launch-item:nth-child(1) { grid-area: cal; }
+    .launch-item:nth-child(2) { grid-area: map; }
+    .launch-item:nth-child(3) { grid-area: notes; }
+    .launch-item:nth-child(4) { grid-area: photo; }
+    .launch-item:nth-child(6) { grid-area: wallet; }
+    .launch-item:nth-child(7) { grid-area: campus; }
+    .launch-placeholder { width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+    .launch-placeholder svg { width: 24px; height: 24px; }
+    .launch-ez-button { grid-area: ez; display: flex; flex-direction: column; align-items: center; gap: var(--s2); border: 0; background: transparent; color: var(--ink); font-size: 12px; font-weight: 600; }
+    .launch-ez-icon { width: 60px; height: 60px; object-fit: contain; }
+    .launch-hint { color: var(--muted); text-align: center; font-size: 14px; }
+    .launch-splash { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 16px; background: var(--bg); opacity: 0; pointer-events: none; }
+    .launch-splash-logo { width: 118px; height: 118px; object-fit: contain; transform: scale(.8); }
+    .launch-splash p { color: var(--muted); font-size: 14px; font-weight: 500; }
+    .launch-overlay.is-launching .launch-home { opacity: .12; pointer-events: none; }
+    .launch-overlay.is-launching:not(.wide-splash) .launch-ez-icon { animation: logo-pop .9s cubic-bezier(.2,.8,.2,1) both; }
+    .launch-overlay.is-launching:not(.wide-splash) .launch-splash { animation: splash-in .35s .12s ease-out both; }
+    .launch-overlay.wide-splash.is-launching .launch-splash { animation: splash-in .3s ease-out both; }
+    .launch-overlay.is-launching .launch-splash-logo { animation: logo-settle .4s .12s ease-out both; }
+    .launch-overlay.is-hidden { display: none; }
+    .launch-overlay.is-exiting { opacity: 0; pointer-events: none; transition: opacity .18s ease-out; }
+    @keyframes logo-pop { 0% { transform: scale(1); } 50% { transform: scale(4.5); } 100% { transform: scale(6.5); opacity: 0; } }
+    @keyframes splash-in { to { opacity: 1; } }
+    @keyframes logo-settle { to { transform: scale(1); } }
+    .skeleton-note { display: flex; align-items: center; gap: var(--s2); padding: var(--s3); border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); color: var(--muted); font-size: 12px; }
+    .skeleton-note::before { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); content: ""; animation: pulse 1.2s ease-out infinite alternate; }
+    @keyframes pulse { to { opacity: .3; } }
+
+    body.widescreen .demo-stage { padding: var(--s5) var(--s5); }
+    body.widescreen .demo-bar, body.widescreen .app-shell { width: min(100%,1440px); }
+    body.widescreen .app-shell { height: min(920px,calc(100dvh - 128px)); min-height: min(720px,calc(100dvh - 128px)); border: 1px solid var(--border); border-radius: 12px; }
+    body.widescreen .status-bar { display: none; }
+    body.widescreen .student-header { display: grid; grid-template-columns: minmax(0,1fr); align-items: center; gap: var(--s3); padding: var(--s4); }
+    body.widescreen .brand-row { grid-column: 1; grid-row: 1; margin: 0; }
+    body.widescreen .location-row { grid-column: 1; grid-row: 1; grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; gap: var(--s3); }
+    body.widescreen #locationButton { grid-column: 3; grid-row: 1; width: auto; min-width: 190px; }
+    body.widescreen .location-status { grid-column: 3; grid-row: 2; }
+    body.widescreen .wide-nav { grid-column: 1; grid-row: 2; }
+    body.widescreen .location-select { height: 48px; font-size: 14px; }
+    body.widescreen .field-label > span { font-size: 14px; }
+    body.widescreen .wide-nav { min-height: 48px; padding: 0; }
+    body.widescreen .wide-nav-links { gap: var(--s2); }
+    body.widescreen .nav-button { min-width: 0; padding-inline: var(--s2); font-size: 18px; }
+    body.widescreen .screen { padding: var(--s6); }
+    body.widescreen .discover-screen { gap: var(--s5); padding-bottom: var(--s6); }
+    body.widescreen h1 { font-size: 32px; }
+    body.widescreen h2 { font-size: 22px; letter-spacing: -.02em; }
+    body.widescreen .eyebrow, body.widescreen .sample-label { font-size: 18px; }
+    body.widescreen .search-wrap, body.widescreen .search-wrap input { height: 48px; min-height: 48px; font-size: 18px; }
+    body.widescreen .category-button { padding-inline: var(--s5); font-size: 18px; }
+    body.widescreen .feed-heading h2 { font-size: 22px; }
+    body.widescreen .feed-count, body.widescreen .sort-field, body.widescreen .sort-field select { font-size: 18px; }
+    body.widescreen .deal-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s5); }
+    body.widescreen .deal-card { min-height: 138px; gap: var(--s4); padding: var(--s4); }
+    body.widescreen .skeleton { height: 143px; }
+    body.widescreen .deal-open { gap: var(--s3); padding-top: 0; }
+    body.widescreen .deal-icon { width: 48px; height: 48px; flex-basis: 48px; }
+    body.widescreen .deal-copy { margin-left: 0; }
+    body.widescreen .deal-merchant { font-size: 18px; }
+    body.widescreen .deal-offer, body.widescreen .deal-distance { font-size: 18px; }
+    body.widescreen .profile-copy, body.widescreen .pass-details, body.widescreen .stat-label { font-size: 18px; }
+    body.widescreen .discount-badge { min-height: 38px; padding: 4px 10px; font-size: 14px; }
+    body.widescreen .tier-badge { font-size: 12px; }
+    body.widescreen .merchant-hero p, body.widescreen .modal-card, body.widescreen .detail-item,
+    body.widescreen .offer-toggle, body.widescreen .pin-label, body.widescreen .pin-message { font-size: 18px; }
+    body.widescreen .save-button { width: 48px; height: 48px; }
+    body.widescreen .map-screen { padding: 24px; }
+    body.widescreen .campus-map { min-height: 620px; }
+    body.widescreen .merchant-screen { max-width: 1050px; margin-inline: auto; padding: var(--s6); }
+    @media (max-width: 1050px) {
+      body.widescreen .deal-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      body.widescreen .screen { padding-inline: var(--s5); }
+      body.widescreen .student-header { grid-template-columns: minmax(0,1fr); }
+      body.widescreen .brand-row { grid-column: 1; grid-row: 1; }
+      body.widescreen .location-row { grid-column: 1; grid-row: 1; }
+      body.widescreen .wide-nav { grid-column: 1; grid-row: 2; }
     }
-    .app-logo-frame img,
-    .launch-ez-icon img,
-    .launch-splash-logo img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
-    .dark #studentHeader .app-logo-frame { background: #fff; border-color: #fff; }
-    .launch-hint { color: var(--muted); text-align: center; font-size: 11px; font-weight: 600; }
-    .launch-splash {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      align-content: center;
-      justify-items: center;
-      gap: 13px;
-      background: var(--page);
-      opacity: 0;
-      pointer-events: none;
+    @media (max-width: 700px) {
+      .demo-stage { padding: var(--s2) 0 var(--s4); }
+      .demo-bar { margin-bottom: var(--s2); padding: var(--s2); }
+      .demo-label { width: 100%; padding: var(--s1); }
+      .demo-controls { width: 100%; justify-content: space-between; gap: var(--s2); }
+      .segmented { flex: 1 1 auto; }
+      .segmented button { min-width: 0; flex: 1 1 auto; padding-inline: var(--s2); font-size: 11px; }
+      .control-button { padding-inline: var(--s2); font-size: 11px; }
+      .app-shell { height: 844px; min-height: 844px; }
+      body.widescreen .demo-stage { padding: var(--s2); }
+      body.widescreen .deal-grid { grid-template-columns: minmax(0,1fr); }
+      body.widescreen .screen { padding-inline: var(--s4); }
+      body.widescreen .student-header { display: flex; flex-direction: column; align-items: stretch; }
+      body.widescreen .location-row { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      body.widescreen #locationButton { grid-column: 1 / -1; grid-row: auto; width: 100%; min-width: 0; }
+      body.widescreen .location-status { grid-column: 1 / -1; grid-row: auto; }
+      body.widescreen .wide-nav { overflow: visible; padding: 0; }
+      body.widescreen .wide-nav-links { display: grid; width: 100%; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--s1); }
+      body.widescreen .wide-nav .nav-button { min-width: 0; min-height: 48px; flex-direction: column; gap: var(--s1); padding: var(--s1); font-size: 12px; }
     }
-    .launch-splash-logo {
-      display: grid;
-      width: 112px;
-      height: 84px;
-      place-items: center;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: #fff;
-      padding: 5px;
-      box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 20%, transparent);
-      transform: scale(.82);
+    @media (max-width: 375px) {
+      .deal-card { gap: var(--s2); padding: var(--s4); }
+      .deal-icon { width: 48px; height: 48px; }
+      .deal-copy { margin-left: 0; }
+      .discount-badge { padding: 4px 10px; font-size: 12px; }
+      .tier-badge { max-width: 62px; font-size: 8px; }
+      .sort-field { gap: var(--s1); font-size: 10px; }
+      .sort-field select { width: 104px; max-width: 104px; padding-inline: var(--s1); font-size: 10px; }
     }
-    .launch-splash p { color: var(--muted); font-size: 13px; font-weight: 600; }
-    .launch-overlay.is-launching .launch-home { opacity: .16; pointer-events: none; transform: scale(1.025); }
-    .launch-overlay.is-launching:not(.is-wide-splash) .launch-ez-icon { animation: ez-logo-pop 1s cubic-bezier(.2,.8,.2,1) both; }
-    .launch-overlay.is-launching:not(.is-wide-splash) .launch-splash { animation: ez-splash-reveal .38s .16s ease-out both; }
-    .launch-overlay.is-launching.is-wide-splash .launch-splash { animation: ez-wide-splash .3s ease-out both; }
-    .launch-overlay.is-launching .launch-splash-logo { animation: ez-logo-settle .42s .14s cubic-bezier(.2,.8,.2,1) both; }
-    @keyframes ez-logo-pop {
-      0% { transform: scale(1); opacity: 1; }
-      48% { transform: scale(4.5); opacity: 1; }
-      78%, 100% { transform: scale(7); opacity: 0; }
+    @media (max-width: 375px) {
+      html, body { width: calc(100vw - var(--s4)); min-width: 0; }
     }
-    @keyframes ez-splash-reveal { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes ez-wide-splash { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes ez-logo-settle { from { transform: scale(.72); } to { transform: scale(1); } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
+      .launch-overlay.is-launching .launch-splash { opacity: 1; }
+      .launch-overlay.is-launching .launch-splash-logo { transform: scale(1); }
+    }
   </style>
 </head>
-<body class="min-h-screen bg-slate-100 text-slate-900 selection:bg-ez-sage selection:text-white">
-  <div id="demoStage" class="mx-auto flex min-h-screen w-full flex-col items-center px-3 py-4 sm:px-6 sm:py-6">
-    <div id="demoBar" class="mb-4 flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-800 shadow-sm">
-      <div class="flex items-center gap-2.5">
-        <span class="h-2 w-2 rounded-full bg-ez-sage"></span>
-        <span class="text-xs font-extrabold tracking-[.13em]">EZ PITCH DEMO</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="flex rounded-xl border border-slate-200 bg-slate-100 p-1" aria-label="Choose demo view">
-          <button id="studentModeBtn" onclick="setMode('student')" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition">Student View</button>
-          <button id="merchantModeBtn" onclick="setMode('merchant')" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition">Merchant View</button>
+<body>
+  <div class="demo-stage">
+    <header class="demo-bar" id="demoBar">
+      <div class="demo-label"><span class="demo-dot"></span><span>EZ pitch demo</span></div>
+      <div class="demo-controls">
+        <div class="segmented" aria-label="App mode">
+          <button id="studentMode" type="button" aria-pressed="true">Student</button>
+          <button id="merchantMode" type="button" aria-pressed="false">Merchant</button>
         </div>
-        <div class="flex rounded-xl border border-slate-200 bg-slate-100 p-1" aria-label="Choose viewport">
-          <button id="mobileViewBtn" onclick="setViewport('mobile')" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition">Mobile</button>
-          <button id="wideViewBtn" onclick="setViewport('wide')" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition">Widescreen</button>
+        <div class="segmented" aria-label="Viewport">
+          <button id="mobileMode" type="button" aria-pressed="true">Mobile</button>
+          <button id="wideMode" type="button" aria-pressed="false">Widescreen</button>
         </div>
-        <button id="replayLaunchBtn" onclick="replayLaunch()" class="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ez-violet" aria-label="Replay app launch">
-          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4.93 19a9 9 0 1 0-.98-11.98L4 12"/></svg>
-          Replay Launch
+        <button id="replayLaunch" class="control-button" type="button" aria-label="Replay launch">
+          <span>Replay launch</span>
         </button>
-        <button id="themeToggle" onclick="toggleTheme()" class="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ez-violet" aria-label="Switch theme"></button>
+        <button id="themeToggle" class="control-button" type="button" aria-label="Toggle theme"></button>
       </div>
-    </div>
+    </header>
 
-    <div id="appShell" class="phone-frame view-transition relative flex h-[min(844px,calc(100dvh-112px))] min-h-[620px] w-[min(390px,calc(100vw-24px))] flex-col overflow-hidden rounded-[42px] border-[9px] border-[#080b12] bg-ez-paper">
-      <div id="launchExperience" class="launch-overlay" role="region" aria-label="EZ app launch screen" aria-hidden="false">
-        <section class="launch-home" aria-label="Phone home screen">
+    <div class="app-shell" id="appShell">
+      <div class="launch-overlay" id="launchOverlay" aria-label="EZ app launch">
+        <section class="launch-home" id="launchHome">
           <span class="launch-notch" aria-hidden="true"></span>
           <header>
-            <div id="launchClock" class="launch-clock">9:41</div>
-            <p id="launchDate" class="launch-date">Monday, December 28</p>
-            <div class="launch-greeting"><strong>Campus life, made easier.</strong><span>Your student perks are a tap away.</span></div>
+            <div class="launch-clock" id="launchClock">9:41</div>
+            <p class="launch-date" id="launchDate"></p>
+            <div class="launch-greeting"><strong>Campus life, made easier.</strong></div>
           </header>
-          <div class="launch-app-grid" aria-label="Phone apps">
-            <div class="launch-app"><span class="launch-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span>Calendar</span></div>
-            <div class="launch-app"><span class="launch-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Maps</span></div>
-            <div class="launch-app"><span class="launch-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10l4 4v14H3V3z"/><path d="M7 12h10M7 16h7"/></svg></span><span>Notes</span></div>
-            <div class="launch-app"><span class="launch-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1-2h6l1 2"/></svg></span><span>Photos</span></div>
-            <button id="launchEzButton" class="launch-ez-button" onclick="startLaunchAnimation(false)" aria-label="Open EZ student perks">
-              <span class="launch-ez-icon"><img src="./ez-logo.png" alt="EZ App Logo"></span><span>EZ Perks</span>
-            </button>
-            <div class="launch-app"><span class="launch-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18m-5 5h.01"/></svg></span><span>Wallet</span></div>
-            <div class="launch-app"><span class="launch-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg></span><span>Campus</span></div>
+          <div class="launch-grid">
+            <div class="launch-item"><span class="launch-placeholder" data-symbol="calendar"></span><span>Calendar</span></div>
+            <div class="launch-item"><span class="launch-placeholder" data-symbol="map"></span><span>Maps</span></div>
+            <div class="launch-item"><span class="launch-placeholder" data-symbol="notes"></span><span>Notes</span></div>
+            <div class="launch-item"><span class="launch-placeholder" data-symbol="photo"></span><span>Photos</span></div>
+            <button type="button" class="launch-ez-button" id="launchEZ" aria-label="Open EZ student perks"><img class="launch-ez-icon" src="./ez-logo.png" alt="EZ App Logo"><span>EZ Perks</span></button>
+            <div class="launch-item"><span class="launch-placeholder" data-symbol="wallet"></span><span>Wallet</span></div>
+            <div class="launch-item"><span class="launch-placeholder" data-symbol="campus"></span><span>Campus</span></div>
           </div>
           <p class="launch-hint">Tap EZ Perks to get started</p>
         </section>
-        <section class="launch-splash" aria-hidden="true">
-          <span class="launch-splash-logo"><img src="./ez-logo.png" alt="EZ App Logo"></span>
+        <section class="launch-splash" id="launchSplash" aria-hidden="true">
+          <img class="launch-splash-logo" src="./ez-logo.png" alt="EZ App Logo">
           <p>Student Perks, Made Simple</p>
         </section>
       </div>
-      <div id="statusBar" class="flex h-8 shrink-0 items-center justify-between bg-white px-5 text-[10px] font-extrabold text-slate-900">
-        <span>9:41</span><span class="h-[17px] w-[76px] rounded-full bg-[#080b12]"></span>
-        <span class="flex items-center gap-1.5" aria-label="Mobile signal, wifi and battery">
-          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h.01M7 20v-4m5 4v-8m5 8V8m5 12V4"/></svg>
-          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 10a10 10 0 0 1 14 0M8.5 13.5a5 5 0 0 1 7 0M12 17h.01"/></svg>
-          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="18" height="12" rx="2"/><path d="M22 10v4M5 9h11v6H5z" fill="currentColor" stroke="none"/></svg>
-        </span>
-      </div>
 
-      <header id="studentHeader" class="z-20 flex shrink-0 items-center justify-between gap-2 border-b border-slate-100 bg-white px-3 py-2.5">
-        <div class="flex min-w-0 items-center gap-2">
-          <div class="app-logo-frame flex h-11 w-16 shrink-0 items-center justify-center rounded-lg border bg-white p-1">
-            <img src="./ez-logo.png" alt="EZ App Logo" class="h-full w-full object-contain">
-          </div>
-          <label class="min-w-0">
-            <span class="block text-[9px] font-bold text-slate-400">Campus Hub</span>
-            <select id="campusSelector" onchange="handleCampusChange(this.value)" class="max-w-[135px] truncate bg-transparent text-[11px] font-bold text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-ez-violet">
-              <option>UM / Bangsar South</option><option selected>Subang / Sunway</option><option>UniKL / KL City</option>
-            </select>
-          </label>
-        </div>
-        <div class="flex shrink-0 flex-col items-end gap-1">
-          <button id="locationButton" onclick="checkMyLocation()" class="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-xl bg-ez-violet px-2.5 py-2 text-[9px] font-extrabold text-white transition active:scale-[.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-ez-violet focus-visible:ring-offset-2">
-            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>Check Location
+      <header id="studentHeader" class="student-header">
+        <div class="location-row">
+          <label class="field-label campus-field"><span>Campus Hub</span><select id="campusSelect" class="location-select" aria-label="Campus Hub"><option>UM / Bangsar South</option><option selected>Subang / Sunway</option><option>UniKL / KL City</option></select></label>
+          <label class="field-label spot-field"><span>Demo spot</span><select id="spotSelect" class="location-select" aria-label="Demo location"><option value="gate" selected>Campus Main Gate</option><option value="library">Library / Student Center</option><option value="food">Nearby Food Street</option></select></label>
+          <button id="locationButton" class="primary-button" type="button">
+            <span>Check location</span>
           </button>
-          <select id="demoSpot" aria-label="Demo location spot" onchange="setDemoLocation(this.value)" class="max-w-[128px] bg-transparent text-[8px] font-semibold text-slate-500 outline-none focus-visible:ring-2 focus-visible:ring-ez-violet">
-            <option value="gate">Campus Main Gate</option><option value="library">Library / Student Center</option><option value="food">Nearby Food Street</option>
-          </select>
-          <span id="locationStatus" class="sr-only" aria-live="polite">Choose a spot or check your location</span>
+          <span class="location-status" id="locationStatus" aria-live="polite"></span>
         </div>
+        <nav class="wide-nav hidden" id="wideNav" aria-label="Main navigation"><div class="wide-nav-links" id="wideNavLinks"></div></nav>
       </header>
-      <header id="merchantHeader" class="hidden shrink-0 items-center justify-between bg-ez-ink px-4 py-3 text-white">
-        <div class="flex items-center gap-2.5"><span class="grid h-9 w-9 place-items-center rounded-xl bg-ez-sage font-display text-xs font-bold text-white">BIZ</span><div><p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Partner console</p><p class="text-xs font-extrabold">Brew & Bean · SS15</p></div></div>
-        <span class="status-pill rounded-full px-2.5 py-1 text-[9px] font-bold">● LIVE</span>
-      </header>
+      <header id="merchantHeader" class="merchant-header hidden"><div><div class="merchant-header-title">Brew & Bean · SS15</div><div class="merchant-header-sub">Merchant console</div></div><span class="live-tag">Live</span></header>
 
-      <nav id="wideNav" class="hidden shrink-0 items-center justify-between border-b border-slate-100 bg-white px-5 py-2.5">
-        <div class="flex items-center gap-1" id="wideNavLinks"></div>
-        <span class="text-[10px] font-semibold text-slate-400">Built for campus life in Malaysia</span>
-      </nav>
-      <main id="mainContent" class="no-scrollbar relative flex-1 overflow-y-auto bg-ez-paper">
-        <section id="tab-discover" class="space-y-4 px-4 pb-6 pt-4">
-          <div class="flex items-center justify-between">
-            <div><p class="text-[10px] font-semibold text-slate-500">Student perks, close by</p><h1 class="font-display text-xl font-bold">Discover</h1></div>
-            <p class="text-[9px] text-slate-400">Sample pitch data</p>
-          </div>
-          <label class="flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-3.5 py-3 shadow-sm focus-within:ring-2 focus-within:ring-violet-200">
-            <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-            <input id="searchInput" oninput="handleSearch(this.value)" placeholder="Search deals, cafés, stationery..." class="w-full bg-transparent text-xs font-medium outline-none placeholder:text-slate-400">
-            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden text-slate-400" aria-label="Clear search">×</button>
-          </label>
-          <div id="categoryPills" class="no-scrollbar flex gap-2 overflow-x-auto pb-1"></div>
-          <section>
-            <div class="mb-3 flex items-center justify-between gap-2"><div><h2 class="font-display text-base font-bold">Near <span id="feedHeadingCampus">Subang / Sunway</span></h2><p id="dealCountLabel" class="mt-0.5 text-[10px] font-medium text-slate-400"></p></div><label class="text-[9px] font-semibold text-slate-500">Sort
-              <select id="sortSelect" onchange="setSort(this.value)" class="ml-1 rounded-lg border border-slate-200 bg-white px-2 py-2 text-[9px] font-bold text-slate-700 outline-none focus:border-ez-violet"><option value="nearest">Nearest first</option><option value="discount">Biggest offer</option></select>
-            </label></div>
-            <p class="mb-2 text-[9px] text-slate-400">Distances are sample estimates for the pitch demo.</p>
-            <div id="dealsFeedContainer" class="grid grid-cols-1 gap-3"></div>
-          </section>
+      <main class="main-content" id="mainContent">
+        <section class="screen discover-screen" id="screenDiscover">
+          <div class="screen-heading"><div><h1 class="display">Discover</h1></div></div>
+          <div class="search-field"><label class="field-label search-label" for="searchInput"><span>Search</span></label><div class="search-wrap"><span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><input id="searchInput" type="search" autocomplete="off" placeholder="Search deals, cafés, stationery"><button type="button" class="icon-button hidden" id="clearSearch" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div>
+          <div class="category-row" id="categoryRow" aria-label="Deal categories"></div>
+          <section aria-labelledby="feedTitle"><div class="feed-heading"><div><h2 class="display" id="feedTitle">Near <span id="campusHeading">Subang / Sunway</span></h2></div><label class="sort-field">Sort<select id="sortSelect"><option value="nearest">Nearest first</option><option value="discount">Biggest offer</option></select></label></div><p class="feed-count" id="dealCount">Loading nearby perks…</p><div class="deal-grid" id="dealGrid" aria-live="polite"></div></section>
         </section>
-
-        <section id="tab-map" class="hidden h-full min-h-[540px] p-3">
-          <div class="campus-map relative h-full min-h-[520px] overflow-hidden rounded-[26px] border border-slate-200">
-            <div class="map-campus-tag absolute left-[8%] top-[17%] rounded-2xl border px-3 py-2 text-[10px] font-extrabold">🎓 University campus <span class="block text-[9px] font-medium">Walkable zone</span></div>
-            <div class="map-road-label absolute left-[16%] top-[49%] h-6 w-[78%] -rotate-[12deg] rounded-full text-center text-[8px] font-bold uppercase tracking-widest leading-6">Main campus road · LRT connection</div>
-            <div class="map-cafe-tag absolute bottom-[19%] right-[8%] rounded-2xl border px-3 py-2 text-[10px] font-extrabold">☕ Campus café lane <span class="block text-[9px] font-medium">Popular student spots</span></div>
-            <div class="absolute left-4 right-4 top-4 z-10 rounded-xl border border-white bg-white px-3 py-2 text-[10px] font-bold shadow-sm">Tap a pin to preview a nearby student perk</div>
-            <div id="mapPinsContainer" class="absolute inset-0"></div>
-            <div id="mapPreviewCard" class="absolute bottom-4 left-3 right-3 z-10"></div>
-          </div>
+        <section class="screen map-screen hidden" id="screenMap"><div class="campus-map" id="campusMap"><div class="map-title">Tap a pin to preview a nearby student perk</div><div id="mapPins"></div><div class="map-preview" id="mapPreview"></div></div></section>
+        <section class="screen stack hidden" id="screenPass">
+          <article class="pass-card"><div class="pass-top"><div><h2 class="display">EZ pass</h2></div><span class="pass-verified">Verified student</span></div><div class="pass-bottom"><div><p class="pass-kicker">Cardholder</p><strong>Aiman Aqil Fairuz</strong><p class="pass-details">Sunway University · MY-EZ-2026-882</p></div><div><p class="pass-kicker">Saved this semester</p><p class="pass-amount mono">RM <span id="savedTotal">64.00</span></p></div></div></article>
+          <section><div class="section-row"><h2 class="display">Saved deals</h2><span class="eyebrow" id="savedCount"></span></div><div class="info-card" id="savedList"></div></section>
+          <section><div class="section-row"><h2 class="display">Recently redeemed</h2><span class="eyebrow" id="redeemedCount"></span></div><div class="info-card" id="redeemedList"></div></section>
         </section>
-
-        <section id="tab-wallet" class="hidden space-y-4 p-4 pb-6">
-          <div class="pass-card relative overflow-hidden rounded-[26px] p-5 text-white">
-            <div class="flex items-start justify-between"><div><p class="font-display text-xl font-bold text-white">EZ PASS</p><p class="mt-1 text-[10px] text-slate-300">Verified student · Sunway University</p></div><span class="rounded-full bg-white/15 px-2.5 py-1 text-[9px] font-bold">✓ VERIFIED</span></div>
-            <div class="mt-8 flex items-end justify-between"><div><p class="text-[9px] font-bold uppercase tracking-widest text-slate-300">Cardholder</p><p class="mt-1 text-sm font-extrabold">Aiman Aqil Fairuz</p><p class="mt-1 font-mono text-[10px] text-slate-300">ID · MY-EZ-2026-882</p></div><div class="rounded-2xl border border-white/15 bg-black/20 px-3 py-2 text-right"><p class="text-[8px] font-bold uppercase tracking-wider text-slate-300">Saved this sem</p><p class="font-display text-xl font-bold">RM <span id="walletSavedAmount">64.00</span></p></div></div>
-            <div class="mt-5 flex items-center justify-between border-t border-white/20 pt-3 text-[9px] text-slate-300"><span>● Active until Dec 2026</span><span class="font-bold">Student perks, unlocked</span></div>
-          </div>
-          <div class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><div class="flex justify-between text-xs font-extrabold"><span>Semester savings</span><span class="text-ez-sage">Keep it going</span></div><div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[82%] rounded-full bg-ez-sage"></div></div><p class="mt-2 text-[10px] text-slate-500">You've saved <strong class="text-slate-800">RM <span id="walletSavedFoot">64.00</span></strong> with student-only deals.</p></div>
-          <div><div class="mb-2 flex items-center justify-between"><h2 class="font-display text-base font-bold">Saved deals</h2><span id="savedCountBadge" class="rounded-full bg-violet-50 px-2.5 py-1 text-[9px] font-bold text-ez-violet"></span></div><div id="savedDealsContainer" class="space-y-2"></div></div>
-          <div><div class="mb-2 flex items-center justify-between"><h2 class="font-display text-base font-bold">Recently redeemed</h2><span id="redeemedCountBadge" class="text-[10px] font-semibold text-slate-400"></span></div><div id="redeemedDealsContainer" class="space-y-2"></div></div>
+        <section class="screen stack hidden" id="screenProfile">
+          <article class="profile-card"><div class="profile-id"><div class="avatar">AA</div><div><h2 class="display">Aiman Aqil</h2><p class="profile-copy">Sunway University · Student member</p><p class="profile-copy">Verified student account</p></div></div></article>
         </section>
-
-        <section id="tab-profile" class="hidden space-y-4 p-4 pb-6">
-          <div class="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><div class="grid h-12 w-12 place-items-center rounded-2xl bg-violet-100 font-display text-lg font-bold text-ez-violet">AA</div><div><p class="text-sm font-extrabold">Aiman Aqil <span class="text-emerald-600">✓</span></p><p class="text-[10px] text-slate-500">Sunway University · Student member</p><p class="mt-1 text-[9px] font-bold text-ez-violet">12 redemptions · Member since 2026</p></div></div>
-          <div class="rounded-[22px] bg-ez-ink p-4 text-white"><span class="rounded-md bg-ez-sage px-2 py-1 text-[8px] font-extrabold uppercase text-white">Live pitch feature</span><h2 class="mt-3 font-display text-lg font-bold">Merchant Partner Demo</h2><p class="mt-1 text-[10px] leading-relaxed text-slate-300">Show how local businesses publish student perks, verify a live redemption PIN and bring students through the door.</p><button onclick="setMode('merchant')" class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-ez-sage py-3 text-xs font-extrabold text-white">Open merchant console <span>→</span></button></div>
-          <div class="divide-y divide-slate-100 rounded-2xl border border-slate-100 bg-white text-xs font-semibold"><div class="flex justify-between p-4"><span>Student verification</span><span class="text-emerald-600">Approved ✓</span></div><div class="flex justify-between p-4"><span>Campus alerts</span><input type="checkbox" checked class="accent-ez-violet"></div><div class="flex justify-between p-4"><span>Campus location</span><span class="text-slate-400">Malaysia</span></div></div>
-        </section>
-
-        <section id="tab-merchant" class="hidden space-y-4 p-4 pb-6">
-          <div class="rounded-[24px] bg-ez-ink p-5 text-white"><p class="text-[9px] font-extrabold uppercase tracking-[.18em] text-ez-sage">Merchant partner · SS15</p><h1 class="mt-2 font-display text-2xl font-bold">Good students.<br>Good business.</h1><p class="mt-2 text-[11px] text-slate-300">A simple way to turn nearby campus life into repeat visits.</p><div class="mt-5 grid grid-cols-2 gap-3"><div class="rounded-2xl bg-white/10 p-3"><p class="text-[9px] font-bold uppercase tracking-wider text-slate-300">Student redemptions</p><p class="mt-1 font-display text-2xl font-bold">148</p><p class="text-[9px] text-ez-sage">↑ 23% this week</p></div><div class="rounded-2xl bg-white/10 p-3"><p class="text-[9px] font-bold uppercase tracking-wider text-slate-300">Peak student hour</p><p class="mt-1 font-display text-2xl font-bold">1–2 PM</p><p class="text-[9px] text-slate-300">Lunch break rush</p></div></div></div>
-          <div class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><div class="mb-3 flex items-center justify-between"><div><h2 class="text-sm font-extrabold">Your live offers</h2><p class="text-[9px] text-slate-500">Choose what students see</p></div><span id="offerCount" class="rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-bold text-emerald-700">2 ACTIVE</span></div>
-            <label class="flex cursor-pointer items-center justify-between border-t border-slate-100 py-3"><span><span class="block text-xs font-bold">Permanent perk</span><span class="text-[9px] text-slate-500">RM2 off any iced drink</span></span><span class="flex items-center gap-2"><span id="permanentState" class="text-[9px] font-bold text-emerald-600">Active</span><input id="permanentToggle" type="checkbox" checked onchange="toggleOffer('permanent',this.checked)" class="h-4 w-4 accent-ez-violet"></span></label>
-            <label class="flex cursor-pointer items-center justify-between border-t border-slate-100 py-3"><span><span class="block text-xs font-bold">Flash drop</span><span class="text-[9px] text-slate-500">20% off, limited time</span></span><span class="flex items-center gap-2"><span id="flashState" class="text-[9px] font-bold text-emerald-600">Active</span><input id="flashToggle" type="checkbox" checked onchange="toggleOffer('flash',this.checked)" class="h-4 w-4 accent-ez-violet"></span></label>
-          </div>
-          <div class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><div class="flex items-center justify-between"><div><h2 class="text-sm font-extrabold">Verify a student</h2><p class="text-[9px] text-slate-500">Enter their 4-digit EZ Pass PIN</p></div><span class="rounded-lg bg-violet-50 px-2 py-1 font-mono text-[10px] font-bold text-ez-violet">DEMO: 4821</span></div><form onsubmit="verifyPin(event)" class="mt-4 flex gap-2"><input id="merchantPinInput" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" aria-label="4-digit student PIN" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-center font-mono text-lg font-bold tracking-[.4em] outline-none focus:border-ez-violet"><button class="rounded-xl bg-ez-violet px-4 text-xs font-extrabold text-white">Verify</button></form><p id="pinResult" class="mt-2 min-h-4 text-[10px] font-bold" aria-live="polite"></p></div>
-          <button onclick="setMode('student')" class="w-full rounded-xl border border-slate-200 bg-white py-3 text-xs font-bold text-slate-700 transition hover:bg-slate-50">← Back to Student View</button>
+        <section class="screen stack hidden merchant-screen" id="screenMerchant">
+          <article class="merchant-hero"><h1 class="display" style="margin-top:8px">Good students.<br>Good business.</h1><p style="margin-top:8px">Turn campus life into repeat visits with student-only perks.</p><div class="merchant-stats"><div class="stat-card"><p class="stat-label">Student redemptions this week</p><p class="stat-value">148</p><p class="stat-label">23% growth</p></div><div class="stat-card"><p class="stat-label">Peak student hour</p><p class="stat-value">1–2 PM</p></div></div></article>
+          <article class="offer-card"><div class="section-row"><div><h2 class="display">Your offers</h2><p class="profile-copy">Choose what students can see</p></div><span class="eyebrow" id="activeOfferCount">2 active</span></div><label class="offer-toggle"><span><strong>Permanent perk</strong><br><span class="profile-copy">RM2 off any iced drink</span></span><input id="permanentToggle" type="checkbox" checked></label><label class="offer-toggle"><span><strong>Flash drop</strong><br><span class="profile-copy">20% off for a limited time</span></span><input id="flashToggle" type="checkbox" checked></label></article>
+          <article class="offer-card"><div class="section-row"><h2 class="display">Verify a student</h2><span class="sample-label mono">Demo 4821</span></div><form id="pinForm" novalidate><label class="pin-label" for="merchantPin">Enter their four-digit EZ Pass PIN</label><div class="pin-form"><input class="pin-input mono" id="merchantPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-describedby="pinMessage"><button class="primary-button" type="submit">Verify PIN</button></div><p class="pin-message" id="pinMessage" aria-live="polite"></p></form></article>
         </section>
       </main>
-
-      <nav id="bottomNav" class="nav-shadow z-20 grid shrink-0 grid-cols-4 border-t border-slate-100 bg-white px-1 pb-1 pt-2"></nav>
+      <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation"></nav>
     </div>
   </div>
-
-  <div id="detailModal" class="fixed inset-0 z-40 hidden items-end justify-center bg-slate-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="detailTitle"></div>
-  <div id="redeemModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="redeemTitle"></div>
-  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 translate-y-4 rounded-full bg-ez-ink px-4 py-2.5 text-xs font-bold text-white opacity-0 shadow-xl transition"></div>
+  <div class="modal-layer hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"></div>
+  <div class="modal-layer hidden" id="redeemModal" role="dialog" aria-modal="true" aria-labelledby="redeemTitle"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const deals = [
-      {id:'mcd',merchant:"McDonald's Sunway",offer:'RM5 off a student meal over RM18',discount:'RM5 OFF',discountValue:5,category:'Restaurants',tier:'PERMANENT',area:'Subang / Sunway',color:'thumb-warm',icon:'🍔',saving:5,pin:[62,45],hours:'10:00 AM–11:00 PM',terms:'Minimum spend RM18. One redemption per student per day.',mechanics:'Show your active EZ Pass before ordering.'},
-      {id:'burger',merchant:'Burger King BRT',offer:'Free fries with any Whopper meal',discount:'FREE FRIES',discountValue:5,category:'Restaurants',tier:'1X WELCOME',area:'Subang / Sunway',color:'thumb-warm',icon:'🍟',saving:5,pin:[77,55],hours:'10:00 AM–10:00 PM',terms:'One welcome offer per EZ account.',mechanics:'Add a Whopper meal and show the live EZ code.'},
-      {id:'crispy',merchant:'Texas-style Crispy Chicken',offer:'20% off a crispy chicken student set',discount:'20% OFF',discountValue:7,category:'Restaurants',tier:'FLASH',area:'Subang / Sunway',color:'thumb-terracotta',icon:'🍗',saving:7,pin:[83,68],hours:'11:00 AM–10:00 PM',terms:'Valid on student sets while the daily allocation lasts.',mechanics:'Redeem one student set per code.'},
-      {id:'nasi',merchant:'Nasi Lemak Kampung',offer:'Free teh tarik with nasi lemak ayam',discount:'FREE DRINK',discountValue:3,category:'Local Malay',tier:'PERMANENT',area:'Subang / Sunway',color:'thumb-sage',icon:'🍛',saving:3,pin:[30,55],hours:'7:00 AM–3:00 PM',terms:'Dine-in only, while stocks last.',mechanics:'Order nasi lemak ayam and show EZ Pass.'},
-      {id:'roti',merchant:'Kopitiam Roti Corner',offer:'RM2 off roti canai & teh tarik combo',discount:'RM2 OFF',discountValue:2,category:'Local Malay',tier:'PERMANENT',area:'Subang / Sunway',color:'thumb-warm',icon:'🫓',saving:2,pin:[23,68],hours:'7:00 AM–9:00 PM',terms:'Valid for one combo per visit.',mechanics:'Show your code when placing your order.'},
-      {id:'bananabro',merchant:'BananaBro Subang',offer:'RM5 off a banana-leaf rice set',discount:'RM5 OFF',discountValue:5,category:'Local Malay',tier:'1X WELCOME',area:'Subang / Sunway',color:'thumb-sage',icon:'🍚',saving:5,pin:[38,75],hours:'11:30 AM–9:30 PM',terms:'Minimum spend RM20. First visit only.',mechanics:'Present your one-time EZ welcome code at checkout.'},
-      {id:'artisan',merchant:'The Daily Grind Café',offer:'Free croissant with any large latte',discount:'FREE PASTRY',discountValue:8,category:'Cafés & Drinks',tier:'PERMANENT',area:'Subang / Sunway',color:'thumb-warm',icon:'🥐',saving:8,pin:[53,30],hours:'8:00 AM–8:00 PM',terms:'One pastry per drink. Dine-in or takeaway.',mechanics:'Order a large latte and show your student pass.'},
-      {id:'matcha',merchant:'Matcha Mood Lounge',offer:'RM4 off ceremonial matcha drinks',discount:'RM4 OFF',discountValue:4,category:'Cafés & Drinks',tier:'1X WELCOME',area:'Subang / Sunway',color:'thumb-sage',icon:'🍵',saving:4,pin:[68,28],hours:'10:00 AM–9:00 PM',terms:'Valid on matcha drinks only. One per account.',mechanics:'Redeem at the counter before payment.'},
-      {id:'boba',merchant:'Boba Social SS15',offer:'Buy 1, get 1 brown sugar milk tea',discount:'BUY 1 GET 1',discountValue:9,category:'Cafés & Drinks',tier:'FLASH',area:'Subang / Sunway',color:'thumb-terracotta',icon:'🧋',saving:8,pin:[72,61],hours:'11:00 AM–11:00 PM',terms:'Same-size drinks. Limited to first 40 redemptions.',mechanics:'Show your live code to the cashier.'},
-      {id:'juice',merchant:'Juice Junction',offer:'Free size upgrade on fruit smoothies',discount:'FREE UPSIZE',discountValue:3,category:'Cafés & Drinks',tier:'PERMANENT',area:'Subang / Sunway',color:'thumb-warm',icon:'🥭',saving:3,pin:[87,40],hours:'9:00 AM–8:00 PM',terms:'One upgrade per drink; excludes seasonal specials.',mechanics:'Choose any regular smoothie and show EZ Pass.'},
-      {id:'stationery',merchant:'Campus Stationery & Art',offer:'20% off notebooks, pens, highlighters, sketchbooks & boards',discount:'20% OFF',discountValue:10,category:'Stationery & Print',tier:'PERMANENT',area:'Subang / Sunway',color:'thumb-indigo',icon:'✏️',saving:10,pin:[18,39],hours:'9:00 AM–8:00 PM',terms:'Excludes electronic goods and sale items.',mechanics:'Show your verified EZ Pass at checkout.'},
-      {id:'print',merchant:'Print & Binding Hub',offer:'RM3 off print, binding or poster orders',discount:'RM3 OFF',discountValue:3,category:'Stationery & Print',tier:'1X WELCOME',area:'Subang / Sunway',color:'thumb-stone',icon:'🖨️',saving:3,pin:[35,30],hours:'8:30 AM–7:00 PM',terms:'Minimum print order RM8. First order only.',mechanics:'Share your file and present the live EZ code.'},
-      {id:'bookshop',merchant:'Bookstore & Study Gear',offer:'15% off revision guides and stationery',discount:'15% OFF',discountValue:8,category:'Stationery & Print',tier:'PERMANENT',area:'Subang / Sunway',color:'thumb-cool',icon:'📚',saving:8,pin:[12,58],hours:'9:00 AM–6:00 PM',terms:'Excludes textbooks and already-discounted items.',mechanics:'Show your pass before payment.'},
-      {id:'umcafe',merchant:'Bangsar Brew Lab',offer:'RM3 off coffee and a breakfast bun',discount:'RM3 OFF',discountValue:3,category:'Cafés & Drinks',tier:'PERMANENT',area:'UM / Bangsar South',color:'thumb-warm',icon:'☕',saving:3,pin:[54,36],hours:'7:30 AM–6:00 PM',terms:'Breakfast offer until 11:00 AM.',mechanics:'Show your active student pass at till.'},
-      {id:'uniklprint',merchant:'KL City Print Stop',offer:'15% off student printing and binding',discount:'15% OFF',discountValue:6,category:'Stationery & Print',tier:'1X WELCOME',area:'UniKL / KL City',color:'thumb-cool',icon:'📄',saving:6,pin:[44,51],hours:'9:00 AM–7:00 PM',terms:'First order only. Excludes express service.',mechanics:'Present your one-time EZ code at checkout.'}
+    const $ = (selector, root=document) => root.querySelector(selector);
+    const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+    const categories = ['All','Food','Drinks','Printing','Tech'];
+    const tabs = [
+      {id:'Discover', label:'Discover', icon:'discover'},
+      {id:'Map', label:'Map', icon:'map'},
+      {id:'Pass', label:'EZ Pass', icon:'pass'},
+      {id:'Profile', label:'Profile', icon:'profile'}
     ];
-    const campuses = ['UM / Bangsar South','Subang / Sunway','UniKL / KL City'];
-    const categories = ['All','Food','Drinks','Stationery'];
-    const tabs = [{id:'discover',label:'Discover',icon:'⌂'},{id:'map',label:'Map',icon:'⌖'},{id:'wallet',label:'EZ Pass',icon:'▣'},{id:'profile',label:'Profile',icon:'○'}];
-    const savedSet = new Set(JSON.parse(localStorage.getItem('ez-saved') || '["mcd","boba","stationery"]').map(id=>({bean:'mcd',bowl:'nasi'}[id]||id)).filter(id=>deals.some(deal=>deal.id===id)));
-    const redeemed = JSON.parse(localStorage.getItem('ez-redeemed') || '[]');
-    let activeCategory = 'All', searchTerm = '', currentTab = 'discover', isMerchant = false, viewport = 'mobile', sortMode = 'nearest', locationSpot = 'gate', userCoordinates = null;
-    const activeOffers = { permanent:true, flash:true };
-    let activePin = '4821', redeemUntil = 0, selectedMapDeal = deals[0], toastTimeout;
-    let launchPhase = 'home', launchTimer;
-    const spotDetails = {gate:{label:'Campus Main Gate',point:[43,35]},library:{label:'Library / Student Center',point:[35,48]},food:{label:'Nearby Food Street',point:[75,64]}};
-
-    const iconSvg = (name, cls='h-4 w-4') => {
-      const paths = {
-        discover:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
-        map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/>',
-        wallet:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18m-5 5h.01"/>',
-        profile:'<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/>',
-        heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/>',
-        sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
-        moon:'<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>'
-      };
-      return `<svg viewBox="0 0 24 24" class="${cls}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || ''}</svg>`;
+    const deals = [
+      {id:'mcd',merchant:"McDonald's Sunway",offer:'Meal over RM18',discount:'RM5 off',value:5,category:'Food',group:'Restaurants',tier:'Permanent',area:'Subang / Sunway',icon:'burger',saving:5,pin:[62,45],hours:'10:00 AM–11:00 PM',terms:'Minimum spend RM18. One redemption per student per day.',how:'Show your active EZ Pass before ordering.'},
+      {id:'burgerking',merchant:'Burger King BRT',offer:'Any Whopper meal',discount:'Free fries',value:5,category:'Food',group:'Restaurants',tier:'Welcome offer',area:'Subang / Sunway',icon:'fries',saving:5,pin:[77,55],hours:'10:00 AM–10:00 PM',terms:'One welcome offer per EZ account.',how:'Add a Whopper meal and show the live EZ code.'},
+      {id:'crispy',merchant:'Texas-style Crispy Chicken',offer:'Chicken student set',discount:'20% off',value:7,category:'Food',group:'Restaurants',tier:'Flash',area:'Subang / Sunway',icon:'chicken',saving:7,pin:[83,68],hours:'11:00 AM–10:00 PM',terms:'Valid on student sets while the daily allocation lasts.',how:'Redeem one student set per code.'},
+      {id:'nasi',merchant:'Nasi Lemak Kampung',offer:'Nasi lemak ayam',discount:'Free drink',value:3,category:'Food',group:'Local Malay',tier:'Permanent',area:'Subang / Sunway',icon:'bowl',saving:3,pin:[30,55],hours:'7:00 AM–3:00 PM',terms:'Dine-in only, while stocks last.',how:'Order nasi lemak ayam and show EZ Pass.'},
+      {id:'kopitiam',merchant:'Kopitiam & Roti Canai',offer:'Roti canai + teh tarik',discount:'RM2 off',value:2,category:'Food',group:'Local Malay',tier:'Permanent',area:'Subang / Sunway',icon:'plate',saving:2,pin:[23,68],hours:'7:00 AM–9:00 PM',terms:'Valid for one combo per visit.',how:'Show your code when placing your order.'},
+      {id:'bananabro',merchant:'BananaBro Subang',offer:'Banana-leaf rice set',discount:'RM5 off',value:5,category:'Food',group:'Local Malay',tier:'Welcome offer',area:'Subang / Sunway',icon:'leaf',saving:5,pin:[38,75],hours:'11:30 AM–9:30 PM',terms:'Minimum spend RM20. First visit only.',how:'Present your one-time EZ welcome code at checkout.'},
+      {id:'artisan',merchant:'Artisan Café',offer:'With a large latte',discount:'Free pastry',value:8,category:'Drinks',group:'Cafés & Drinks',tier:'Permanent',area:'Subang / Sunway',icon:'coffee',saving:8,pin:[53,30],hours:'8:00 AM–8:00 PM',terms:'One pastry per drink. Dine-in or takeaway.',how:'Order a large latte and show your student pass.'},
+      {id:'matcha',merchant:'Matcha Lounge',offer:'Ceremonial matcha',discount:'RM4 off',value:4,category:'Drinks',group:'Cafés & Drinks',tier:'Welcome offer',area:'Subang / Sunway',icon:'tea',saving:4,pin:[68,28],hours:'10:00 AM–9:00 PM',terms:'Valid on matcha drinks only. One per account.',how:'Redeem at the counter before payment.'},
+      {id:'boba',merchant:'Boba Social SS15',offer:'Brown sugar tea',discount:'Buy 1 get 1',value:9,category:'Drinks',group:'Cafés & Drinks',tier:'Flash',area:'Subang / Sunway',icon:'cup',saving:8,pin:[72,61],hours:'11:00 AM–11:00 PM',terms:'Same-size drinks. Limited daily redemptions.',how:'Show your live code to the cashier.'},
+      {id:'boost',merchant:'Boost Juice',offer:'Fruit smoothies',discount:'Free upsize',value:3,category:'Drinks',group:'Cafés & Drinks',tier:'Permanent',area:'Subang / Sunway',icon:'juice',saving:3,pin:[87,40],hours:'9:00 AM–8:00 PM',terms:'One upgrade per drink; excludes seasonal specials.',how:'Choose any regular smoothie and show EZ Pass.'},
+      {id:'stationery',merchant:'Campus Stationery & Art Supply',offer:'Pens & notebooks',discount:'20% off',value:10,category:'Printing',group:'Stationery & Print',tier:'Permanent',area:'Subang / Sunway',icon:'pencil',saving:10,pin:[18,39],hours:'9:00 AM–8:00 PM',terms:'Excludes electronic goods and sale items.',how:'Show your verified EZ Pass at checkout.'},
+      {id:'print',merchant:'Print & Binding Hub',offer:'Printing & binding',discount:'RM3 off',value:3,category:'Printing',group:'Stationery & Print',tier:'Welcome offer',area:'Subang / Sunway',icon:'printer',saving:3,pin:[35,30],hours:'8:30 AM–7:00 PM',terms:'Minimum print order RM8. First order only.',how:'Share your file and present the live EZ code.'},
+      {id:'bookstore',merchant:'Bookstore & Study Gear',offer:'Revision guides',discount:'15% off',value:8,category:'Printing',group:'Stationery & Print',tier:'Permanent',area:'Subang / Sunway',icon:'book',saving:8,pin:[12,58],hours:'9:00 AM–6:00 PM',terms:'Excludes textbooks and already-discounted items.',how:'Show your pass before payment.'},
+      {id:'tech',merchant:'Campus Tech Desk',offer:'Laptop accessories',discount:'10% off',value:10,category:'Tech',group:'Tech',tier:'Permanent',area:'Subang / Sunway',icon:'device',saving:10,pin:[45,21],hours:'10:00 AM–7:00 PM',terms:'Valid on selected accessories; excludes devices.',how:'Show your active EZ Pass at checkout.'},
+      {id:'umcafe',merchant:'Bangsar Brew Lab',offer:'Coffee & breakfast bun',discount:'RM3 off',value:3,category:'Drinks',group:'Cafés & Drinks',tier:'Permanent',area:'UM / Bangsar South',icon:'coffee',saving:3,pin:[54,36],hours:'7:30 AM–6:00 PM',terms:'Breakfast offer until 11:00 AM.',how:'Show your active student pass at till.'},
+      {id:'uniklprint',merchant:'KL City Print Stop',offer:'Printing and binding',discount:'15% off',value:6,category:'Printing',group:'Stationery & Print',tier:'Welcome offer',area:'UniKL / KL City',icon:'printer',saving:6,pin:[44,51],hours:'9:00 AM–7:00 PM',terms:'First order only. Excludes express service.',how:'Present your one-time EZ code at checkout.'}
+    ];
+    const campuses=['UM / Bangsar South','Subang / Sunway','UniKL / KL City'];
+    const presetPoints={gate:[43,35],library:[35,48],food:[75,64]};
+    const spotLabels={gate:'Campus Main Gate',library:'Library / Student Center',food:'Nearby Food Street'};
+    const iconPaths={
+      discover:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+      map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/>',
+      pass:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18m-5 5h.01"/>',
+      profile:'<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+      burger:'<path d="M4 10c0-4 3-6 8-6s8 2 8 6H4Zm0 3h16v3H4zm2 6h12l2-3H4z"/><path d="M8 14v1m4-1v1m4-1v1"/>',
+      fries:'<path d="m6 8 2-5 2 5 2-6 2 6 3-4 1 4-2 12H7L5 8z"/><path d="M9 12v5m4-5v5m3-5v5"/>',
+      chicken:'<path d="M8 14c-2-2-2-5 0-7s5-2 7 0l4 4c2 2 2 5 0 7s-5 2-7 0l-4-4z"/><path d="m6 16-3 3m2 2 3-3"/>',
+      bowl:'<path d="M3 12h18l-2 8H5l-2-8z"/><path d="M5 12a7 7 0 0 1 14 0M8 7l2-2m4 2 2-2"/>',
+      plate:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M3 4v5m3-5v5m-2-5v9m15-9v17"/>',
+      leaf:'<path d="M20 4C10 4 5 7 5 13a6 6 0 0 0 6 6c6 0 9-5 9-15Z"/><path d="M4 21c3-6 7-9 13-13"/>',
+      coffee:'<path d="M4 8h13v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Zm13 2h2a2 2 0 1 1 0 4h-2M7 4v2m4-2v2m4-2v2"/>',
+      tea:'<path d="M5 9h12v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V9Zm12 2h2a2 2 0 0 1 0 4h-2M8 5c0-1 1-1 1-2m4 2c0-1 1-1 1-2"/>',
+      cup:'<path d="M6 7h12l-1 14H7L6 7Zm0 3H4a2 2 0 0 0 0 4h2m4-7V4m4 3V4"/>',
+      juice:'<path d="M6 8h12l-1 13H7L6 8Zm3 0 2-5m3 5 2-4m-8 9h6"/>',
+      pencil:'<path d="m4 16-1 5 5-1L20 8l-4-4L4 16Z"/><path d="m14 6 4 4"/>',
+      printer:'<path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>',
+      book:'<path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4Z"/><path d="M7 20a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3m3 4h6m-6 4h6"/>',
+      device:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>',
+      calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+      notes:'<path d="M6 3h9l4 4v14H5V3z"/><path d="M14 3v5h5m-10 4h6m-6 4h6"/>',
+      photo:'<rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/>',
+      wallet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18m-5 5h.01"/>',
+      campus:'<path d="M3 20h18M5 20V9l7-5 7 5v11m-8 0v-6h4v6"/>',
+      close:'<path d="M18 6 6 18M6 6l12 12"/>',
+      arrow:'<path d="M5 12h14m-7-7 7 7-7 7"/>',
+      heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/>',
+      pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+      sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+      moon:'<path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/>'
     };
-    const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-    const money = value => Number(value).toFixed(2);
-    const tierClass = tier => tier === 'FLASH' ? 'tier-flash' : tier === '1X WELCOME' ? 'tier-welcome' : 'tier-permanent';
-    function dealDistance(deal) {
-      const spot=spotDetails[locationSpot].point;
-      return Math.round(65+Math.hypot(deal.pin[0]-spot[0],deal.pin[1]-spot[1])*13);
+    const svg=(name, cls='')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name]||iconPaths.pin}</svg>`;
+    const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback))}catch{return fallback}};
+    const saved=new Set(safeRead('ez-saved',['mcd','boba','stationery']).filter(id=>deals.some(d=>d.id===id)));
+    const redeemed=safeRead('ez-redeemed',[]);
+    let activeCategory='All', searchTerm='', sortMode='nearest', campus='Subang / Sunway', spot='gate';
+    let viewport='mobile', mode='student', activeTab='Discover', selectedMapDeal=null, userPoint=null;
+    let activePin='4821', redeemUntil=0, toastTimer=0, loadTimer=0, launchTimer=0;
+    const activeOffers={permanent:true,flash:true};
+    const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const money=value=>Number(value).toFixed(2);
+    const campusHeading=$('#campusHeading');
+
+    function distance(deal){
+      if(userPoint){
+        const origins={'UM / Bangsar South':[3.1200,101.6530],'Subang / Sunway':[3.0670,101.6030],'UniKL / KL City':[3.1580,101.7000]};
+        const [originLat,originLon]=origins[campus];
+        const dealLat=originLat+(deal.pin[1]-45)*0.00012;
+        const dealLon=originLon+(deal.pin[0]-45)*0.00012;
+        const [lat,lon]=userPoint;
+        const meters=Math.hypot((lat-dealLat)*111000,(lon-dealLon)*90000);
+        return Math.max(50,Math.round(meters/10)*10);
+      }
+      const base=presetPoints[spot];
+      return Math.round(65+Math.hypot(deal.pin[0]-base[0],deal.pin[1]-base[1])*13);
     }
-    function currentDeals() {
-      const categoryGroups = { Food:['Restaurants','Local Malay'], Drinks:['Cafés & Drinks'], Stationery:['Stationery & Print'] };
-      const result = deals.filter(deal => deal.area === document.getElementById('campusSelector').value &&
-        (activeCategory === 'All' || categoryGroups[activeCategory]?.includes(deal.category)) &&
-        `${deal.merchant} ${deal.offer} ${deal.category}`.toLowerCase().includes(searchTerm.toLowerCase()));
-      return result.sort((a,b)=>sortMode==='nearest'?dealDistance(a)-dealDistance(b):b.discountValue-a.discountValue);
+    function currentDeals(){
+      return deals.filter(d=>d.area===campus&&(activeCategory==='All'||d.category===activeCategory)&&`${d.merchant} ${d.offer} ${d.category} ${d.group}`.toLowerCase().includes(searchTerm.toLowerCase()))
+        .sort((a,b)=>sortMode==='nearest'?distance(a)-distance(b):b.value-a.value);
     }
-    function renderCategories() {
-      document.getElementById('categoryPills').innerHTML = categories.map(category => `<button onclick="setCategory('${category}')" aria-pressed="${activeCategory===category}" class="shrink-0 rounded-full border px-3.5 py-2 text-[10px] font-bold transition active:scale-[.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-ez-violet ${activeCategory === category ? 'border-ez-violet bg-ez-violet text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-violet-200 hover:bg-violet-50'}">${category}</button>`).join('');
-      document.getElementById('sortSelect').value=sortMode;
+    function renderCategories(){
+      $('#categoryRow').innerHTML=categories.map(c=>`<button class="category-button" type="button" data-category="${c}" aria-pressed="${activeCategory===c}">${c}</button>`).join('');
     }
-    function dealCard(deal) {
-      const saved = savedSet.has(deal.id);
-      return `<article class="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3 shadow-sm transition hover:border-violet-100 hover:shadow-md">
-        <button onclick="openDeal('${deal.id}')" class="deal-open-button flex min-w-0 flex-1 items-center gap-3 text-left">
-          <span class="deal-thumb grid h-14 w-14 shrink-0 place-items-center rounded-xl ${deal.color} text-[28px]">${deal.icon}</span>
-          <span class="min-w-0 flex-1">
-            <span class="deal-merchant block truncate text-[11px] font-extrabold text-slate-900">${deal.merchant}</span>
-            <span class="deal-offer mt-1 block truncate text-[10px] text-slate-500">${deal.offer}</span>
-            <span class="deal-distance mt-2 block text-[9px] font-semibold text-slate-400">${dealDistance(deal)}m away</span>
-          </span>
-        </button>
-        <span class="flex shrink-0 flex-col items-center gap-1.5">
-          <span class="deal-discount discount-badge max-w-[86px] whitespace-nowrap rounded-lg px-2 py-1.5 text-center text-[9px] font-extrabold leading-tight">${deal.discount}</span>
-          <button onclick="toggleSave('${deal.id}')" aria-label="${saved?'Remove saved deal':'Save deal'}" aria-pressed="${saved}" class="grid h-8 w-8 place-items-center rounded-lg border transition hover:border-ez-sage-soft hover:bg-ez-sage-soft active:scale-[.96] focus:outline-none focus-visible:ring-2 focus-visible:ring-ez-violet ${saved?'border-ez-sage-soft bg-ez-sage-soft text-ez-sage':'border-slate-100 text-slate-400'}">${iconSvg('heart','h-4 w-4')}</button>
+    function cardHTML(deal,small=false){
+      const savedNow=saved.has(deal.id);
+      const merchantLabel={
+        mcd:"McDonald's",
+        crispy:'Texas-style Chicken',
+        nasi:'Nasi Lemak',
+        kopitiam:'Kopitiam · Roti',
+        stationery:'Campus Stationery',
+        print:'Print & Binding',
+        bookstore:'Study Gear Books'
+      }[deal.id]||deal.merchant;
+      return `<article class="deal-card${small?' deal-card-small':''}">
+        <button class="deal-open" type="button" data-open-deal="${deal.id}" aria-label="View ${escapeHTML(deal.merchant)} offer"></button>
+        <span class="deal-icon">${svg(deal.icon)}</span>
+        <span class="deal-copy">
+          <span class="deal-title-row"><strong class="deal-merchant" title="${escapeHTML(deal.merchant)}">${escapeHTML(merchantLabel)}</strong><button type="button" class="save-button" data-save="${deal.id}" aria-label="${savedNow?'Remove saved deal':'Save deal'}" aria-pressed="${savedNow}">${svg('heart')}</button></span>
+          <span class="deal-offer">${escapeHTML(deal.offer)}</span>
+          <span class="deal-bottom-row"><span class="deal-distance mono">${distance(deal)}m away</span><span class="deal-actions">${small?'':`<span class="tier-badge">${escapeHTML(deal.tier)}</span>`}<span class="discount-badge">${escapeHTML(deal.discount)}</span></span></span>
         </span>
       </article>`;
     }
-    function renderDeals() {
-      const filtered = currentDeals();
-      document.getElementById('dealsFeedContainer').innerHTML = filtered.length ? filtered.map(deal => dealCard(deal)).join('') : '<div class="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center md:col-span-2 xl:col-span-3"><p class="text-sm font-bold">No deals found just yet</p><p class="mt-1 text-[10px] text-slate-500">Try another category or search.</p></div>';
-      document.getElementById('dealCountLabel').textContent = `${filtered.length} ${filtered.length===1?'perk':'perks'} nearby`;
+    function renderDeals(){
+      const grid=$('#dealGrid');
+      const list=currentDeals();
+      $('#dealCount').textContent=`${list.length} ${list.length===1?'deal':'deals'}`;
+      if(!list.length){
+        grid.innerHTML='<div class="empty-state"><p>No deals match these filters.</p><button type="button" class="secondary-button" id="clearFilters">Clear filters</button></div>';
+        return;
+      }
+      grid.innerHTML=list.map(deal=>cardHTML(deal)).join('');
     }
-    function renderMap() {
-      const nearby = deals.filter(deal => deal.area === document.getElementById('campusSelector').value).sort((a,b)=>dealDistance(a)-dealDistance(b));
-      document.getElementById('mapPinsContainer').innerHTML = nearby.map(deal => `<button onclick="selectMapDeal('${deal.id}')" aria-label="Preview ${deal.merchant}" class="absolute z-[2] grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-2xl border-2 border-white bg-ez-violet text-lg shadow-sm transition hover:scale-110" style="left:${deal.pin[0]}%;top:${deal.pin[1]}%">${deal.icon}</button>`).join('');
-      if (!nearby.some(deal => deal.id === selectedMapDeal?.id)) selectedMapDeal = nearby[0];
+    function renderMap(){
+      const nearby=deals.filter(d=>d.area===campus).sort((a,b)=>distance(a)-distance(b));
+      $('#mapPins').innerHTML=nearby.map(d=>`<button type="button" class="map-marker" style="left:${d.pin[0]}%;top:${d.pin[1]}%" data-map-deal="${d.id}" aria-label="Preview ${escapeHTML(d.merchant)}">${svg(d.icon)}</button>`).join('');
+      if(!nearby.some(d=>d.id===selectedMapDeal?.id)) selectedMapDeal=nearby[0]||null;
       renderMapPreview();
     }
-    function renderMapPreview() {
-      const deal = selectedMapDeal;
-      document.getElementById('mapPreviewCard').innerHTML = deal ? `<button onclick="openDeal('${deal.id}')" class="flex w-full items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3 text-left shadow-sm"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl ${deal.color} text-2xl">${deal.icon}</span><span class="min-w-0 flex-1"><span class="block text-xs font-extrabold">${deal.merchant}</span><span class="mt-0.5 block truncate text-[9px] text-slate-500">${deal.offer}</span><span class="mt-1 block text-[9px] font-bold text-ez-violet">${dealDistance(deal)}m away · ${deal.discount}</span></span><span class="text-lg text-slate-400">›</span></button>` : '<div class="rounded-xl bg-white p-4 text-center text-xs">No nearby perks yet.</div>';
+    function renderMapPreview(){
+      const target=$('#mapPreview');
+      target.innerHTML=selectedMapDeal?cardHTML(selectedMapDeal,true):'<div class="empty-state"><p>No sample merchants at this campus.</p><button type="button" class="secondary-button" data-tab="Discover">Discover</button></div>';
     }
-    function renderWallet() {
-      const saved = deals.filter(deal => savedSet.has(deal.id));
-      document.getElementById('savedCountBadge').textContent = `${saved.length} saved`;
-      document.getElementById('savedDealsContainer').innerHTML = saved.length ? saved.map(deal => savedRow(deal, true)).join('') : '<p class="rounded-xl bg-white p-4 text-[10px] text-slate-500">Save a perk from Discover to find it here.</p>';
-      document.getElementById('redeemedCountBadge').textContent = `${redeemed.length} used`;
-      document.getElementById('redeemedDealsContainer').innerHTML = redeemed.length ? redeemed.slice().reverse().map(entry => {const deal=deals.find(item=>item.id===entry.id); return deal?`<div class="flex items-center justify-between rounded-xl bg-white p-3 text-[10px]"><span><strong>${deal.merchant}</strong><span class="ml-2 text-slate-400">${escapeHTML(entry.date)}</span></span><span class="font-bold text-emerald-600">− RM${money(deal.saving)}</span></div>`:''}).join('') : '<p class="rounded-xl bg-white p-4 text-[10px] text-slate-500">Your first redemption will show up here.</p>';
-      const total = 64 + redeemed.reduce((sum, entry) => {const deal=deals.find(item=>item.id===entry.id); return sum+(deal?.saving||0)},0);
-      document.getElementById('walletSavedAmount').textContent = money(total);
-      document.getElementById('walletSavedFoot').textContent = money(total);
+    function savedRow(deal){
+      return `<div class="saved-row"><button type="button" data-open-deal="${deal.id}"><strong>${escapeHTML(deal.merchant)}</strong><br><span class="profile-copy">${escapeHTML(deal.offer)}</span></button><button type="button" data-save="${deal.id}" aria-label="Remove ${escapeHTML(deal.merchant)} from saved">${svg('heart')}</button></div>`;
     }
-    function savedRow(deal, removable=false) {
-      return `<div class="flex items-center gap-3 rounded-xl border border-slate-100 bg-white p-3"><span class="grid h-10 w-10 place-items-center rounded-xl ${deal.color} text-xl">${deal.icon}</span><button onclick="openDeal('${deal.id}')" class="min-w-0 flex-1 text-left"><span class="block truncate text-[10px] font-extrabold">${deal.merchant}</span><span class="mt-0.5 block truncate text-[9px] text-slate-500">${deal.offer}</span></button>${removable?`<button onclick="toggleSave('${deal.id}')" aria-label="Remove ${deal.merchant} from saved" class="p-1 text-ez-sage">${iconSvg('heart','h-4 w-4')}</button>`:''}</div>`;
+    function renderPass(){
+      const list=deals.filter(d=>saved.has(d.id));
+      $('#savedCount').textContent=`${list.length} saved`;
+      $('#savedList').innerHTML=list.length?list.map(savedRow).join(''):'<div class="empty-state"><p>Save a perk from Discover to find it here.</p><button type="button" class="secondary-button" data-tab="Discover">Discover</button></div>';
+      $('#redeemedCount').textContent=`${redeemed.length} used`;
+      $('#redeemedList').innerHTML=redeemed.length?redeemed.slice().reverse().map(entry=>{const d=deals.find(x=>x.id===entry.id);return d?`<div class="saved-row"><span><strong>${escapeHTML(d.merchant)}</strong><br><span class="profile-copy">${escapeHTML(entry.date||'')}</span></span><span class="mono">− RM${money(d.saving)}</span></div>`:''}).join(''):'<div class="empty-state"><p>Your first redemption will show up here.</p><button type="button" class="secondary-button" data-tab="Discover">Discover</button></div>';
+      const amount=64+redeemed.reduce((total,row)=>total+(deals.find(d=>d.id===row.id)?.saving||0),0);
+      $('#savedTotal').textContent=money(amount);
     }
-    function renderNav() {
-      document.getElementById('bottomNav').innerHTML = tabs.map(tab => `<button onclick="switchTab('${tab.id}')" class="flex flex-col items-center gap-1 px-1 py-1.5 text-[9px] font-bold ${currentTab===tab.id?'text-ez-violet':'text-slate-400'}">${iconSvg(tab.id,'h-[18px] w-[18px]')}<span>${tab.label}</span></button>`).join('');
-      document.getElementById('wideNavLinks').innerHTML = tabs.map(tab => `<button onclick="switchTab('${tab.id}')" class="rounded-xl px-3 py-2 text-[10px] font-bold ${currentTab===tab.id?'bg-violet-50 text-ez-violet':'text-slate-500 hover:bg-slate-50'}">${tab.label}</button>`).join('');
+    function navButton(tab,location){
+      const active=tab.id===activeTab;
+      return `<button type="button" class="nav-button" data-tab="${tab.id}" ${active?'aria-current="page"':''}>${svg(tab.icon)}<span>${tab.label}</span></button>`;
     }
-    function refresh() { renderCategories(); renderDeals(); renderMap(); renderWallet(); renderNav(); }
-    function setCategory(category) { activeCategory=category; renderCategories(); renderDeals(); }
-    function setSort(mode) {
-      if (!['nearest','discount'].includes(mode)) return;
-      sortMode=mode;
-      renderCategories();
-      renderDeals();
-      renderMap();
+    function renderNav(){
+      $('#bottomNav').innerHTML=tabs.map(t=>navButton(t,'bottom')).join('');
+      $('#wideNavLinks').innerHTML=tabs.map(t=>navButton(t,'wide')).join('');
     }
-    function updateThemeControl() {
-      const dark=document.documentElement.classList.contains('dark');
-      const button=document.getElementById('themeToggle');
-      button.innerHTML=`${iconSvg(dark?'sun':'moon','h-4 w-4')}<span>${dark?'Light':'Dark'}</span>`;
-      button.setAttribute('aria-label',`Switch to ${dark?'light':'dark'} mode`);
-      button.title=`Switch to ${dark?'light':'dark'} mode`;
-      document.querySelector('meta[name="theme-color"]').content=dark?'#12151C':'#F6F5F2';
+    function refresh(){
+      renderCategories(); renderDeals(); renderMap(); renderPass(); renderNav();
     }
-    function applyTheme(theme,persist=false) {
+    function showLoading(){
+      clearTimeout(loadTimer);
+      $('#dealCount').textContent='Updating nearby perks…';
+      $('#dealGrid').innerHTML='<div class="loading-grid" role="status" aria-label="Loading deals"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div>';
+      loadTimer=setTimeout(()=>{renderDeals();renderMap()},420);
+    }
+    function showToast(message){
+      const toast=$('#toast'); toast.textContent=message; toast.classList.add('visible');
+      clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove('visible'),2300);
+    }
+    function setTheme(theme,persist=false){
+      document.documentElement.dataset.theme=theme;
+      if(persist) localStorage.setItem('ez-theme',theme);
       const dark=theme==='dark';
-      document.documentElement.classList.toggle('dark',dark);
-      if(persist) localStorage.setItem('ez-theme',dark?'dark':'light');
-      updateThemeControl();
-      setMode(isMerchant?'merchant':'student');
+      $('#themeToggle').innerHTML=`${svg(dark?'sun':'moon')}<span>${dark?'Light':'Dark'}</span>`;
+      $('#themeToggle').setAttribute('aria-label',`Switch to ${dark?'light':'dark'} mode`);
+      $('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
     }
-    function toggleTheme() {
-      applyTheme(document.documentElement.classList.contains('dark')?'light':'dark',true);
+    function setMode(next){
+      mode=next;
+      $('#studentMode').setAttribute('aria-pressed',String(mode==='student'));
+      $('#merchantMode').setAttribute('aria-pressed',String(mode==='merchant'));
+      const merchant=mode==='merchant';
+      $('#studentHeader').classList.toggle('hidden',merchant);
+      $('#merchantHeader').classList.toggle('hidden',!merchant);
+      $('#wideNav').classList.toggle('hidden',!wideNavNeeded());
+      $('#bottomNav').classList.toggle('hidden',merchant||viewport==='wide');
+      $$('.screen').forEach(section=>section.classList.toggle('hidden',section.id!==(merchant?'screenMerchant':`screen${activeTab}`)));
+      if(merchant&&$('#launchOverlay').classList.contains('home-visible')) hideLaunch();
     }
-    function segmentedButtonClass(active) {
-      const inactiveText=document.documentElement.classList.contains('dark')?'text-slate-300':'text-slate-500';
-      return `rounded-lg px-3 py-1.5 text-[11px] font-bold transition ${active?'bg-ez-violet text-white':inactiveText}`;
+    function wideNavNeeded(){return mode==='student'&&viewport==='wide'}
+    function setViewport(next){
+      viewport=next;
+      document.body.classList.toggle('widescreen',viewport==='wide');
+      $('#appShell').classList.toggle('phone-frame',viewport==='mobile');
+      $('#mobileMode').setAttribute('aria-pressed',String(viewport==='mobile'));
+      $('#wideMode').setAttribute('aria-pressed',String(viewport==='wide'));
+      $('#wideNav').classList.toggle('hidden',!wideNavNeeded());
+      $('#bottomNav').classList.toggle('hidden',mode==='merchant'||viewport==='wide');
+      if(viewport==='wide'&&$('#launchOverlay').classList.contains('home-visible')) hideLaunch();
     }
-    function handleSearch(value) { searchTerm=value; document.getElementById('clearSearchBtn').classList.toggle('hidden',!value); renderDeals(); }
-    function clearSearch() { document.getElementById('searchInput').value=''; handleSearch(''); }
-    function updateLocation(spot, message) {
-      locationSpot=spot;
-      document.getElementById('demoSpot').value=spot;
-      sortMode='nearest';
-      document.getElementById('locationStatus').textContent=message;
-      renderCategories();
-      renderDeals();
-      renderMap();
-      showToast(`${message} · Sorted by nearest`);
+    function switchTab(tab){
+      if(!tabs.some(t=>t.id===tab)) return;
+      activeTab=tab;
+      setMode('student');
+      $$('.screen').forEach(section=>section.classList.toggle('hidden',section.id!==`screen${tab}`));
+      renderNav(); $('#mainContent').scrollTop=0;
     }
-    function setDemoLocation(spot) {
-      if (!spotDetails[spot]) return;
-      userCoordinates=null;
-      updateLocation(spot,`Location updated: ${spotDetails[spot].label}`);
+    function updateLocation(nextSpot,message){
+      spot=nextSpot; userPoint=null; sortMode='nearest'; $('#spotSelect').value=spot;
+      $('#locationStatus').textContent=message;
+      $('#sortSelect').value='nearest'; showLoading();
     }
-    function checkMyLocation() {
-      const button=document.getElementById('locationButton');
-      const fallback=()=>updateLocation(document.getElementById('demoSpot').value,'Location unavailable · Using demo spot');
-      if (!navigator.geolocation) { fallback(); return; }
+    function checkLocation(){
+      const button=$('#locationButton');
+      const fallback=()=>updateLocation($('#spotSelect').value,'Using selected demo spot');
+      if(!navigator.geolocation){fallback();return}
       button.disabled=true;
-      button.textContent='Checking location…';
-      document.getElementById('locationStatus').textContent='Checking your location…';
-      let completed=false;
-      const finish=(spot,message)=>{
-        if(completed) return;
-        completed=true;
-        button.disabled=false;
-        button.innerHTML='<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>Check Location';
-        updateLocation(spot,message);
+      const buttonText=$('span',button);
+      buttonText.textContent='Checking…';
+      let done=false;
+      const finish=(callback)=>{
+        if(done)return; done=true; clearTimeout(timer);
+        button.disabled=false; buttonText.textContent='Check location';
+        callback();
       };
-      const fallbackTimer=window.setTimeout(()=>finish(document.getElementById('demoSpot').value,'Location timed out · Using demo spot'),4500);
+      const timer=setTimeout(()=>finish(fallback),1400);
       navigator.geolocation.getCurrentPosition(position=>{
-        window.clearTimeout(fallbackTimer);
-        userCoordinates={latitude:position.coords.latitude,longitude:position.coords.longitude};
-        const campusOrigins={
-          'UM / Bangsar South':[3.1200,101.6530],
-          'Subang / Sunway':[3.0670,101.6030],
-          'UniKL / KL City':[3.1580,101.7000]
-        };
-        const [lat,lon]=campusOrigins[document.getElementById('campusSelector').value];
-        const virtualSpots=Object.entries(spotDetails).map(([id,spot])=>({id,latitude:lat+(spot.point[1]-45)*0.00012,longitude:lon+(spot.point[0]-45)*0.00012}));
-        const distance=(a,b)=>Math.hypot((a.latitude-b.latitude)*111000,(a.longitude-b.longitude)*90000);
-        const nearest=virtualSpots.map(spot=>({...spot,meters:distance(userCoordinates,spot)})).sort((a,b)=>a.meters-b.meters)[0];
-        if(nearest.meters>5000) finish(document.getElementById('demoSpot').value,'Outside demo campus · Using selected spot');
-        else finish(nearest.id,`Location updated: Near ${spotDetails[nearest.id].label}`);
-      },()=>{
-        window.clearTimeout(fallbackTimer);
-        finish(document.getElementById('demoSpot').value,'Location permission unavailable · Using demo spot');
-      },{enableHighAccuracy:false,timeout:4000,maximumAge:60000});
+        finish(()=>{
+          userPoint=[position.coords.latitude,position.coords.longitude];
+          $('#locationStatus').textContent='Location updated · Sorted by nearest';
+          sortMode='nearest'; $('#sortSelect').value=sortMode; showLoading();
+        });
+      },()=>finish(fallback),{enableHighAccuracy:false,timeout:1200,maximumAge:60000});
     }
-    function handleCampusChange(value) {
-      if (!campuses.includes(value)) return;
-      document.getElementById('feedHeadingCampus').textContent=value;
-      selectedMapDeal = deals.find(deal=>deal.area===value);
-      refresh();
-    }
-    function switchTab(tab) {
-      if (!tabs.some(item=>item.id===tab)) return;
-      currentTab=tab;
-      document.querySelectorAll('#mainContent > section').forEach(section=>section.classList.toggle('hidden',section.id!==`tab-${tab}`));
-      renderNav();
-      document.getElementById('mainContent').scrollTop=0;
-    }
-    function toggleSave(id) {
-      if (savedSet.has(id)) { savedSet.delete(id); showToast('Removed from your saved deals'); }
-      else { savedSet.add(id); showToast('Saved for your next campus run'); }
-      localStorage.setItem('ez-saved',JSON.stringify([...savedSet]));
-      renderDeals(); renderWallet();
-    }
-    function selectMapDeal(id) { selectedMapDeal=deals.find(deal=>deal.id===id); renderMapPreview(); }
-    function openDeal(id) {
-      const deal=deals.find(item=>item.id===id);
-      if (!deal) return;
-      const modal=document.getElementById('detailModal');
-      modal.innerHTML=`<div class="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-[28px] bg-white shadow-2xl sm:rounded-[28px]"><div class="relative flex h-40 shrink-0 items-center justify-center ${deal.color}"><span class="text-7xl">${deal.icon}</span><button onclick="closeModal('detailModal')" aria-label="Close deal details" class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-lg">×</button><span class="absolute bottom-4 left-5 rounded-full px-3 py-1 text-[9px] font-extrabold ${tierClass(deal.tier)}">${deal.tier}</span></div><div class="space-y-4 p-5"><div><p class="text-[10px] font-bold uppercase tracking-wider text-ez-violet">${deal.category} · ${dealDistance(deal)}m away</p><h2 id="detailTitle" class="mt-1 font-display text-2xl font-bold">${deal.merchant}</h2><p class="mt-1 text-xs text-slate-500">${deal.offer}</p></div><div class="flex items-center justify-between rounded-2xl bg-white p-4"><div><p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Your student perk</p><p class="mt-1 font-display text-lg font-bold text-ez-discount">${deal.discount}</p></div><button onclick="toggleSave('${deal.id}');openDeal('${deal.id}')" class="rounded-xl border border-slate-200 px-3 py-2 text-[10px] font-bold">${savedSet.has(deal.id)?'♥ Saved':'♡ Save deal'}</button></div><div class="grid grid-cols-2 gap-2"><div class="rounded-xl bg-white p-3"><p class="text-[8px] font-extrabold uppercase tracking-wider text-slate-400">Opening hours</p><p class="mt-1 text-[10px] font-bold">${deal.hours}</p></div><div class="rounded-xl bg-white p-3"><p class="text-[8px] font-extrabold uppercase tracking-wider text-slate-400">How it works</p><p class="mt-1 text-[10px] leading-relaxed">${deal.mechanics}</p></div></div><div class="rounded-xl bg-white p-3"><p class="text-[8px] font-extrabold uppercase tracking-wider text-slate-400">Terms & conditions</p><p class="mt-1 text-[10px] leading-relaxed text-slate-600">${deal.terms}</p></div><button onclick="startRedemption('${deal.id}')" class="sticky bottom-0 w-full rounded-2xl bg-ez-violet py-4 text-sm font-extrabold text-white transition active:scale-[.99]">Redeem Deal <span class="ml-1 text-white">→</span></button></div></div>`;
-      modal.classList.remove('hidden'); modal.classList.add('flex');
-    }
-    function closeModal(id) { const modal=document.getElementById(id); modal.classList.add('hidden'); modal.classList.remove('flex'); }
-    function qrSvg(seed) {
-      let n=seed.split('').reduce((sum,char)=>sum+char.charCodeAt(0),0)||1, cells='';
-      const size=21;
-      for(let y=0;y<size;y++) for(let x=0;x<size;x++) {
+    function qrSvg(seed){
+      let n=[...seed].reduce((a,c)=>a+c.charCodeAt(0),11), cells='';
+      for(let y=0;y<21;y++) for(let x=0;x<21;x++){
         n=(n*9301+49297)%233280;
-        const finder=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);
-        const inFinder=(ox,oy)=>x>=ox&&x<ox+7&&y>=oy&&y<oy+7;
-        let on;
-        if(inFinder(0,0)||inFinder(14,0)||inFinder(0,14)) {
-          const ox=x>13?14:0, oy=y>13?14:0, dx=x-ox, dy=y-oy;
-          on=dx===0||dx===6||dy===0||dy===6||(dx>=2&&dx<=4&&dy>=2&&dy<=4);
-        } else on=(n%3!==0);
-        if(on) cells+=`<rect x="${x}" y="${y}" width="1" height="1" rx=".08"/>`;
+        let on=n%3!==0;
+        for(const [ox,oy] of [[0,0],[14,0],[0,14]]){
+          if(x>=ox&&x<ox+7&&y>=oy&&y<oy+7){
+            const dx=x-ox,dy=y-oy;
+            on=dx===0||dx===6||dy===0||dy===6||(dx>=2&&dx<=4&&dy>=2&&dy<=4);
+          }
+        }
+        if(on)cells+=`<rect fill="currentColor" x="${x}" y="${y}" width="1" height="1"/>`;
       }
-      return `<svg viewBox="0 0 21 21" class="qr-code h-36 w-36 rounded-xl bg-white p-2 text-ez-ink" role="img" aria-label="Demo QR redemption code"><rect width="21" height="21" fill="white"/>${cells.replace(/<rect/g,'<rect fill="currentColor"')}</svg>`;
+      return `<svg class="qr-code" viewBox="0 0 21 21" role="img" aria-label="Demo redemption QR code"><rect class="qr-background" width="21" height="21"/>${cells}</svg>`;
     }
-    function startRedemption(id) {
-      const deal=deals.find(item=>item.id===id);
-      if(!deal) return;
-      activePin=String(Math.floor(1000+Math.random()*9000));
-      redeemUntil=Date.now()+5*60*1000;
-      closeModal('detailModal');
-      const modal=document.getElementById('redeemModal');
-      modal.innerHTML=`<div class="relative w-full max-w-sm rounded-[28px] bg-white p-6 text-center shadow-2xl"><button onclick="closeModal('redeemModal')" aria-label="Close redemption code" class="absolute right-4 top-4 text-2xl text-slate-400">×</button><p class="text-[9px] font-extrabold uppercase tracking-[.18em] text-ez-violet">EZ live redemption</p><h2 id="redeemTitle" class="mt-1 font-display text-xl font-bold">${deal.merchant}</h2><p class="mt-1 text-[10px] text-slate-500">${deal.discount} · Show this screen in store</p><div class="relative mx-auto mt-5 grid h-44 w-44 place-items-center overflow-hidden rounded-2xl bg-slate-50">${qrSvg(id+activePin)}<span class="scanline absolute left-2 right-2 h-0.5 bg-ez-violet"></span></div><p class="mt-4 text-[9px] font-bold uppercase tracking-widest text-slate-400">Your one-time PIN</p><p id="redemptionPin" class="mt-1 font-display text-4xl font-bold tracking-[.3em] text-ez-ink">${activePin}</p><p class="mt-2 text-[10px] text-slate-500">Expires in <strong id="redeemTimer" class="font-mono text-ez-discount">05:00</strong></p><p class="mt-4 rounded-xl bg-violet-50 px-3 py-2 text-[9px] text-violet-800">Demo code only — merchant verification is simulated.</p><button onclick="completeRedemption('${deal.id}')" class="mt-4 w-full rounded-xl bg-ez-violet py-3 text-xs font-extrabold text-white">Mark as redeemed</button></div>`;
-      modal.classList.remove('hidden'); modal.classList.add('flex');
-      updateRedeemTimer();
+    function openDeal(id){
+      const d=deals.find(item=>item.id===id); if(!d)return;
+      $('#detailModal').innerHTML=`<article class="modal-card"><div class="modal-head"><div><h2 class="display" id="detailTitle">${escapeHTML(d.merchant)}</h2><p class="modal-copy">${escapeHTML(d.offer)}</p></div><button type="button" class="icon-button" data-close="detailModal" aria-label="Close details">${svg('close')}</button></div><div class="detail-highlight"><div><p class="eyebrow">Your student offer</p><span class="discount-badge">${escapeHTML(d.discount)}</span></div><button type="button" class="secondary-button" data-save="${d.id}">${saved.has(d.id)?'Saved':'Save deal'}</button></div><div class="detail-grid"><div class="detail-item"><p class="eyebrow">Opening hours</p><p>${escapeHTML(d.hours)}</p></div><div class="detail-item"><p class="eyebrow">How it works</p><p>${escapeHTML(d.how)}</p></div></div><div class="detail-item" style="margin-top:var(--s2)"><p class="eyebrow">Terms and conditions</p><p>${escapeHTML(d.terms)}</p></div><div class="modal-actions"><button type="button" class="primary-button" data-redeem="${d.id}">Redeem deal ${svg('arrow')}</button></div></article>`;
+      $('#detailModal').classList.remove('hidden');
     }
-    function completeRedemption(id) {
-      const deal=deals.find(item=>item.id===id);
-      if(!deal) return;
-      redeemed.push({id,date:new Date().toLocaleDateString('en-MY',{day:'numeric',month:'short'})});
-      localStorage.setItem('ez-redeemed',JSON.stringify(redeemed));
-      closeModal('redeemModal'); renderWallet(); showToast(`${deal.merchant} perk redeemed · RM${money(deal.saving)} saved`);
+    function closeModal(id){$('#'+id).classList.add('hidden')}
+    function startRedemption(id){
+      const d=deals.find(item=>item.id===id);if(!d)return;
+      activePin=String(Math.floor(1000+Math.random()*9000));redeemUntil=Date.now()+300000;closeModal('detailModal');
+      $('#redeemModal').innerHTML=`<article class="modal-card redeem-card"><div class="modal-head"><div><h2 class="display" id="redeemTitle">${escapeHTML(d.merchant)}</h2><p class="modal-copy">${escapeHTML(d.discount)} · Demo code</p></div><button type="button" class="icon-button" data-close="redeemModal" aria-label="Close redemption">${svg('close')}</button></div><div class="qr-wrap">${qrSvg(id+activePin)}</div><p class="eyebrow">Your one-time PIN</p><p class="pin-display mono" id="redemptionPin">${activePin}</p><p class="modal-copy">Expires in <strong id="redeemTimer" class="timer mono">05:00</strong></p><p class="profile-copy" style="margin-top:12px">Demo code only — merchant verification is simulated.</p><button type="button" class="primary-button" style="width:100%;margin-top:16px" data-complete="${id}">Mark as redeemed</button></article>`;
+      $('#redeemModal').classList.remove('hidden');updateTimer();
     }
-    function updateRedeemTimer() {
-      const timer=document.getElementById('redeemTimer');
-      if(!timer) return;
+    function updateTimer(){
+      const el=$('#redeemTimer');if(!el)return;
       const left=Math.max(0,redeemUntil-Date.now());
-      timer.textContent=`${String(Math.floor(left/60000)).padStart(2,'0')}:${String(Math.floor(left/1000)%60).padStart(2,'0')}`;
-      if(left===0) { timer.textContent='EXPIRED'; document.getElementById('redemptionPin').textContent='----'; }
+      el.textContent=left?`${String(Math.floor(left/60000)).padStart(2,'0')}:${String(Math.floor(left/1000)%60).padStart(2,'0')}`:'Expired';
+      if(!left)$('#redemptionPin').textContent='----';
     }
-    function showToast(message) {
-      const toast=document.getElementById('toast');
-      toast.textContent=message; toast.classList.remove('opacity-0','translate-y-4'); toast.classList.add('opacity-100','translate-y-0');
-      clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>{toast.classList.add('opacity-0','translate-y-4');toast.classList.remove('opacity-100','translate-y-0')},2200);
+    function completeRedemption(id){
+      const d=deals.find(item=>item.id===id);if(!d)return;
+      redeemed.push({id,date:new Date().toLocaleDateString('en-MY',{day:'numeric',month:'short'})});
+      localStorage.setItem('ez-redeemed',JSON.stringify(redeemed));closeModal('redeemModal');renderPass();
+      showToast(`${d.merchant} redeemed · RM${money(d.saving)} saved`);
     }
-    function setLaunchBlocking(blocked) {
-      ['statusBar','studentHeader','merchantHeader','wideNav','mainContent','bottomNav'].forEach(id=>{
-        document.getElementById(id).inert=blocked;
-      });
+    function toggleSaved(id){
+      if(saved.has(id))saved.delete(id);
+      else saved.add(id);
+      localStorage.setItem('ez-saved',JSON.stringify([...saved]));renderDeals();renderPass();
+      if(!$('#detailModal').classList.contains('hidden'))openDeal(id);
     }
-    function hideLaunchExperience() {
-      clearTimeout(launchTimer);
-      launchPhase='hidden';
-      const overlay=document.getElementById('launchExperience');
-      overlay.classList.add('is-hidden');
-      overlay.classList.remove('is-launching','is-wide-splash','is-exiting');
-      overlay.setAttribute('aria-hidden','true');
-      document.querySelector('.launch-splash').setAttribute('aria-hidden','true');
-      setLaunchBlocking(false);
+    function setLaunchHome(){
+      clearTimeout(launchTimer);const overlay=$('#launchOverlay');
+      overlay.classList.remove('is-hidden','is-launching','is-exiting','wide-splash');overlay.classList.add('home-visible');
+      $('#launchHome').hidden=false;$('#launchSplash').setAttribute('aria-hidden','true');
+      $('#studentHeader').inert=true;$('#mainContent').inert=true;$('#bottomNav').inert=true;$('#wideNav').inert=true;
     }
-    function showLaunchHome() {
-      clearTimeout(launchTimer);
-      launchPhase='home';
-      const overlay=document.getElementById('launchExperience');
-      const home=overlay.querySelector('.launch-home');
-      overlay.classList.remove('is-hidden','is-launching','is-wide-splash','is-exiting');
-      overlay.setAttribute('aria-hidden','false');
-      home.hidden=false;
-      home.setAttribute('aria-hidden','false');
-      overlay.querySelector('.launch-splash').setAttribute('aria-hidden','true');
-      setLaunchBlocking(true);
+    function hideLaunch(){
+      clearTimeout(launchTimer);const overlay=$('#launchOverlay');
+      overlay.classList.add('is-hidden');overlay.classList.remove('home-visible','is-launching','is-exiting','wide-splash');
+      $('#studentHeader').inert=false;$('#mainContent').inert=false;$('#bottomNav').inert=false;$('#wideNav').inert=false;
     }
-    function startLaunchAnimation(wide=viewport==='wide') {
-      clearTimeout(launchTimer);
-      launchPhase='launching';
-      const overlay=document.getElementById('launchExperience');
-      const home=overlay.querySelector('.launch-home');
-      overlay.classList.remove('is-hidden','is-exiting');
-      overlay.classList.toggle('is-wide-splash',wide);
-      overlay.classList.add('is-launching');
-      overlay.setAttribute('aria-hidden','false');
-      home.hidden=wide;
-      home.setAttribute('aria-hidden','true');
-      overlay.querySelector('.launch-splash').setAttribute('aria-hidden','false');
-      setLaunchBlocking(true);
-      const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      launchTimer=window.setTimeout(()=>{
-        if(launchPhase!=='launching') return;
-        overlay.classList.add('is-exiting');
-        launchTimer=window.setTimeout(hideLaunchExperience,reducedMotion?20:180);
-      },reducedMotion?140:wide?820:1000);
+    function playSplash(wide=viewport==='wide'){
+      const overlay=$('#launchOverlay');clearTimeout(launchTimer);
+      overlay.classList.remove('is-hidden','home-visible','is-exiting');overlay.classList.add('is-launching');
+      overlay.classList.toggle('wide-splash',wide);$('#launchHome').hidden=wide;
+      $('#launchSplash').setAttribute('aria-hidden','false');
+      $('#studentHeader').inert=true;$('#mainContent').inert=true;$('#bottomNav').inert=true;$('#wideNav').inert=true;
+      launchTimer=setTimeout(()=>{overlay.classList.add('is-exiting');launchTimer=setTimeout(()=>{$('#launchSplash').setAttribute('aria-hidden','true');hideLaunch()},180)},wide?820:1000);
     }
-    function replayLaunch() {
-      if(viewport==='wide') startLaunchAnimation(true);
-      else showLaunchHome();
-    }
-    function updateLaunchClock() {
+    function replayLaunch(){if(viewport==='wide')playSplash(true);else setLaunchHome()}
+    function updateClock(){
       const now=new Date();
-      document.getElementById('launchClock').textContent=now.toLocaleTimeString('en-MY',{hour:'numeric',minute:'2-digit'});
-      document.getElementById('launchDate').textContent=now.toLocaleDateString('en-MY',{weekday:'long',month:'long',day:'numeric'});
+      $('#launchClock').textContent=now.toLocaleTimeString('en-MY',{hour:'numeric',minute:'2-digit'});
+      $('#launchDate').textContent=now.toLocaleDateString('en-MY',{weekday:'long',month:'long',day:'numeric'});
     }
-    function setMode(mode) {
-      isMerchant=mode==='merchant';
-      if(isMerchant&&launchPhase==='home') hideLaunchExperience();
-      document.getElementById('studentModeBtn').className=segmentedButtonClass(!isMerchant);
-      document.getElementById('merchantModeBtn').className=segmentedButtonClass(isMerchant);
-      document.getElementById('studentHeader').classList.toggle('hidden',isMerchant);
-      document.getElementById('merchantHeader').classList.toggle('hidden',!isMerchant);
-      document.getElementById('bottomNav').classList.toggle('hidden',isMerchant||viewport==='wide');
-      document.getElementById('wideNav').classList.toggle('hidden',isMerchant||viewport!=='wide');
-      document.querySelectorAll('#mainContent > section').forEach(section=>section.classList.toggle('hidden',section.id!==(isMerchant?'tab-merchant':`tab-${currentTab}`)));
-      document.getElementById('statusBar').classList.toggle('hidden',viewport==='wide');
-      renderNav();
-    }
-    function setViewport(mode) {
-      viewport=mode;
-      const shell=document.getElementById('appShell');
-      const wide=mode==='wide';
-      document.body.classList.toggle('widescreen-mode',wide);
-      if(wide&&launchPhase==='home') hideLaunchExperience();
-      const dealGrid=document.getElementById('dealsFeedContainer');
-      dealGrid.classList.toggle('md:grid-cols-2',wide);
-      dealGrid.classList.toggle('xl:grid-cols-3',wide);
-      shell.classList.toggle('phone-frame',!wide);
-      shell.classList.toggle('rounded-[42px]',!wide);
-      shell.classList.toggle('border-[9px]',!wide);
-      shell.classList.toggle('h-[min(844px,calc(100dvh-112px))]',!wide);
-      shell.classList.toggle('min-h-[620px]',!wide);
-      shell.classList.toggle('w-[min(390px,calc(100vw-24px))]',!wide);
-      shell.classList.remove('max-w-6xl');
-      shell.classList.toggle('max-w-[1440px]',wide);
-      shell.classList.toggle('w-full',wide);
-      shell.classList.toggle('min-h-[720px]',wide);
-      shell.classList.toggle('h-[min(900px,calc(100dvh-120px))]',wide);
-      shell.classList.toggle('rounded-[28px]',wide);
-      shell.classList.toggle('border-0',wide);
-      document.getElementById('statusBar').classList.toggle('hidden',wide);
-      document.getElementById('wideNav').classList.toggle('hidden',!wide||isMerchant);
-      document.getElementById('mobileViewBtn').className=segmentedButtonClass(!wide);
-      document.getElementById('wideViewBtn').className=segmentedButtonClass(wide);
-      if(!isMerchant) document.getElementById('bottomNav').classList.toggle('hidden',wide);
-      document.getElementById('mainContent').classList.toggle('md:px-5',wide);
-      document.getElementById('mainContent').classList.toggle('xl:px-8',wide);
-      document.getElementById('tab-discover').classList.toggle('md:space-y-6',wide);
-      setMode(isMerchant?'merchant':'student');
-    }
-    function toggleOffer(type,enabled) {
-      activeOffers[type]=enabled;
-      const state=document.getElementById(`${type}State`);
-      state.textContent=enabled?'Active':'Paused';
-      state.className=`text-[9px] font-bold ${enabled?'text-emerald-600':'text-slate-400'}`;
-      const count=Object.values(activeOffers).filter(Boolean).length;
-      document.getElementById('offerCount').textContent=`${count} ACTIVE`;
-      document.getElementById('offerCount').className=`rounded-full px-2 py-1 text-[9px] font-bold ${count?'bg-emerald-50 text-emerald-700':'bg-slate-100 text-slate-500'}`;
-      showToast(`${type==='flash'?'Flash drop':'Permanent perk'} ${enabled?'activated':'paused'}`);
-    }
-    function verifyPin(event) {
+    function verifyPin(event){
       event.preventDefault();
-      const input=document.getElementById('merchantPinInput');
-      const result=document.getElementById('pinResult');
-      if(!/^\d{4}$/.test(input.value)) { result.textContent='Enter a valid 4-digit PIN.'; result.className='mt-2 min-h-4 text-[10px] font-bold text-ez-discount'; return; }
-      const isValid=input.value===activePin||input.value==='4821';
-      result.textContent=isValid?'✓ PIN verified — student pass is active.':'That PIN is not valid. Try the demo PIN 4821.';
-      result.className=`mt-2 min-h-4 text-[10px] font-bold ${isValid?'text-ez-sage':'text-ez-discount'}`;
+      const input=$('#merchantPin'),message=$('#pinMessage');
+      if(!/^\d{4}$/.test(input.value)){
+        message.textContent=input.value?'Enter a valid four-digit PIN.':'Enter the student PIN to continue.';
+        message.className='pin-message error';input.setAttribute('aria-invalid','true');return;
+      }
+      const valid=input.value===activePin||input.value==='4821';
+      message.textContent=valid?'PIN verified — student pass is active.':'That PIN is not valid. Try the demo PIN 4821.';
+      message.className=`pin-message ${valid?'success':'error'}`;input.setAttribute('aria-invalid',String(!valid));
+    }
+    function updateOfferCount(){
+      const count=Object.values(activeOffers).filter(Boolean).length;
+      $('#activeOfferCount').textContent=`${count} ${count===1?'active offer':'active offers'}`;
     }
 
-    document.getElementById('campusSelector').value='Subang / Sunway';
-    document.getElementById('feedHeadingCampus').textContent=document.getElementById('campusSelector').value;
-    refresh();
-    setViewport('mobile');
-    updateLaunchClock();
-    setLaunchBlocking(true);
-    updateThemeControl();
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',event=>{
-      if(!localStorage.getItem('ez-theme')) applyTheme(event.matches?'dark':'light');
+    $('#categoryRow').addEventListener('click',event=>{const button=event.target.closest('[data-category]');if(!button)return;activeCategory=button.dataset.category;renderCategories();renderDeals()});
+    $('#mainContent').addEventListener('click',event=>{
+      if(event.target.closest('#clearFilters')){activeCategory='All';searchTerm='';$('#searchInput').value='';$('#clearSearch').classList.add('hidden');renderCategories();renderDeals();return}
+      const tab=event.target.closest('[data-tab]');if(tab){switchTab(tab.dataset.tab);return}
+      const marker=event.target.closest('[data-map-deal]');if(marker){selectedMapDeal=deals.find(d=>d.id===marker.dataset.mapDeal);renderMapPreview();return}
+      const saveButton=event.target.closest('[data-save]');if(saveButton){toggleSaved(saveButton.dataset.save);return}
+      const dealButton=event.target.closest('[data-open-deal]');if(dealButton)openDeal(dealButton.dataset.openDeal);
     });
-    window.setInterval(updateRedeemTimer,1000);
-    window.setInterval(updateLaunchClock,30000);
-    document.getElementById('detailModal').addEventListener('click',event=>{if(event.target.id==='detailModal')closeModal('detailModal')});
-    document.getElementById('redeemModal').addEventListener('click',event=>{if(event.target.id==='redeemModal')closeModal('redeemModal')});
+    $('#bottomNav').addEventListener('click',event=>{const button=event.target.closest('[data-tab]');if(button)switchTab(button.dataset.tab)});
+    $('#wideNav').addEventListener('click',event=>{const button=event.target.closest('[data-tab]');if(button)switchTab(button.dataset.tab)});
+    $('#searchInput').addEventListener('input',event=>{searchTerm=event.target.value;$('#clearSearch').classList.toggle('hidden',!searchTerm);renderDeals()});
+    $('#clearSearch').addEventListener('click',()=>{$('#searchInput').value='';searchTerm='';$('#clearSearch').classList.add('hidden');renderDeals()});
+    $('#sortSelect').addEventListener('change',event=>{sortMode=event.target.value;renderDeals()});
+    $('#campusSelect').addEventListener('change',event=>{
+      campus=event.target.value;$('#campusHeading').textContent=campus;selectedMapDeal=deals.find(d=>d.area===campus)||null;userPoint=null;showLoading();
+    });
+    $('#spotSelect').addEventListener('change',event=>{spot=event.target.value;userPoint=null;sortMode='nearest';$('#sortSelect').value=sortMode;showLoading()});
+    $('#locationButton').addEventListener('click',checkLocation);
+    $('#studentMode').addEventListener('click',()=>setMode('student'));
+    $('#merchantMode').addEventListener('click',()=>setMode('merchant'));
+    $('#mobileMode').addEventListener('click',()=>setViewport('mobile'));
+    $('#wideMode').addEventListener('click',()=>setViewport('wide'));
+    $('#themeToggle').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true));
+    $('#replayLaunch').addEventListener('click',replayLaunch);
+    $('#launchEZ').addEventListener('click',()=>playSplash(false));
+    $('#pinForm').addEventListener('submit',verifyPin);
+    $('#permanentToggle').addEventListener('change',event=>{activeOffers.permanent=event.target.checked;updateOfferCount()});
+    $('#flashToggle').addEventListener('change',event=>{activeOffers.flash=event.target.checked;updateOfferCount()});
+    $('#pinForm').addEventListener('input',event=>{if(event.target.id==='merchantPin'&&event.target.getAttribute('aria-invalid')==='true'){$('#pinMessage').textContent='';$('#pinMessage').className='pin-message';event.target.removeAttribute('aria-invalid')}});
+    document.body.addEventListener('click',event=>{
+      const close=event.target.closest('[data-close]');if(close){closeModal(close.dataset.close);return}
+      const save=event.target.closest('[data-save]');if(save){toggleSaved(save.dataset.save);return}
+      const redeem=event.target.closest('[data-redeem]');if(redeem){startRedemption(redeem.dataset.redeem);return}
+      const complete=event.target.closest('[data-complete]');if(complete)completeRedemption(complete.dataset.complete);
+      if(event.target.classList.contains('modal-layer'))event.target.classList.add('hidden');
+    });
     document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeModal('detailModal');closeModal('redeemModal')}});
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change',event=>{if(!localStorage.getItem('ez-theme'))setTheme(event.matches?'dark':'light')});
+    window.addEventListener('resize',()=>{if(innerWidth>700&&viewport==='wide')document.body.classList.add('widescreen')});
+    $$('.launch-placeholder').forEach(el=>{el.innerHTML=svg(el.dataset.symbol)});
+    $('#campusSelect').value=campus;campusHeading.textContent=campus;
+    setTheme(document.documentElement.dataset.theme||'light');refresh();updateClock();setViewport('mobile');setMode('student');setLaunchHome();
+    setInterval(updateTimer,1000);setInterval(updateClock,30000);
   </script>
 </body>
 </html>
